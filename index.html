@@ -164,6 +164,13 @@ function restaurarSoporte(){
   modal.querySelector(".mod").innerHTML='<h3>Soporte</h3><img id="imgS" style="max-width:100%;max-height:300px"><br><br><button class="btn r" onclick="closeM()">Cerrar</button>';
   modal.classList.remove("open");
 }
+function enviarWhatsAppCuenta(cli){
+  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
+  var txt="*MENSAJERÍA PERSONALIZADA MAURICIO RODRÍGUEZ*\n*ESTADO DE CUENTA*\n\n*Cliente:* "+cli.toUpperCase()+"\n*Fecha:* "+hoy()+"\n--------------------------\n";
+  it.forEach(function(x){txt+="• "+x.f+" - "+x.d+": "+f(x.t+x.s)+"\n";});
+  txt+="--------------------------\n*TOTAL A PAGAR: "+f(tot)+"*\n\n_Gracias por confiar en nosotros._";
+  window.location.href="https://whatsapp.com"+encodeURIComponent(txt);
+}
 
 
 </script>
