@@ -111,6 +111,27 @@ function descargarWord(cli,logo){var it=db.p.filter(function(x){return x.c===cli
 function cierre(){var op=prompt("1 = Cierre Dia | 2 = Cierre Mes","1");if(op==="1"){var h=hoy(),i=db.g.filter(function(x){return x.f===h}).reduce(function(a,b){return a+b.s},0),g=db.e.filter(function(x){return x.f===h}).reduce(function(a,b){return a+b.v},0);alert("HOY ("+h+")\nIngresos: "+f(i)+"\nGastos: "+f(g)+"\nNeto: "+f(i-g));}else if(op==="2"&&confirm("Archivar y limpiar mes?")){db.c.push({f:hoy(),g:db.g,e:db.e});db.g=[];db.e=[];sv();}}
 function ren(){var pc=db.p.reduce(function(a,b){return a+b.t+b.s},0),cr=db.g.filter(function(x){return x.tp!=="Efectivo"}).reduce(function(a,b){return a+b.s},0),ef=db.g.filter(function(x){return x.tp==="Efectivo"}).reduce(function(a,b){return a+b.s},0),ga=db.e.reduce(function(a,b){return a+b.v},0);document.getElementById("c1").textContent=f(pc);document.getElementById("c2").textContent=f(cr);document.getElementById("c3").textContent=f(ef);document.getElementById("c4").textContent=f(cr+ef);document.getElementById("c5").textContent=f(ga);document.getElementById("c6").textContent=f(cr+ef-ga);document.getElementById("n1").textContent=db.p.length;document.getElementById("n2").textContent=db.g.length;document.getElementById("n3").textContent=db.e.length;document.getElementById("s1").innerHTML=db.p.map(function(x){return'<div class="item"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg">Tram: '+f(x.t)+'</span><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg" style="background:#fee2e2">Tot: '+f(x.t+x.s)+'</span><div style="margin-top:8px"><button class="btn g" style="padding:6px 10px;font-size:11px" onclick="openP(\''+x.id+'\')">Pagar</button> <button class="btn a" style="padding:6px 10px;font-size:11px" onclick="openT(\''+x.id+'\')">Editar</button>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div></div>'}).join("")||"<p style='text-align:center'>Sin pendientes</p>";document.getElementById("s2").innerHTML=db.g.map(function(x){return'<div class="item p"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg">'+x.tp+'</span>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div>'}).join("")||"<p style='text-align:center'>Sin pagados</p>";document.getElementById("s3").innerHTML=db.e.map(function(x){return'<div class="item e"><b>'+x.d+'</b> <small>('+x.f+')</small><div><span class="bg" style="background:#fee2e2">'+f(x.v)+'</span></div></div>'}).join("")||"<p style='text-align:center'>Sin gastos</p>";}
 ren();
+  function descargarWord(cli,logo){
+  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://w3.org"><head><meta charset="utf-8"></head><body style="font-family:Segoe UI,Arial,sans-serif;padding:24px;color:#1e293b">';
+  if(logo)h+='<div style="text-align:center;margin-bottom:10px"><img src="'+logo+'" width="110" height="110" style="border-radius:12px"/></div>';
+  h+='<h2 style="text-align:center;color:#0f172a;margin:4px 0">MENSAJER&Iacute;A PERSONALIZADA MAURICIO RODR&Iacute;GUEZ</h2>';
+  h+='<p style="text-align:center;color:#1e3a8a;font-weight:bold;margin:0 0 16px">ESTADO DE CUENTA / RELACI&Oacute;N DE SERVICIOS</p>';
+  h+='<table style="width:100%;margin-bottom:14px;font-size:13px;background:#f8fafc;border:1px solid #cbd5e1"><tr><td style="padding:8px"><b>CLIENTE / EMPRESA:</b> '+cli.toUpperCase()+'</td><td style="padding:8px;text-align:right"><b>FECHA DE CORTE:</b> '+hoy()+'</td></tr></table>';
+  h+='<table border="1" cellspacing="0" cellpadding="8" style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#1e3a8a;color:#ffffff"><th>Fecha</th><th>Descripci&oacute;n del Tr&aacute;mite</th><th>Valor Tr&aacute;mite</th><th>Valor Servicio</th><th>Total</th></tr>';
+  h+=it.map(function(x){return'<tr><td>'+x.f+'</td><td>'+x.d+'</td><td>'+f(x.t)+'</td><td>'+f(x.s)+'</td><td><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
+  h+='<tr style="background:#e2e8f0;font-weight:bold"><td colspan="4" style="text-align:right">TOTAL A PAGAR:</td><td style="color:#166534;font-size:15px">'+f(tot)+'</td></tr></table>';
+  h+='<p style="text-align:center;margin-top:35px;font-style:italic;color:#334155"><b>Gracias por confiar en nosotros.</b></p></body></html>';
+  var uri='data:application/msword;charset=utf-8,'+encodeURIComponent('\ufeff'+h);
+  var a=document.createElement("a");
+  a.href=uri;
+  a.download="Cuenta_"+cli.replace(/\s+/g,"_")+".doc";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  alert("Descargando archivo Word: Cuenta_"+cli.replace(/\s+/g,"_")+".doc\nRevisa tus notificaciones o la carpeta Descargas.");
+}
+
 </script>
 </body>
 </html>
