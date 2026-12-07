@@ -30,17 +30,16 @@ input,select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8p
 </style>
 </head>
 <body>
-  <div id="loginBox" style="position:fixed;inset:0;background:#0f172a;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#1e293b;border:2px solid #38bdf8;border-radius:16px;padding:28px 22px;width:100%;max-width:380px;text-align:center;color:#fff">
-    <h2 style="font-size:19px;margin:0 0 6px">MENSAJERIA PERSONALIZADA<br>MAURICIO RODRIGUEZ</h2>
-    <div id="lSub" style="color:#38bdf8;font-size:11px;font-weight:700;margin-bottom:20px">ACCESO RESTRINGIDO AL SISTEMA</div>
-    <div style="font-size:13px;color:#cbd5e1">Ingresa tu clave:</div>
-    <input type="tel" id="claveInp" maxlength="8" placeholder="****" style="width:180px;margin:10px auto;text-align:center;font-size:22px;letter-spacing:6px;background:#0f172a;color:#fff;border:1.5px solid #38bdf8;border-radius:10px;padding:8px">
-    <div id="lMsg" style="font-size:13px;font-weight:700;color:#facc15;min-height:20px;margin-bottom:10px"></div>
-    <button type="button" class="btn g" style="width:100%" onclick="entrarApp()">INGRESAR AL SISTEMA</button>
-  </div>
+<div id="loginBox" style="position:fixed;inset:0;background:#0f172a;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px">
+<div style="background:#1e293b;border:2px solid #38bdf8;border-radius:16px;padding:28px 22px;width:100%;max-width:380px;text-align:center;color:#fff">
+<h2 style="font-size:19px;margin:0 0 6px">MENSAJERIA PERSONALIZADA<br>MAURICIO RODRIGUEZ</h2>
+<div id="lSub" style="color:#38bdf8;font-size:11px;font-weight:700;margin-bottom:20px">ACCESO RESTRINGIDO AL SISTEMA</div>
+<div style="font-size:13px;color:#cbd5e1">Ingresa tu clave:</div>
+<input type="tel" id="claveInp" maxlength="8" placeholder="****" style="width:180px;margin:10px auto;text-align:center;font-size:22px;letter-spacing:6px;background:#0f172a;color:#fff;border:1.5px solid #38bdf8;border-radius:10px;padding:8px">
+<div id="lMsg" style="font-size:13px;font-weight:700;color:#facc15;min-height:20px;margin-bottom:10px"></div>
+<button type="button" class="btn g" style="width:100%" onclick="entrarApp()">INGRESAR AL SISTEMA</button>
 </div>
-
+</div>
 <header><div class="aut">Creado por Edinson Cordero</div><h2>MENSAJERIA PERSONALIZADA MAURICIO RODRIGUEZ</h2></header>
 <div class="grid">
 <button class="btn g" onclick="openT()">+ NUEVO TRAMITE</button>
@@ -48,7 +47,7 @@ input,select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8p
 <button class="btn a" onclick="resMes()">RESUMEN MES</button>
 <button class="btn t" onclick="estCta()">ESTADO CUENTA</button>
 <button class="btn d" onclick="cierre()">CIERRE DIA / MES</button>
-<button class="btn b" onclick="resp()">RESPALDO</button>
+<button class="btn b" onclick="editarDesdeArriba()">EDITAR CLIENTE</button>
 </div>
 <div class="grid" style="padding-top:0">
 <div class="card"><div class="lbl">POR COBRAR</div><div class="val" style="color:#dc2626" id="c1">$ 0</div></div>
@@ -64,7 +63,6 @@ input,select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8p
 <button class="tab" id="t3" onclick="tab(3)">3. GASTOS (<span id="n3">0</span>)</button>
 </div>
 <div id="s1" class="sec act"></div><div id="s2" class="sec"></div><div id="s3" class="sec"></div>
-
 <div class="mbg" id="mT"><div class="mod">
 <h3 id="titT">+ Nuevo Tramite</h3><input type="hidden" id="eid">
 <label>Cliente</label><input id="cli">
@@ -73,84 +71,48 @@ input,select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8p
 <label>Valor TRAMITE (No es ganancia)</label><input type="number" id="tra" value="0">
 <label>Valor SERVICIO (Tu ingreso)</label><input type="number" id="ser">
 <label>Soporte (Camara/Foto)</label><input type="file" id="sop" accept="image/*">
-<button class="btn g" onclick="saveT()">Guardar</button> <button class="btn d" onclick="closeM()">Cancelar</button>
+<button class="btn g" onclick="saveT()">Guardar</button> <button class="btn r" onclick="closeM()">Cancelar</button>
 </div></div>
-
 <div class="mbg" id="mP"><div class="mod">
 <h3>Registrar Pago</h3><input type="hidden" id="pid"><p id="pRes"></p>
 <label>Medio</label><select id="med"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia</option></select>
 <label>Soporte Pago</label><input type="file" id="sopP" accept="image/*">
-<button class="btn b" onclick="confP()">Confirmar</button> <button class="btn d" onclick="closeM()">Cancelar</button>
+<button class="btn g" onclick="confP()">Confirmar</button> <button class="btn r" onclick="closeM()">Cancelar</button>
 </div></div>
-
 <div class="mbg" id="mG"><div class="mod">
 <h3>+ Gasto Moto</h3>
 <label>Detalle</label><input id="gd"><label>Valor ($)</label><input type="number" id="gv">
-<button class="btn r" onclick="saveG()">Guardar</button> <button class="btn d" onclick="closeM()">Cancelar</button>
+<button class="btn g" onclick="saveG()">Guardar</button> <button class="btn r" onclick="closeM()">Cancelar</button>
 </div></div>
-
 <div class="mbg" id="mS"><div class="mod" style="text-align:center">
 <h3>Soporte</h3><img id="imgS" style="max-width:100%;max-height:300px"><br><br>
-<button class="btn d" onclick="closeM()">Cerrar</button>
+<button class="btn r" onclick="closeM()">Cerrar</button>
 </div></div>
-
-<script>
-  function entrarApp(){
-  if(document.getElementById("claveInp").value.trim()==="1234"){
-    document.getElementById("lSub").textContent="ACCESO AUTORIZADO";
-    document.getElementById("lSub").style.color="#4ade80";
-    document.getElementById("lMsg").textContent="BIENVENIDO MAURICIO RODRIGUEZ";
-    setTimeout(function(){document.getElementById("loginBox").style.display="none";},800);
-  }else{
-    document.getElementById("lMsg").textContent="Clave incorrecta";
-  }
-}
-
+  <script>
 var db=JSON.parse(localStorage.getItem("mm_db"))||{p:[],g:[],e:[],c:[]};
+function entrarApp(){if(document.getElementById("claveInp").value.trim()==="1234"){document.getElementById("lSub").textContent="ACCESO AUTORIZADO";document.getElementById("lSub").style.color="#4ade80";document.getElementById("lMsg").textContent="BIENVENIDO MAURICIO RODRIGUEZ";setTimeout(function(){document.getElementById("loginBox").style.display="none";},800);}else{document.getElementById("lMsg").textContent="Clave incorrecta";}}
+function editarDesdeArriba(){if(!db.p.length)return alert("No hay tramites pendientes para editar");var l=db.p.map(function(x,i){return(i+1)+" - "+x.c+" ("+x.d+" | "+f(x.t+x.s)+")"}).join("\n");var idx=Number(prompt("Escribe el NUMERO del tramite a editar:\n\n"+l))-1;if(db.p[idx])openT(db.p[idx].id);}
 function f(n){return "$ "+Number(n||0).toLocaleString("es-CO")}
 function hoy(){return new Date().toLocaleDateString("es-CO")}
 function sv(){localStorage.setItem("mm_db",JSON.stringify(db));ren()}
 function closeM(){document.querySelectorAll(".mbg").forEach(function(x){x.classList.remove("open")})}
-function tab(n){
-["s1","s2","s3"].forEach(function(x){document.getElementById(x).classList.remove("act")});
-["t1","t2","t3"].forEach(function(x){document.getElementById(x).className="tab"});
-document.getElementById("s"+n).classList.add("act");
-document.getElementById("t"+n).classList.add(n===1?"ar":n===2?"ag":"ad");
-}
+function tab(n){["s1","s2","s3"].forEach(function(x){document.getElementById(x).classList.remove("act")});["t1","t2","t3"].forEach(function(x){document.getElementById(x).className="tab"});document.getElementById("s"+n).classList.add("act");document.getElementById("t"+n).classList.add(n===1?"ar":n===2?"ag":"ad");}
 function b64(el){return new Promise(function(r){if(!el.files[0])return r("");var fr=new FileReader();fr.onload=function(){r(fr.result)};fr.readAsDataURL(el.files[0])})}
-function openT(id){
-document.getElementById("eid").value=id||"";document.getElementById("sop").value="";
-if(id){var x=db.p.find(function(i){return i.id===id});document.getElementById("titT").textContent="Editar";document.getElementById("gMod").style.display="none";document.getElementById("cli").value=x.c;document.getElementById("des").value=x.d;document.getElementById("tra").value=x.t;document.getElementById("ser").value=x.s;}
-else{document.getElementById("titT").textContent="+ Nuevo Tramite";document.getElementById("gMod").style.display="block";document.getElementById("cli").value="";document.getElementById("des").value="";document.getElementById("tra").value="0";document.getElementById("ser").value="";}
-document.getElementById("mT").classList.add("open");
-}
-async function saveT(){
-var id=document.getElementById("eid").value,c=document.getElementById("cli").value.trim(),d=document.getElementById("des").value.trim(),m=document.getElementById("mod").value,t=Number(document.getElementById("tra").value)||0,s=Number(document.getElementById("ser").value)||0;
-if(!c||!d||(t+s)<=0)return alert("Completa los datos");
-var sp=await b64(document.getElementById("sop"));
-if(id){var i=db.p.findIndex(function(x){return x.id===id});db.p[i].c=c;db.p[i].d=d;db.p[i].t=t;db.p[i].s=s;if(sp)db.p[i].sp=sp;}
-else if(m==="e")db.g.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:c,d:t>0?d+" [Tram: "+f(t)+"]":d,s:s,tp:"Efectivo",sp:sp});
-else db.p.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:c,d:d,t:t,s:s,sp:sp});
-closeM();sv();
-}
+function openT(id){document.getElementById("eid").value=id||"";document.getElementById("sop").value="";if(id){var x=db.p.find(function(i){return i.id===id});document.getElementById("titT").textContent="Editar";document.getElementById("gMod").style.display="none";document.getElementById("cli").value=x.c;document.getElementById("des").value=x.d;document.getElementById("tra").value=x.t;document.getElementById("ser").value=x.s;}else{document.getElementById("titT").textContent="+ Nuevo Tramite";document.getElementById("gMod").style.display="block";document.getElementById("cli").value="";document.getElementById("des").value="";document.getElementById("tra").value="0";document.getElementById("ser").value="";}document.getElementById("mT").classList.add("open");}
+async function saveT(){var id=document.getElementById("eid").value,c=document.getElementById("cli").value.trim(),d=document.getElementById("des").value.trim(),m=document.getElementById("mod").value,t=Number(document.getElementById("tra").value)||0,s=Number(document.getElementById("ser").value)||0;if(!c||!d||(t+s)<=0)return alert("Completa los datos");var sp=await b64(document.getElementById("sop"));if(id){var i=db.p.findIndex(function(x){return x.id===id});db.p[i].c=c;db.p[i].d=d;db.p[i].t=t;db.p[i].s=s;if(sp)db.p[i].sp=sp;}else if(m==="e")db.g.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:c,d:t>0?d+" [Tram: "+f(t)+"]":d,s:s,tp:"Efectivo",sp:sp});else db.p.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:c,d:d,t:t,s:s,sp:sp});closeM();sv();}
 function openP(id){var x=db.p.find(function(i){return i.id===id});document.getElementById("pid").value=id;document.getElementById("sopP").value="";document.getElementById("pRes").innerHTML="<b>"+x.c+"</b><br>Servicio: <b>"+f(x.s)+"</b> | Total: <b>"+f(x.t+x.s)+"</b>";document.getElementById("mP").classList.add("open");}
-async function confP(){
-var id=document.getElementById("pid").value,md=document.getElementById("med").value,x=db.p.find(function(i){return i.id===id}),sp=await b64(document.getElementById("sopP"));
-db.g.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:x.c,d:x.t>0?x.d+" [Tram: "+f(x.t)+" - "+md+"]":x.d+" ("+md+")",s:x.s,tp:md==="Efectivo"?"Efectivo":"Credito",sp:sp||x.sp||""});
-db.p=db.p.filter(function(i){return i.id!==id});closeM();sv();
-}
+async function confP(){var id=document.getElementById("pid").value,md=document.getElementById("med").value,x=db.p.find(function(i){return i.id===id}),sp=await b64(document.getElementById("sopP"));db.g.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:x.c,d:x.t>0?x.d+" [Tram: "+f(x.t)+" - "+md+"]":x.d+" ("+md+")",s:x.s,tp:md==="Efectivo"?"Efectivo":"Credito",sp:sp||x.sp||""});db.p=db.p.filter(function(i){return i.id!==id});closeM();sv();}
 function openG(){document.getElementById("gd").value="";document.getElementById("gv").value="";document.getElementById("mG").classList.add("open");}
 function saveG(){var d=document.getElementById("gd").value.trim(),v=Number(document.getElementById("gv").value)||0;if(!d||v<=0)return alert("Datos invalidos");db.e.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,d:d,v:v});closeM();sv();}
 function verS(u){document.getElementById("imgS").src=u;document.getElementById("mS").classList.add("open");}
 function resMes(){var m=Number(prompt("Mes (1-12):",new Date().getMonth()+1));if(!m)return;var ef=db.g.filter(function(x){return x.m===m&&x.tp==="Efectivo"}).reduce(function(a,b){return a+b.s},0),cr=db.g.filter(function(x){return x.m===m&&x.tp!=="Efectivo"}).reduce(function(a,b){return a+b.s},0),ga=db.e.filter(function(x){return x.m===m}).reduce(function(a,b){return a+b.v},0);alert("MES "+m+"\nEfectivo: "+f(ef)+"\nCredito: "+f(cr)+"\nIngresos: "+f(ef+cr)+"\nGastos: "+f(ga)+"\nNeto: "+f(ef+cr-ga));}
 function estCta(){var cs=Array.from(new Set(db.p.map(function(x){return x.c})));if(!cs.length)return alert("Sin pendientes");var i=Number(prompt(cs.map(function(c,k){return(k+1)+" - "+c}).join("\n")))-1;if(!cs[i])return;var it=db.p.filter(function(x){return x.c===cs[i]}),tot=it.reduce(function(a,b){return a+b.t+b.s},0),w=window.open("","_blank");w.document.write("<h2>ESTADO DE CUENTA - "+cs[i]+"</h2><table border='1' cellpadding='8'><tr><th>Fecha</th><th>Detalle</th><th>Tramite</th><th>Servicio</th><th>Total</th></tr>"+it.map(function(x){return"<tr><td>"+x.f+"</td><td>"+x.d+"</td><td>"+f(x.t)+"</td><td>"+f(x.s)+"</td><td>"+f(x.t+x.s)+"</td></tr>"}).join("")+"</table><h3>TOTAL: "+f(tot)+"</h3>");w.document.close();w.print();}
 function cierre(){var op=prompt("1 = Cierre Dia | 2 = Cierre Mes","1");if(op==="1"){var h=hoy(),i=db.g.filter(function(x){return x.f===h}).reduce(function(a,b){return a+b.s},0),g=db.e.filter(function(x){return x.f===h}).reduce(function(a,b){return a+b.v},0);alert("HOY ("+h+")\nIngresos: "+f(i)+"\nGastos: "+f(g)+"\nNeto: "+f(i-g));}else if(op==="2"&&confirm("Archivar y limpiar mes?")){db.c.push({f:hoy(),g:db.g,e:db.e});db.g=[];db.e=[];sv();}}
-function resp(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));a.download="Respaldo.json";a.click();}
 function ren(){
 var pc=db.p.reduce(function(a,b){return a+b.t+b.s},0),cr=db.g.filter(function(x){return x.tp!=="Efectivo"}).reduce(function(a,b){return a+b.s},0),ef=db.g.filter(function(x){return x.tp==="Efectivo"}).reduce(function(a,b){return a+b.s},0),ga=db.e.reduce(function(a,b){return a+b.v},0);
 document.getElementById("c1").textContent=f(pc);document.getElementById("c2").textContent=f(cr);document.getElementById("c3").textContent=f(ef);document.getElementById("c4").textContent=f(cr+ef);document.getElementById("c5").textContent=f(ga);document.getElementById("c6").textContent=f(cr+ef-ga);
 document.getElementById("n1").textContent=db.p.length;document.getElementById("n2").textContent=db.g.length;document.getElementById("n3").textContent=db.e.length;
-document.getElementById("s1").innerHTML=db.p.map(function(x){return'<div class="item"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg">Tram: '+f(x.t)+'</span><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg" style="background:#fee2e2">Tot: '+f(x.t+x.s)+'</span><div style="margin-top:8px"><button class="btn b" style="padding:6px 10px;font-size:11px" onclick="openP(\''+x.id+'\')">Pagar</button> <button class="btn a" style="padding:6px 10px;font-size:11px" onclick="openT(\''+x.id+'\')">Editar</button>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div></div>'}).join("")||"<p style='text-align:center'>Sin pendientes</p>";
+document.getElementById("s1").innerHTML=db.p.map(function(x){return'<div class="item"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg">Tram: '+f(x.t)+'</span><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg" style="background:#fee2e2">Tot: '+f(x.t+x.s)+'</span><div style="margin-top:8px"><button class="btn g" style="padding:6px 10px;font-size:11px" onclick="openP(\''+x.id+'\')">Pagar</button> <button class="btn a" style="padding:6px 10px;font-size:11px" onclick="openT(\''+x.id+'\')">Editar</button>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div></div>'}).join("")||"<p style='text-align:center'>Sin pendientes</p>";
 document.getElementById("s2").innerHTML=db.g.map(function(x){return'<div class="item p"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg">'+x.tp+'</span>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div>'}).join("")||"<p style='text-align:center'>Sin pagados</p>";
 document.getElementById("s3").innerHTML=db.e.map(function(x){return'<div class="item e"><b>'+x.d+'</b> <small>('+x.f+')</small><div><span class="bg" style="background:#fee2e2">'+f(x.v)+'</span></div></div>'}).join("")||"<p style='text-align:center'>Sin gastos</p>";
 }
@@ -158,3 +120,6 @@ ren();
 </script>
 </body>
 </html>
+
+
+  
