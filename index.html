@@ -4,100 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Mensajeria Personalizada Mauricio Rodriguez</title>
+  <title>Mensajeria Mauricio Rodriguez</title>
   <style>
-    :root {
-      --bg: #0f172a; --card: #1e293b; --accent: #38bdf8;
-      --green: #10b981; --blue: #2563eb; --red: #ef4444;
-      --amber: #d97706; --teal: #0f766e; --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --green: #10b981; --blue: #2563eb; --red: #ef4444; --amber: #d97706; --teal: #0f766e; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #e2e8f0; color: #1e293b; padding-bottom: 40px; }
-    #loginScreen {
-      position: fixed; inset: 0; background: var(--bg); z-index: 9999;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-    }
-    .login-card {
-      background: var(--card); border: 2px solid var(--accent); border-radius: 16px;
-      padding: 28px 22px; width: 100%; max-width: 400px; text-align: center; color: white;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-    .login-card h1 { font-size: 20px; margin: 0 0 6px; }
-    .login-card .sub { color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 22px; }
-    .login-card input {
-      width: 200px; padding: 10px; font-size: 22px; text-align: center; letter-spacing: 6px;
-      background: var(--bg); color: white; border: 1.5px solid var(--accent); border-radius: 10px;
-      margin: 10px auto 14px; display: block; outline: none;
-    }
-    .btn {
-      border: none; border-radius: 10px; padding: 12px 16px; font-weight: 700; font-size: 13px;
-      color: white; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-green { background: var(--green); } .btn-blue { background: var(--blue); }
-    .btn-red { background: var(--red); } .btn-amber { background: var(--amber); }
-    .btn-teal { background: var(--teal); } .btn-dark { background: #475569; }
+    .btn { border: none; border-radius: 10px; padding: 12px 14px; font-weight: 700; font-size: 13px; color: white; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-green { background: var(--green); } .btn-blue { background: var(--blue); } .btn-red { background: var(--red); } .btn-amber { background: var(--amber); } .btn-teal { background: var(--teal); } .btn-dark { background: #475569; }
     header { background: var(--bg); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100; }
     .author { font-size: 10px; color: var(--muted); font-style: italic; margin-bottom: 2px; }
     header h2 { margin: 0; font-size: 15px; }
     .actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 12px; max-width: 1100px; margin: 0 auto; }
-    @media (min-width: 768px) { .actions-grid { grid-template-columns: repeat(6, 1fr); } }
     .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 12px 12px; max-width: 1100px; margin: 0 auto; }
-    @media (min-width: 768px) { .cards-grid { grid-template-columns: repeat(6, 1fr); } }
     .stat-card { background: white; border-radius: 10px; padding: 10px; text-align: center; border: 1px solid #cbd5e1; }
     .stat-card .lbl { font-size: 10px; font-weight: 700; color: #475569; text-transform: uppercase; }
     .stat-card .val { font-size: 17px; font-weight: 800; margin-top: 4px; color: #0f172a; }
     .val-red { color: #dc2626 !important; } .val-green { color: #16a34a !important; }
     .tabs { display: flex; gap: 6px; padding: 0 12px 10px; max-width: 1100px; margin: 0 auto; }
     .tab { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: 700; font-size: 12px; background: #cbd5e1; color: #334155; cursor: pointer; }
-    .tab.active-red { background: #b91c1c; color: white; }
-    .tab.active-green { background: #166534; color: white; }
-    .tab.active-dark { background: #334155; color: white; }
+    .tab.active-red { background: #b91c1c; color: white; } .tab.active-green { background: #166534; color: white; } .tab.active-dark { background: #334155; color: white; }
     .section { display: none; padding: 0 12px; max-width: 1100px; margin: 0 auto; }
     .section.active { display: block; }
-    .item-card { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; border-left: 5px solid #b91c1c; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
+    .item-card { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; border-left: 5px solid #b91c1c; }
     .item-card.paid { border-left-color: #166534; } .item-card.expense { border-left-color: #dc2626; }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .item-title { font-weight: 800; font-size: 15px; color: #0f172a; }
-    .item-date { font-size: 11px; color: #64748b; font-weight: 600; }
+    .item-title { font-weight: 800; font-size: 15px; } .item-date { font-size: 11px; color: #64748b; }
     .item-desc { font-size: 13px; color: #334155; margin: 5px 0 8px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: #f1f5f9; }
-    .badge-serv { background: #dcfce7; color: #166534; }
-    .badge-tram { background: #fef3c7; color: #92400e; }
-    .badge-tot { background: #fee2e2; color: #991b1b; }
+    .badge-serv { background: #dcfce7; color: #166534; } .badge-tram { background: #fef3c7; color: #92400e; } .badge-tot { background: #fee2e2; color: #991b1b; }
     .item-actions { display: flex; gap: 6px; margin-top: 10px; border-top: 1px solid #f1f5f9; padding-top: 8px; }
     .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 6px; }
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 500; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal { background: white; border-radius: 14px; width: 100%; max-width: 440px; padding: 18px; max-height: 90vh; overflow-y: auto; }
-    .modal h3 { margin: 0 0 12px; font-size: 16px; color: #0f172a; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .field { margin-bottom: 10px; } .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     .field input, .field select { width: 100%; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
     .modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
     #soportePreview { max-width: 100%; max-height: 320px; border-radius: 8px; display: block; margin: 10px auto; }
   </style>
 </head>
 <body>
-
-<div id="loginScreen">
-  <div class="login-card">
-    <h1>MENSAJER&Iacute;A PERSONALIZADA<br>MAURICIO RODR&Iacute;GUEZ</h1>
-    <div id="loginSub" class="sub">ACCESO RESTRINGIDO AL SISTEMA CONTABLE</div>
-    <div style="font-size: 13px; color: #cbd5e1;">Ingresa tu clave de acceso:</div>
-    <input type="password" id="txtClave" inputmode="numeric" maxlength="10" placeholder="••••" onkeydown="if(event.key==='Enter') verificarClave()" />
-    <div id="loginMsg" style="font-size: 13px; font-weight: 700; color: #facc15; min-height: 22px;"></div>
-    <div style="margin-top: 12px;">
-      <button type="button" class="btn btn-green" style="width: 100%;" onclick="verificarClave()">INGRESAR AL SISTEMA</button>
-    </div>
-  </div>
-</div>
-
 <header>
   <div class="author">Creado por Edinson Cordero</div>
-  <h2>CONTABILIDAD DE CLIENTES, INGRESOS Y EGRESOS MAURICIO RODR&Iacute;GUEZ</h2>
+  <h2>MENSAJER&Iacute;A PERSONALIZADA MAURICIO RODR&Iacute;GUEZ</h2>
 </header>
-
 <div class="actions-grid">
   <button type="button" class="btn btn-green" onclick="abrirModalTramite()">+ NUEVO TR&Aacute;MITE</button>
   <button type="button" class="btn btn-red" onclick="abrirModalGasto()">+ GASTO MOTO</button>
@@ -106,7 +57,6 @@
   <button type="button" class="btn btn-dark" onclick="abrirCierre()">CIERRE D&Iacute;A / MES</button>
   <button type="button" class="btn btn-blue" onclick="exportarRespaldo()">RESPALDO</button>
 </div>
-
 <div class="cards-grid">
   <div class="stat-card"><div class="lbl">Por Cobrar</div><div class="val val-red" id="cardPorCobrar">$ 0</div></div>
   <div class="stat-card"><div class="lbl">Pagos Cr&eacute;dito</div><div class="val" id="cardCredito">$ 0</div></div>
@@ -115,298 +65,91 @@
   <div class="stat-card"><div class="lbl">Total Egresos</div><div class="val" id="cardEgresos">$ 0</div></div>
   <div class="stat-card"><div class="lbl">Ganancia Neta</div><div class="val val-green" id="cardGanancia">$ 0</div></div>
 </div>
-
 <div class="tabs">
   <button type="button" class="tab active-red" id="tabPend" onclick="cambiarTab('pendientes')">1. POR COBRAR (<span id="cntPend">0</span>)</button>
   <button type="button" class="tab" id="tabPag" onclick="cambiarTab('pagados')">2. PAGADOS (<span id="cntPag">0</span>)</button>
   <button type="button" class="tab" id="tabGas" onclick="cambiarTab('gastos')">3. GASTOS (<span id="cntGas">0</span>)</button>
 </div>
-
 <div id="secPendientes" class="section active"></div>
 <div id="secPagados" class="section"></div>
 <div id="secGastos" class="section"></div>
-
-<div class="modal-bg" id="modalTramite">
-  <div class="modal">
-    <h3 id="titModalTramite">+ Nuevo Tr&aacute;mite</h3>
-    <input type="hidden" id="editId" />
-    <div class="field"><label>Empresa / Cliente</label><input type="text" id="inpCliente" placeholder="Ej: Notaria 28 / Juan Perez" /></div>
-    <div class="field"><label>Descripci&oacute;n del Tr&aacute;mite</label><input type="text" id="inpDesc" placeholder="Ej: Radicar oficio, Escritura" /></div>
-    <div class="field" id="grpModalidad">
-      <label>Modalidad</label>
-      <select id="inpModalidad">
-        <option value="credito">CR&Eacute;DITO (Por Cobrar)</option>
-        <option value="efectivo">EFECTIVO (Ya pag&oacute; de contado)</option>
-      </select>
-    </div>
-    <div class="field"><label>Valor TR&Aacute;MITE prestado (No es ganancia)</label><input type="number" id="inpTramite" value="0" inputmode="numeric" /></div>
-    <div class="field"><label>Valor SERVICIO (Tu ingreso real)</label><input type="number" id="inpServicio" placeholder="Ej: 20000" inputmode="numeric" /></div>
-    <div class="field">
-      <label>Foto o Soporte (C&aacute;mara o Galer&iacute;a)</label>
-      <input type="file" id="inpSoporte" accept="image/*,application/pdf" capture="environment" />
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-dark" onclick="cerrarModales()">Cancelar</button>
-Guardar
-
-
-Registrar Pago de Cliente
-Medio de pago recibido
-Efectivo
-Nequi (Crédito/Transferencia)
-Daviplata (Crédito/Transferencia)
-Transferencia Bancaria
-
-
-Adjuntar Soporte de Pago (Opcional)
-Cancelar
-Confirmar Pago
-
-
-+ Registrar Gasto de la Moto
-Detalle del Gasto
-Valor ($)
-
-Cancelar
-Guardar Gasto
-
-
-Soporte Adjunto
-
-
-Cerrar
-
-
-const CLAVE_APP = "1234";
-let db = JSON.parse(localStorage.getItem("mensajeria_mauricio_db")) || {
-pendientes: [], pagados: [], gastos: [], cierres: []
-};
-function guardarDB() {
-localStorage.setItem("mensajeria_mauricio_db", JSON.stringify(db));
-render();
+<div class="modal-bg" id="modalTramite"><div class="modal">
+  <h3 id="titModalTramite">+ Nuevo Tr&aacute;mite</h3><input type="hidden" id="editId" />
+  <div class="field"><label>Empresa / Cliente</label><input type="text" id="inpCliente" /></div>
+  <div class="field"><label>Descripci&oacute;n</label><input type="text" id="inpDesc" /></div>
+  <div class="field" id="grpModalidad"><label>Modalidad</label><select id="inpModalidad"><option value="credito">CR&Eacute;DITO (Por Cobrar)</option><option value="efectivo">EFECTIVO (Ya pag&oacute;)</option></select></div>
+  <div class="field"><label>Valor TR&Aacute;MITE prestado (No es ganancia)</label><input type="number" id="inpTramite" value="0" /></div>
+  <div class="field"><label>Valor SERVICIO (Tu ingreso real)</label><input type="number" id="inpServicio" /></div>
+  <div class="field"><label>Foto o Soporte</label><input type="file" id="inpSoporte" accept="image/*,application/pdf" capture="environment" /></div>
+  <div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cancelar</button><button type="button" class="btn btn-green" onclick="guardarTramite()">Guardar</button></div>
+</div></div>
+<div class="modal-bg" id="modalPago"><div class="modal">
+  <h3>Registrar Pago</h3><input type="hidden" id="pagoId" /><p id="pagoResumen" style="font-size:13px;background:#f1f5f9;padding:10px;border-radius:8px;"></p>
+  <div class="field"><label>Medio de pago</label><select id="inpMedioPago"><option value="Efectivo">Efectivo</option><option value="Nequi">Nequi</option><option value="Daviplata">Daviplata</option><option value="Transferencia">Transferencia</option></select></div>
+  <div class="field"><label>Soporte de Pago</label><input type="file" id="inpSoportePago" accept="image/*,application/pdf" capture="environment" /></div>
+  <div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cancelar</button><button type="button" class="btn btn-blue" onclick="confirmarPago()">Confirmar</button></div>
+</div></div>
+<div class="modal-bg" id="modalGasto"><div class="modal">
+  <h3>+ Gasto Moto</h3>
+  <div class="field"><label>Detalle</label><input type="text" id="inpDetalleGasto" /></div>
+  <div class="field"><label>Valor ($)</label><input type="number" id="inpValorGasto" /></div>
+  <div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cancelar</button><button type="button" class="btn btn-red" onclick="guardarGasto()">Guardar</button></div>
+</div></div>
+<div class="modal-bg" id="modalVerSoporte"><div class="modal" style="text-align:center;"><h3>Soporte</h3><div id="soporteContainer"></div><div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cerrar</button></div></div></div>
+<script>
+  let db = JSON.parse(localStorage.getItem("mensajeria_mauricio_db")) || { pendientes: [], pagados: [], gastos: [], cierres: [] };
+  const fmt = n => "$ " + Number(n || 0).toLocaleString("es-CO");
+  const hoyStr = () => new Date().toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const guardarDB = () => { localStorage.setItem("mensajeria_mauricio_db", JSON.stringify(db)); render(); };
+  function cambiarTab(t) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("tabPend").className = "tab"; document.getElementById("tabPag").className = "tab"; document.getElementById("tabGas").className = "tab";
+if (t === "pendientes") { document.getElementById("secPendientes").classList.add("active"); document.getElementById("tabPend").classList.add("active-red"); }
+else if (t === "pagados") { document.getElementById("secPagados").classList.add("active"); document.getElementById("tabPag").classList.add("active-green"); }
+else { document.getElementById("secGastos").classList.add("active"); document.getElementById("tabGas").classList.add("active-dark"); }
 }
-function fmt(num) { return "$ " + Number(num || 0).toLocaleString("es-CO"); }
-function hoyStr() {
-return new Date().toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric" });
-}
-function verificarClave() {
-const val = document.getElementById("txtClave").value.trim();
-if (val === CLAVE_APP) {
-document.getElementById("loginSub").textContent = "ACCESO AUTORIZADO";
-document.getElementById("loginSub").style.color = "#4ade80";
-document.getElementById("loginMsg").textContent = "BIENVENIDO A MENSAJERIA PERSONALIZADA MAURICIO RODRIGUEZ";
-setTimeout(() => {
-document.getElementById("loginScreen").style.display = "none";
-render();
-}, 900);
-} else {
-document.getElementById("loginMsg").textContent = "Clave incorrecta (es 1234)";
-document.getElementById("txtClave").value = "";
-}
-}
-function cambiarTab(tab) {
-document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-document.getElementById("tabPend").className = "tab";
-document.getElementById("tabPag").className = "tab";
-document.getElementById("tabGas").className = "tab";
-if (tab === "pendientes") {
-document.getElementById("secPendientes").classList.add("active");
-document.getElementById("tabPend").classList.add("active-red");
-} else if (tab === "pagados") {
-document.getElementById("secPagados").classList.add("active");
-document.getElementById("tabPag").classList.add("active-green");
-} else {
-document.getElementById("secGastos").classList.add("active");
-document.getElementById("tabGas").classList.add("active-dark");
-}
-}
-function leerArchivoBase64(inputFile) {
-return new Promise((resolve) => {
-const file = inputFile.files[0];
-if (!file) return resolve("");
-const reader = new FileReader();
-reader.onload = () => resolve(reader.result);
-reader.readAsDataURL(file);
-});
-}
-function cerrarModales() { document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open")); }
+const leerB64 = inp => new Promise(r => { const f = inp.files[0]; if (!f) return r(""); const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
+const cerrarModales = () => document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open"));
 function abrirModalTramite(id = "") {
-document.getElementById("editId").value = id;
-document.getElementById("inpSoporte").value = "";
-if (id) {
-const item = db.pendientes.find(x => x.id === id);
-document.getElementById("titModalTramite").textContent = "Editar Tramite";
-document.getElementById("grpModalidad").style.display = "none";
-document.getElementById("inpCliente").value = item.cliente;
-document.getElementById("inpDesc").value = item.desc;
-document.getElementById("inpTramite").value = item.tramite;
-document.getElementById("inpServicio").value = item.servicio;
-} else {
-document.getElementById("titModalTramite").textContent = "+ Nuevo Tramite";
-document.getElementById("grpModalidad").style.display = "block";
-document.getElementById("inpCliente").value = "";
-document.getElementById("inpDesc").value = "";
-document.getElementById("inpTramite").value = "0";
-document.getElementById("inpServicio").value = "";
-}
+document.getElementById("editId").value = id; document.getElementById("inpSoporte").value = "";
+if (id) { const x = db.pendientes.find(i => i.id === id); document.getElementById("titModalTramite").textContent = "Editar Tramite"; document.getElementById("grpModalidad").style.display = "none"; document.getElementById("inpCliente").value = x.cliente; document.getElementById("inpDesc").value = x.desc; document.getElementById("inpTramite").value = x.tramite; document.getElementById("inpServicio").value = x.servicio; }
+else { document.getElementById("titModalTramite").textContent = "+ Nuevo Tramite"; document.getElementById("grpModalidad").style.display = "block"; document.getElementById("inpCliente").value = ""; document.getElementById("inpDesc").value = ""; document.getElementById("inpTramite").value = "0"; document.getElementById("inpServicio").value = ""; }
 document.getElementById("modalTramite").classList.add("open");
 }
 async function guardarTramite() {
-const id = document.getElementById("editId").value;
-const cliente = document.getElementById("inpCliente").value.trim();
-const desc = document.getElementById("inpDesc").value.trim();
-const mod = document.getElementById("inpModalidad").value;
-const tramite = Number(document.getElementById("inpTramite").value) || 0;
-const servicio = Number(document.getElementById("inpServicio").value) || 0;
-if (!cliente || !desc || (tramite + servicio) <= 0) {
-alert("Completa el cliente, la descripcion y un valor mayor a 0.");
-return;
-}
-const soporteBase64 = await leerArchivoBase64(document.getElementById("inpSoporte"));
-if (id) {
-const idx = db.pendientes.findIndex(x => x.id === id);
-db.pendientes[idx].cliente = cliente;
-db.pendientes[idx].desc = desc;
-db.pendientes[idx].tramite = tramite;
-db.pendientes[idx].servicio = servicio;
-if (soporteBase64) db.pendientes[idx].soporte = soporteBase64;
-} else if (mod === "efectivo") {
-db.pagados.unshift({
-id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1,
-cliente, desc: tramite > 0 ? desc + " [Tram: " + fmt(tramite) + " - Contado]" : desc + " (Contado)",
-servicio, tipo: "Efectivo", soporte: soporteBase64
-});
-} else {
-db.pendientes.unshift({
-id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1,
-cliente, desc, tramite, servicio, soporte: soporteBase64
-});
-}
-cerrarModales();
-guardarDB();
+const id = document.getElementById("editId").value, cliente = document.getElementById("inpCliente").value.trim(), desc = document.getElementById("inpDesc").value.trim(), mod = document.getElementById("inpModalidad").value, tramite = Number(document.getElementById("inpTramite").value) || 0, servicio = Number(document.getElementById("inpServicio").value) || 0;
+if (!cliente || !desc || (tramite + servicio) <= 0) return alert("Completa los datos");
+const sop = await leerB64(document.getElementById("inpSoporte"));
+if (id) { const i = db.pendientes.findIndex(x => x.id === id); Object.assign(db.pendientes[i], { cliente, desc, tramite, servicio }); if (sop) db.pendientes[i].soporte = sop; }
+else if (mod === "efectivo") db.pagados.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente, desc: tramite > 0 ? desc + " [Tram: " + fmt(tramite) + "]" : desc, servicio, tipo: "Efectivo", soporte: sop });
+else db.pendientes.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente, desc, tramite, servicio, soporte: sop });
+cerrarModales(); guardarDB();
 }
 function abrirModalPago(id) {
-const item = db.pendientes.find(x => x.id === id);
-document.getElementById("pagoId").value = id;
-document.getElementById("inpSoportePago").value = "";
-document.getElementById("pagoResumen").innerHTML =
-"" + item.cliente + "
-" + item.desc + "
-" +
-"Tramite: " + fmt(item.tramite) + " | Ingreso Servicio: " + fmt(item.servicio) + "
-" +
-"Total recibido del cliente: " + fmt(item.tramite + item.servicio) + "";
+const x = db.pendientes.find(i => i.id === id); document.getElementById("pagoId").value = id; document.getElementById("inpSoportePago").value = "";
+document.getElementById("pagoResumen").innerHTML = "" + x.cliente + "
+" + x.desc + "
+Ingreso Servicio: " + fmt(x.servicio) + " | Total: " + fmt(x.tramite + x.servicio) + "";
 document.getElementById("modalPago").classList.add("open");
 }
 async function confirmarPago() {
-const id = document.getElementById("pagoId").value;
-const medio = document.getElementById("inpMedioPago").value;
-const item = db.pendientes.find(x => x.id === id);
-const nuevoSoporte = await leerArchivoBase64(document.getElementById("inpSoportePago"));
-db.pagados.unshift({
-id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1,
-cliente: item.cliente,
-desc: item.tramite > 0 ? item.desc + " [Tram: " + fmt(item.tramite) + " - " + medio + "]" : item.desc + " (" + medio + ")",
-servicio: item.servicio, tipo: medio === "Efectivo" ? "Efectivo" : "Credito",
-soporte: nuevoSoporte || item.soporte || ""
-});
-db.pendientes = db.pendientes.filter(x => x.id !== id);
-cerrarModales();
-guardarDB();
+const id = document.getElementById("pagoId").value, medio = document.getElementById("inpMedioPago").value, x = db.pendientes.find(i => i.id === id), sop = await leerB64(document.getElementById("inpSoportePago"));
+db.pagados.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente: x.cliente, desc: x.tramite > 0 ? x.desc + " [Tram: " + fmt(x.tramite) + " - " + medio + "]" : x.desc + " (" + medio + ")", servicio: x.servicio, tipo: medio === "Efectivo" ? "Efectivo" : "Credito", soporte: sop || x.soporte || "" });
+db.pendientes = db.pendientes.filter(i => i.id !== id); cerrarModales(); guardarDB();
 }
-function abrirModalGasto() {
-document.getElementById("inpDetalleGasto").value = "";
-document.getElementById("inpValorGasto").value = "";
-document.getElementById("modalGasto").classList.add("open");
-}
-function guardarGasto() {
-const detalle = document.getElementById("inpDetalleGasto").value.trim();
-const valor = Number(document.getElementById("inpValorGasto").value) || 0;
-if (!detalle || valor <= 0) return alert("Ingresa detalle y valor valido.");
-db.gastos.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, detalle, valor });
-cerrarModales();
-guardarDB();
-}
-function verSoporte(dataUrl) {
-const cont = document.getElementById("soporteContainer");
-if (dataUrl.startsWith("data:application/pdf")) {
-cont.innerHTML = '';
-} else {
-cont.innerHTML = '';
-}
-document.getElementById("modalVerSoporte").classList.add("open");
-}
-function verResumenMes() {
-const mesActual = new Date().getMonth() + 1;
-const mesStr = prompt("Numero del mes a consultar (1 al 12):", mesActual);
-if (!mesStr) return;
-const m = Number(mesStr);
-const efec = db.pagados.filter(x => x.mes === m && x.tipo === "Efectivo").reduce((a, b) => a + b.servicio, 0);
-const cred = db.pagados.filter(x => x.mes === m && x.tipo !== "Efectivo").reduce((a, b) => a + b.servicio, 0);
-const gas = db.gastos.filter(x => x.mes === m).reduce((a, b) => a + b.valor, 0);
-const porCob = db.pendientes.filter(x => x.mes === m).reduce((a, b) => a + b.tramite + b.servicio, 0);
-alert("RESUMEN DEL MES " + m + "\n--------------------------\nEfectivo: " + fmt(efec) + "\nCredito: " + fmt(cred) + "\nTOTAL INGRESOS: " + fmt(efec + cred) + "\nTOTAL GASTOS: " + fmt(gas) + "\nGANANCIA NETA: " + fmt((efec + cred) - gas) + "\nPendiente por cobrar: " + fmt(porCob));
-}
-function generarEstadoCuenta() {
-const clientes = [...new Set(db.pendientes.map(x => x.cliente))];
-if (clientes.length === 0) return alert("No hay clientes con cuentas pendientes.");
-const lista = clientes.map((c, i) => (i + 1) + " - " + c).join("\n");
-const sel = prompt("Escribe el NUMERO del cliente:\n\n" + lista);
-const idx = Number(sel) - 1;
-if (isNaN(idx) || !clientes[idx]) return;
-const cli = clientes[idx];
-const items = db.pendientes.filter(x => x.cliente === cli);
-const total = items.reduce((a, b) => a + b.tramite + b.servicio, 0);
-const w = window.open("", "_blank");
-w.document.write("Estado de Cuenta - " + cli + "body{font-family:Segoe UI,sans-serif;padding:30px;} table{width:100%;border-collapse:collapse;margin-top:20px;} th{background:#1e3a8a;color:white;padding:10px;text-align:left;} td{border:1px solid #cbd5e1;padding:8px;} .tot{font-weight:bold;background:#e2e8f0;}MENSAJERIA PERSONALIZADA MAURICIO RODRIGUEZCLIENTE / EMPRESA: " + cli.toUpperCase() + "
-FECHA DE CORTE: " + hoyStr() + "FechaDescripcionTramiteServicioTotal" + items.map(x => "" + x.fecha + "" + x.desc + "" + fmt(x.tramite) + "" + fmt(x.servicio) + "" + fmt(x.tramite + x.servicio) + "").join("") + "TOTAL A PAGAR" + fmt(total) + "Gracias por confiar en nosotros.");
-w.document.close();
-w.print();
-}
-function abrirCierre() {
-const op = prompt("Opciones de Cierre:\n1 = CIERRE DEL DIA\n2 = CIERRE DE MES", "1");
-if (op === "1") {
-const hoy = hoyStr();
-const ingHoy = db.pagados.filter(x => x.fecha === hoy).reduce((a, b) => a + b.servicio, 0);
-const gasHoy = db.gastos.filter(x => x.fecha === hoy).reduce((a, b) => a + b.valor, 0);
-alert("CIERRE DEL DIA (" + hoy + ")\n\nIngresos hoy: " + fmt(ingHoy) + "\nGastos hoy: " + fmt(gasHoy) + "\nGanancia neta hoy: " + fmt(ingHoy - gasHoy));
-} else if (op === "2") {
-if (!confirm("Seguro de realizar el CIERRE DE MES? Se archivaran los totales y se limpiaran pagados y gastos.")) return;
-db.cierres.push({ fecha: hoyStr(), pagados: db.pagados, gastos: db.gastos });
-db.pagados = []; db.gastos = [];
-guardarDB();
-alert("Cierre de mes realizado con exito.");
-}
-}
-function exportarRespaldo() {
-const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
-const a = document.createElement("a");
-a.href = URL.createObjectURL(blob);
-a.download = "Respaldo_Mensajeria_" + hoyStr().replace(///g, "-") + ".json";
-a.click();
-}
+function abrirModalGasto() { document.getElementById("inpDetalleGasto").value = ""; document.getElementById("inpValorGasto").value = ""; document.getElementById("modalGasto").classList.add("open"); }
+function guardarGasto() { const d = document.getElementById("inpDetalleGasto").value.trim(), v = Number(document.getElementById("inpValorGasto").value) || 0; if (!d || v <= 0) return alert("Datos invalidos"); db.gastos.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, detalle: d, valor: v }); cerrarModales(); guardarDB(); }
+function verSoporte(u) { document.getElementById("soporteContainer").innerHTML = u.startsWith("data:application/pdf") ? '' : ''; document.getElementById("modalVerSoporte").classList.add("open"); }
+function verResumenMes() { const m = Number(prompt("Mes (1-12):", new Date().getMonth() + 1)); if (!m) return; const ef = db.pagados.filter(x => x.mes === m && x.tipo === "Efectivo").reduce((a, b) => a + b.servicio, 0), cr = db.pagados.filter(x => x.mes === m && x.tipo !== "Efectivo").reduce((a, b) => a + b.servicio, 0), ga = db.gastos.filter(x => x.mes === m).reduce((a, b) => a + b.valor, 0); alert("MES " + m + "\nEfectivo: " + fmt(ef) + "\nCredito: " + fmt(cr) + "\nTotal Ingresos: " + fmt(ef + cr) + "\nGastos: " + fmt(ga) + "\nNeto: " + fmt(ef + cr - ga)); }
+function generarEstadoCuenta() { const cs = [...new Set(db.pendientes.map(x => x.cliente))]; if (!cs.length) return alert("Sin pendientes"); const idx = Number(prompt(cs.map((c, i) => (i + 1) + " - " + c).join("\n"))) - 1; if (!cs[idx]) return; const items = db.pendientes.filter(x => x.cliente === cs[idx]), tot = items.reduce((a, b) => a + b.tramite + b.servicio, 0), w = window.open("", "_blank"); w.document.write("ESTADO DE CUENTA - " + cs[idx] + "FechaDetalleTramiteServicioTotal" + items.map(x => "" + x.fecha + "" + x.desc + "" + fmt(x.tramite) + "" + fmt(x.servicio) + "" + fmt(x.tramite + x.servicio) + "").join("") + "TOTAL: " + fmt(tot) + ""); w.document.close(); w.print(); }
+function abrirCierre() { const op = prompt("1 = Cierre Dia | 2 = Cierre Mes", "1"); if (op === "1") { const h = hoyStr(), i = db.pagados.filter(x => x.fecha === h).reduce((a, b) => a + b.servicio, 0), g = db.gastos.filter(x => x.fecha === h).reduce((a, b) => a + b.valor, 0); alert("HOY (" + h + ")\nIngresos: " + fmt(i) + "\nGastos: " + fmt(g) + "\nNeto: " + fmt(i - g)); } else if (op === "2" && confirm("Archivar y limpiar mes?")) { db.cierres.push({ fecha: hoyStr(), pagados: db.pagados, gastos: db.gastos }); db.pagados = []; db.gastos = []; guardarDB(); } }
+function exportarRespaldo() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], { type: "application/json" })); a.download = "Respaldo.json"; a.click(); }
 function render() {
-const porCobrar = db.pendientes.reduce((a, b) => a + b.tramite + b.servicio, 0);
-const credito = db.pagados.filter(x => x.tipo !== "Efectivo").reduce((a, b) => a + b.servicio, 0);
-const efectivo = db.pagados.filter(x => x.tipo === "Efectivo").reduce((a, b) => a + b.servicio, 0);
-const ingresos = credito + efectivo;
-const egresos = db.gastos.reduce((a, b) => a + b.valor, 0);
-document.getElementById("cardPorCobrar").textContent = fmt(porCobrar);
-document.getElementById("cardCredito").textContent = fmt(credito);
-document.getElementById("cardEfectivo").textContent = fmt(efectivo);
-document.getElementById("cardIngresos").textContent = fmt(ingresos);
-document.getElementById("cardEgresos").textContent = fmt(egresos);
-document.getElementById("cardGanancia").textContent = fmt(ingresos - egresos);
-document.getElementById("cntPend").textContent = db.pendientes.length;
-document.getElementById("cntPag").textContent = db.pagados.length;
-document.getElementById("cntGas").textContent = db.gastos.length;
-document.getElementById("secPendientes").innerHTML = db.pendientes.length === 0
-? 'No hay cuentas pendientes por cobrar.'
-: db.pendientes.map(x => '' + x.cliente + '' + x.fecha + '' + x.desc + 'Tramite: ' + fmt(x.tramite) + 'Servicio: ' + fmt(x.servicio) + 'Total: ' + fmt(x.tramite + x.servicio) + 'Registrar PagoEditar' + (x.soporte ? 'Ver Soporte' : '') + '').join("");
-document.getElementById("secPagados").innerHTML = db.pagados.length === 0
-? 'Aun no hay pagos registrados.'
-: db.pagados.map(x => '' + x.cliente + '' + x.fecha + '' + x.desc + 'Ingreso Servicio: ' + fmt(x.servicio) + '' + x.tipo + '' + (x.soporte ? 'Ver Soporte' : '') + '').join("");
-document.getElementById("secGastos").innerHTML = db.gastos.length === 0
-? 'No hay gastos registrados.'
-: db.gastos.map(x => '' + x.detalle + '' + x.fecha + 'Gasto: ' + fmt(x.valor) + '').join("");
+const pc = db.pendientes.reduce((a, b) => a + b.tramite + b.servicio, 0), cr = db.pagados.filter(x => x.tipo !== "Efectivo").reduce((a, b) => a + b.servicio, 0), ef = db.pagados.filter(x => x.tipo === "Efectivo").reduce((a, b) => a + b.servicio, 0), ga = db.gastos.reduce((a, b) => a + b.valor, 0);
+document.getElementById("cardPorCobrar").textContent = fmt(pc); document.getElementById("cardCredito").textContent = fmt(cr); document.getElementById("cardEfectivo").textContent = fmt(ef); document.getElementById("cardIngresos").textContent = fmt(cr + ef); document.getElementById("cardEgresos").textContent = fmt(ga); document.getElementById("cardGanancia").textContent = fmt(cr + ef - ga);
+document.getElementById("cntPend").textContent = db.pendientes.length; document.getElementById("cntPag").textContent = db.pagados.length; document.getElementById("cntGas").textContent = db.gastos.length;
+document.getElementById("secPendientes").innerHTML = db.pendientes.map(x => '' + x.cliente + '' + x.fecha + '' + x.desc + 'Tram: ' + fmt(x.tramite) + 'Serv: ' + fmt(x.servicio) + 'Tot: ' + fmt(x.tramite + x.servicio) + 'PagarEditar' + (x.soporte ? 'Soporte' : '') + '').join("") || "Sin pendientes";
+document.getElementById("secPagados").innerHTML = db.pagados.map(x => '' + x.cliente + '' + x.fecha + '' + x.desc + 'Serv: ' + fmt(x.servicio) + '' + x.tipo + '' + (x.soporte ? 'Soporte' : '') + '').join("") || "Sin pagados";
+document.getElementById("secGastos").innerHTML = db.gastos.map(x => '' + x.detalle + '' + x.fecha + '' + fmt(x.valor) + '').join("") || "Sin gastos";
 }
+render();
