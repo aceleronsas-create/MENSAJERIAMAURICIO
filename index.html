@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0f172a" />
   <title>Mensajeria Mauricio Rodriguez</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --green: #10b981; --blue: #2563eb; --red: #ef4444; --amber: #d97706; --teal: #0f766e; --muted: #94a3b8; }
+    :root { --bg: #0f172a; --green: #10b981; --blue: #2563eb; --red: #ef4444; --amber: #d97706; --teal: #0f766e; --muted: #94a3b8; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #e2e8f0; color: #1e293b; padding-bottom: 40px; }
-    .btn { border: none; border-radius: 10px; padding: 12px 14px; font-weight: 700; font-size: 13px; color: white; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn { border: none; border-radius: 10px; padding: 12px 14px; font-weight: 700; font-size: 13px; color: white; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
     .btn-green { background: var(--green); } .btn-blue { background: var(--blue); } .btn-red { background: var(--red); } .btn-amber { background: var(--amber); } .btn-teal { background: var(--teal); } .btn-dark { background: #475569; }
     header { background: var(--bg); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100; }
     .author { font-size: 10px; color: var(--muted); font-style: italic; margin-bottom: 2px; }
@@ -96,60 +96,59 @@
   <div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cancelar</button><button type="button" class="btn btn-red" onclick="guardarGasto()">Guardar</button></div>
 </div></div>
 <div class="modal-bg" id="modalVerSoporte"><div class="modal" style="text-align:center;"><h3>Soporte</h3><div id="soporteContainer"></div><div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cerrar</button></div></div></div>
-<script>
-  let db = JSON.parse(localStorage.getItem("mensajeria_mauricio_db")) || { pendientes: [], pagados: [], gastos: [], cierres: [] };
-  const fmt = n => "$ " + Number(n || 0).toLocaleString("es-CO");
-  const hoyStr = () => new Date().toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric" });
-  const guardarDB = () => { localStorage.setItem("mensajeria_mauricio_db", JSON.stringify(db)); render(); };
+
+  <script>
+  var db = JSON.parse(localStorage.getItem("mensajeria_mauricio_db")) || { pendientes: [], pagados: [], gastos: [], cierres: [] };
+  function fmt(n) { return "$ " + Number(n || 0).toLocaleString("es-CO"); }
+  function hoyStr() { return new Date().toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric" }); }
+  function guardarDB() { localStorage.setItem("mensajeria_mauricio_db", JSON.stringify(db)); render(); }
   function cambiarTab(t) {
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(function(s) { s.classList.remove("active"); });
     document.getElementById("tabPend").className = "tab"; document.getElementById("tabPag").className = "tab"; document.getElementById("tabGas").className = "tab";
-if (t === "pendientes") { document.getElementById("secPendientes").classList.add("active"); document.getElementById("tabPend").classList.add("active-red"); }
-else if (t === "pagados") { document.getElementById("secPagados").classList.add("active"); document.getElementById("tabPag").classList.add("active-green"); }
-else { document.getElementById("secGastos").classList.add("active"); document.getElementById("tabGas").classList.add("active-dark"); }
-}
-const leerB64 = inp => new Promise(r => { const f = inp.files[0]; if (!f) return r(""); const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(f); });
-const cerrarModales = () => document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open"));
-function abrirModalTramite(id = "") {
-document.getElementById("editId").value = id; document.getElementById("inpSoporte").value = "";
-if (id) { const x = db.pendientes.find(i => i.id === id); document.getElementById("titModalTramite").textContent = "Editar Tramite"; document.getElementById("grpModalidad").style.display = "none"; document.getElementById("inpCliente").value = x.cliente; document.getElementById("inpDesc").value = x.desc; document.getElementById("inpTramite").value = x.tramite; document.getElementById("inpServicio").value = x.servicio; }
-else { document.getElementById("titModalTramite").textContent = "+ Nuevo Tramite"; document.getElementById("grpModalidad").style.display = "block"; document.getElementById("inpCliente").value = ""; document.getElementById("inpDesc").value = ""; document.getElementById("inpTramite").value = "0"; document.getElementById("inpServicio").value = ""; }
-document.getElementById("modalTramite").classList.add("open");
-}
-async function guardarTramite() {
-const id = document.getElementById("editId").value, cliente = document.getElementById("inpCliente").value.trim(), desc = document.getElementById("inpDesc").value.trim(), mod = document.getElementById("inpModalidad").value, tramite = Number(document.getElementById("inpTramite").value) || 0, servicio = Number(document.getElementById("inpServicio").value) || 0;
-if (!cliente || !desc || (tramite + servicio) <= 0) return alert("Completa los datos");
-const sop = await leerB64(document.getElementById("inpSoporte"));
-if (id) { const i = db.pendientes.findIndex(x => x.id === id); Object.assign(db.pendientes[i], { cliente, desc, tramite, servicio }); if (sop) db.pendientes[i].soporte = sop; }
-else if (mod === "efectivo") db.pagados.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente, desc: tramite > 0 ? desc + " [Tram: " + fmt(tramite) + "]" : desc, servicio, tipo: "Efectivo", soporte: sop });
-else db.pendientes.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente, desc, tramite, servicio, soporte: sop });
-cerrarModales(); guardarDB();
-}
-function abrirModalPago(id) {
-const x = db.pendientes.find(i => i.id === id); document.getElementById("pagoId").value = id; document.getElementById("inpSoportePago").value = "";
-document.getElementById("pagoResumen").innerHTML = "" + x.cliente + "
-" + x.desc + "
-Ingreso Servicio: " + fmt(x.servicio) + " | Total: " + fmt(x.tramite + x.servicio) + "";
-document.getElementById("modalPago").classList.add("open");
-}
-async function confirmarPago() {
-const id = document.getElementById("pagoId").value, medio = document.getElementById("inpMedioPago").value, x = db.pendientes.find(i => i.id === id), sop = await leerB64(document.getElementById("inpSoportePago"));
-db.pagados.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente: x.cliente, desc: x.tramite > 0 ? x.desc + " [Tram: " + fmt(x.tramite) + " - " + medio + "]" : x.desc + " (" + medio + ")", servicio: x.servicio, tipo: medio === "Efectivo" ? "Efectivo" : "Credito", soporte: sop || x.soporte || "" });
-db.pendientes = db.pendientes.filter(i => i.id !== id); cerrarModales(); guardarDB();
-}
-function abrirModalGasto() { document.getElementById("inpDetalleGasto").value = ""; document.getElementById("inpValorGasto").value = ""; document.getElementById("modalGasto").classList.add("open"); }
-function guardarGasto() { const d = document.getElementById("inpDetalleGasto").value.trim(), v = Number(document.getElementById("inpValorGasto").value) || 0; if (!d || v <= 0) return alert("Datos invalidos"); db.gastos.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, detalle: d, valor: v }); cerrarModales(); guardarDB(); }
-function verSoporte(u) { document.getElementById("soporteContainer").innerHTML = u.startsWith("data:application/pdf") ? '' : ''; document.getElementById("modalVerSoporte").classList.add("open"); }
-function verResumenMes() { const m = Number(prompt("Mes (1-12):", new Date().getMonth() + 1)); if (!m) return; const ef = db.pagados.filter(x => x.mes === m && x.tipo === "Efectivo").reduce((a, b) => a + b.servicio, 0), cr = db.pagados.filter(x => x.mes === m && x.tipo !== "Efectivo").reduce((a, b) => a + b.servicio, 0), ga = db.gastos.filter(x => x.mes === m).reduce((a, b) => a + b.valor, 0); alert("MES " + m + "\nEfectivo: " + fmt(ef) + "\nCredito: " + fmt(cr) + "\nTotal Ingresos: " + fmt(ef + cr) + "\nGastos: " + fmt(ga) + "\nNeto: " + fmt(ef + cr - ga)); }
-function generarEstadoCuenta() { const cs = [...new Set(db.pendientes.map(x => x.cliente))]; if (!cs.length) return alert("Sin pendientes"); const idx = Number(prompt(cs.map((c, i) => (i + 1) + " - " + c).join("\n"))) - 1; if (!cs[idx]) return; const items = db.pendientes.filter(x => x.cliente === cs[idx]), tot = items.reduce((a, b) => a + b.tramite + b.servicio, 0), w = window.open("", "_blank"); w.document.write("ESTADO DE CUENTA - " + cs[idx] + "FechaDetalleTramiteServicioTotal" + items.map(x => "" + x.fecha + "" + x.desc + "" + fmt(x.tramite) + "" + fmt(x.servicio) + "" + fmt(x.tramite + x.servicio) + "").join("") + "TOTAL: " + fmt(tot) + ""); w.document.close(); w.print(); }
-function abrirCierre() { const op = prompt("1 = Cierre Dia | 2 = Cierre Mes", "1"); if (op === "1") { const h = hoyStr(), i = db.pagados.filter(x => x.fecha === h).reduce((a, b) => a + b.servicio, 0), g = db.gastos.filter(x => x.fecha === h).reduce((a, b) => a + b.valor, 0); alert("HOY (" + h + ")\nIngresos: " + fmt(i) + "\nGastos: " + fmt(g) + "\nNeto: " + fmt(i - g)); } else if (op === "2" && confirm("Archivar y limpiar mes?")) { db.cierres.push({ fecha: hoyStr(), pagados: db.pagados, gastos: db.gastos }); db.pagados = []; db.gastos = []; guardarDB(); } }
-function exportarRespaldo() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], { type: "application/json" })); a.download = "Respaldo.json"; a.click(); }
-function render() {
-const pc = db.pendientes.reduce((a, b) => a + b.tramite + b.servicio, 0), cr = db.pagados.filter(x => x.tipo !== "Efectivo").reduce((a, b) => a + b.servicio, 0), ef = db.pagados.filter(x => x.tipo === "Efectivo").reduce((a, b) => a + b.servicio, 0), ga = db.gastos.reduce((a, b) => a + b.valor, 0);
-document.getElementById("cardPorCobrar").textContent = fmt(pc); document.getElementById("cardCredito").textContent = fmt(cr); document.getElementById("cardEfectivo").textContent = fmt(ef); document.getElementById("cardIngresos").textContent = fmt(cr + ef); document.getElementById("cardEgresos").textContent = fmt(ga); document.getElementById("cardGanancia").textContent = fmt(cr + ef - ga);
-document.getElementById("cntPend").textContent = db.pendientes.length; document.getElementById("cntPag").textContent = db.pagados.length; document.getElementById("cntGas").textContent = db.gastos.length;
-document.getElementById("secPendientes").innerHTML = db.pendientes.map(x => '' + x.cliente + '' + x.fecha + '' + x.desc + 'Tram: ' + fmt(x.tramite) + 'Serv: ' + fmt(x.servicio) + 'Tot: ' + fmt(x.tramite + x.servicio) + 'PagarEditar' + (x.soporte ? 'Soporte' : '') + '').join("") || "Sin pendientes";
-document.getElementById("secPagados").innerHTML = db.pagados.map(x => '' + x.cliente + '' + x.fecha + '' + x.desc + 'Serv: ' + fmt(x.servicio) + '' + x.tipo + '' + (x.soporte ? 'Soporte' : '') + '').join("") || "Sin pagados";
-document.getElementById("secGastos").innerHTML = db.gastos.map(x => '' + x.detalle + '' + x.fecha + '' + fmt(x.valor) + '').join("") || "Sin gastos";
+    if (t === "pendientes") { document.getElementById("secPendientes").classList.add("active"); document.getElementById("tabPend").classList.add("active-red"); }
+    else if (t === "pagados") { document.getElementById("secPagados").classList.add("active"); document.getElementById("tabPag").classList.add("active-green"); }
+    else { document.getElementById("secGastos").classList.add("active"); document.getElementById("tabGas").classList.add("active-dark"); }
+  }
+  function leerB64(inp) { return new Promise(function(r) { var f = inp.files[0]; if (!f) return r(""); var rd = new FileReader(); rd.onload = function() { r(rd.result); }; rd.readAsDataURL(f); }); }
+  function cerrarModales() { document.querySelectorAll(".modal-bg").forEach(function(m) { m.classList.remove("open"); }); }
+  function abrirModalTramite(id) {
+    id = id || ""; document.getElementById("editId").value = id; document.getElementById("inpSoporte").value = "";
+    if (id) { var x = db.pendientes.find(function(i) { return i.id === id; }); document.getElementById("titModalTramite").textContent = "Editar Tramite"; document.getElementById("grpModalidad").style.display = "none"; document.getElementById("inpCliente").value = x.cliente; document.getElementById("inpDesc").value = x.desc; document.getElementById("inpTramite").value = x.tramite; document.getElementById("inpServicio").value = x.servicio; }
+    else { document.getElementById("titModalTramite").textContent = "+ Nuevo Tramite"; document.getElementById("grpModalidad").style.display = "block"; document.getElementById("inpCliente").value = ""; document.getElementById("inpDesc").value = ""; document.getElementById("inpTramite").value = "0"; document.getElementById("inpServicio").value = ""; }
+    document.getElementById("modalTramite").classList.add("open");
+  }
+  async function guardarTramite() {
+    var id = document.getElementById("editId").value, cliente = document.getElementById("inpCliente").value.trim(), desc = document.getElementById("inpDesc").value.trim(), mod = document.getElementById("inpModalidad").value, tramite = Number(document.getElementById("inpTramite").value) || 0, servicio = Number(document.getElementById("inpServicio").value) || 0;
+    if (!cliente || !desc || (tramite + servicio) <= 0) return alert("Completa los datos");
+    var sop = await leerB64(document.getElementById("inpSoporte"));
+    if (id) { var i = db.pendientes.findIndex(function(x) { return x.id === id; }); db.pendientes[i].cliente = cliente; db.pendientes[i].desc = desc; db.pendientes[i].tramite = tramite; db.pendientes[i].servicio = servicio; if (sop) db.pendientes[i].soporte = sop; }
+    else if (mod === "efectivo") db.pagados.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente: cliente, desc: tramite > 0 ? desc + " [Tram: " + fmt(tramite) + "]" : desc, servicio: servicio, tipo: "Efectivo", soporte: sop });
+    else db.pendientes.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente: cliente, desc: desc, tramite: tramite, servicio: servicio, soporte: sop });
+    cerrarModales(); guardarDB();
+  }
+  function abrirModalPago(id) {
+    var x = db.pendientes.find(function(i) { return i.id === id; }); document.getElementById("pagoId").value = id; document.getElementById("inpSoportePago").value = "";
+    document.getElementById("pagoResumen").innerHTML = "<b>" + x.cliente + "</b><br>" + x.desc + "<br>Ingreso Servicio: <b>" + fmt(x.servicio) + "</b> | Total: <b>" + fmt(x.tramite + x.servicio) + "</b>";
+    document.getElementById("modalPago").classList.add("open");
+  }
+  async function confirmarPago() {
+    var id = document.getElementById("pagoId").value, medio = document.getElementById("inpMedioPago").value, x = db.pendientes.find(function(i) { return i.id === id; }), sop = await leerB64(document.getElementById("inpSoportePago"));
+    db.pagados.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente: x.cliente, desc: x.tramite > 0 ? x.desc + " [Tram: " + fmt(x.tramite) + " - " + medio + "]" : x.desc + " (" + medio + ")", servicio: x.servicio, tipo: medio === "Efectivo" ? "Efectivo" : "Credito", soporte: sop || x.soporte || "" });
+    db.pendientes = db.pendientes.filter(function(i) { return i.id !== id; }); cerrarModales(); guardarDB();
+  }
+  function abrirModalGasto() { document.getElementById("inpDetalleGasto").value = ""; document.getElementById("inpValorGasto").value = ""; document.getElementById("modalGasto").classList.add("open"); }
+  function guardarGasto() { var d = document.getElementById("inpDetalleGasto").value.trim(), v = Number(document.getElementById("inpValorGasto").value) || 0; if (!d || v <= 0) return alert("Datos invalidos"); db.gastos.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, detalle: d, valor: v }); cerrarModales(); guardarDB(); }
+  function verSoporte(u) { document.getElementById("soporteContainer").innerHTML = u.indexOf("data:application/pdf") === 0 ? '<iframe src="' + u + '" style="width:100%;height:350px;border:none;"></iframe>' : '<img id="soportePreview" src="' + u + '" />'; document.getElementById("modalVerSoporte").classList.add("open"); }
+  function verResumenMes() { var m = Number(prompt("Mes (1-12):", new Date().getMonth() + 1)); if (!m) return; var ef = db.pagados.filter(function(x) { return x.mes === m && x.tipo === "Efectivo"; }).reduce(function(a, b) { return a + b.servicio; }, 0), cr = db.pagados.filter(function(x) { return x.mes === m && x.tipo !== "Efectivo"; }).reduce(function(a, b) { return a + b.servicio; }, 0), ga = db.gastos.filter(function(x) { return x.mes === m; }).reduce(function(a, b) { return a + b.valor; }, 0); alert("MES " + m + "\nEfectivo: " + fmt(ef) + "\nCredito: " + fmt(cr) + "\nTotal Ingresos: " + fmt(ef + cr) + "\nGastos: " + fmt(ga) + "\nNeto: " + fmt(ef + cr - ga)); }
+  function generarEstadoCuenta() { var cs = Array.from(new Set(db.pendientes.map(function(x) { return x.cliente; }))); if (!cs.length) return alert("Sin pendientes"); var idx = Number(prompt(cs.map(function(c, i) { return (i + 1) + " - " + c; }).join("\n"))) - 1; if (!cs[idx]) return; var items = db.pendientes.filter(function(x) { return x.cliente === cs[idx]; }), tot = items.reduce(function(a, b) { return a + b.tramite + b.servicio; }, 0), w = window.open("", "_blank"); w.document.write("<h2>ESTADO DE CUENTA - " + cs[idx] + "</h2><table border='1' cellpadding='8'><tr><th>Fecha</th><th>Detalle</th><th>Tramite</th><th>Servicio</th><th>Total</th></tr>" + items.map(function(x) { return "<tr><td>" + x.fecha + "</td><td>" + x.desc + "</td><td>" + fmt(x.tramite) + "</td><td>" + fmt(x.servicio) + "</td><td>" + fmt(x.tramite + x.servicio) + "</td></tr>"; }).join("") + "</table><h3>TOTAL: " + fmt(tot) + "</h3>"); w.document.close(); w.print(); }
+  function abrirCierre() { var op = prompt("1 = Cierre Dia | 2 = Cierre Mes", "1"); if (op === "1") { var h = hoyStr(), i = db.pagados.filter(function(x) { return x.fecha === h; }).reduce(function(a, b) { return a + b.servicio; }, 0), g = db.gastos.filter(function(x) { return x.fecha === h; }).reduce(function(a, b) { return a + b.valor; }, 0); alert("HOY (" + h + ")\nIngresos: " + fmt(i) + "\nGastos: " + fmt(g) + "\nNeto: " + fmt(i - g)); } else if (op === "2" && confirm("Archivar y limpiar mes?")) { db.cierres.push({ fecha: hoyStr(), pagados: db.pagados, gastos: db.gastos }); db.pagados = []; db.gastos = []; guardarDB(); } }
+  function exportarRespaldo() { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], { type: "application/json" })); a.download = "Respaldo.json"; a.click(); }
+  function render() {
+    var pc = db.pendientes.reduce(function(a, b) { return a + b.tramite + b.servicio; }, 0), cr = db.pagados.filter(function(x) { return x.tipo !== "Efectivo"; }).reduce(function(a, b) { return a + b.servicio; }, 0), ef = db.pagados.filter(function(x) { return x.tipo === "Efectivo"; }).reduce(function(a, b) { return a + b.servicio; }, 0), ga = db.gastos.reduce(function(a, b) { return a + b.valor; }, 0);
+    document.getElementById("cardPorCobrar").textContent = fmt(pc); document.getElementById("cardCredito").textContent = fmt(cr); document.getElementById("cardEfectivo").textContent = fmt(ef); document.getElementById("cardIngresos").textContent = fmt(cr + ef); document.getElementById("cardEgresos").textContent = fmt(ga); document.getElementById("cardGanancia").textContent = fmt(cr + ef - ga);
+    document.getElementById("cntPend").textContent = db.pendientes.length; document.getElementById("cntPag").textContent = db.pagados.length; document.getElementById("cntGas").textContent = db.gastos.length;
+document.getElementById("secPendientes").innerHTML = db.pendientes.map(function(x) { return '' + x.cliente + '' + x.fecha + '' + x.desc + 'Tram: ' + fmt(x.tramite) + 'Serv: ' + fmt(x.servicio) + 'Tot: ' + fmt(x.tramite + x.servicio) + 'PagarEditar' + (x.soporte ? 'Soporte' : '') + ''; }).join("") || "Sin pendientes";
+document.getElementById("secPagados").innerHTML = db.pagados.map(function(x) { return '' + x.cliente + '' + x.fecha + '' + x.desc + 'Serv: ' + fmt(x.servicio) + '' + x.tipo + '' + (x.soporte ? 'Soporte' : '') + ''; }).join("") || "Sin pagados";
+document.getElementById("secGastos").innerHTML = db.gastos.map(function(x) { return '' + x.detalle + '' + x.fecha + '' + fmt(x.valor) + ''; }).join("") || "Sin gastos";
 }
 render();
