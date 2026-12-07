@@ -171,6 +171,27 @@ function enviarWhatsAppCuenta(cli){
   txt+="--------------------------\n*TOTAL A PAGAR: "+f(tot)+"*\n\n_Gracias por confiar en nosotros._";
   window.location.href="https://whatsapp.com"+encodeURIComponent(txt);
 }
+function descargarWord(cli,logo){
+  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
+  var modal=document.getElementById("mS");
+  var box=modal.querySelector(".mod");
+  var html='<style>@media print{body *{visibility:hidden}#areaCuenta,#areaCuenta *{visibility:visible}#areaCuenta{position:fixed;left:0;top:0;width:100%;border:none}}</style>';
+  html+='<div id="areaCuenta" style="position:relative;overflow:hidden;text-align:left;background:#fff;padding:16px;border:1px solid #cbd5e1;border-radius:10px">';
+  if(logo)html+='<img src="'+logo+'" style="position:absolute;left:10px;top:35px;width:160px;height:160px;opacity:0.14;pointer-events:none;z-index:0"/>';
+  html+='<div style="position:relative;z-index:1">';
+  html+='<div style="text-align:right;margin-bottom:10px"><h3 style="color:#0f172a;margin:0;font-size:14px">MENSAJER&Iacute;A PERSONALIZADA<br>MAURICIO RODR&Iacute;GUEZ</h3><span style="color:#1e3a8a;font-weight:bold;font-size:10px">ESTADO DE CUENTA / COBRO</span></div>';
+  html+='<div style="font-size:12px;background:rgba(248,250,252,0.85);padding:8px;border-radius:6px;margin-bottom:10px;border:1px solid #e2e8f0"><b>CLIENTE:</b> '+cli.toUpperCase()+'<br><b>FECHA:</b> '+hoy()+'</div>';
+  html+='<table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#1e3a8a;color:#fff"><th style="padding:6px;text-align:left">Detalle</th><th style="padding:6px;text-align:right">Tr&aacute;m.</th><th style="padding:6px;text-align:right">Serv.</th><th style="padding:6px;text-align:right">Total</th></tr>';
+  html+=it.map(function(x){return'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:6px">'+x.d+'<br><small style="color:#64748b">'+x.f+'</small></td><td style="padding:6px;text-align:right">'+f(x.t)+'</td><td style="padding:6px;text-align:right">'+f(x.s)+'</td><td style="padding:6px;text-align:right"><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
+  html+='<tr style="background:#e2e8f0;font-weight:bold"><td colspan="3" style="padding:8px;text-align:right">TOTAL A PAGAR:</td><td style="padding:8px;text-align:right;color:#166534;font-size:13px">'+f(tot)+'</td></tr></table>';
+  html+='<p style="text-align:center;margin:16px 0 4px;font-style:italic;font-size:11px"><b>Gracias por confiar en nosotros.</b></p></div></div>';
+  html+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
+  html+='<button class="btn g" onclick="enviarWhatsAppCuenta(\''+cli.replace(/'/g,"")+'\')">WhatsApp</button>';
+  html+='<button class="btn b" onclick="window.print()">Guardar PDF</button>';
+  html+='<button class="btn r" onclick="restaurarSoporte()">Cerrar</button></div>';
+  box.innerHTML=html;
+  modal.classList.add("open");
+}
 
 
 </script>
