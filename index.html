@@ -154,6 +154,23 @@ document.getElementById("s2").innerHTML=db.g.map(function(x){return'<div class="
 document.getElementById("s3").innerHTML=db.e.map(function(x){return'<div class="item e"><b>'+x.d+'</b> <small>('+x.f+')</small><div><span class="bg" style="background:#fee2e2">'+f(x.v)+'</span></div></div>'}).join("")||"<p style='text-align:center'>Sin gastos</p>";
 }
 ren();
+    function editarDesdeArriba(){
+  if(!db.p.length)return alert("No hay tramites pendientes para editar o borrar");
+  var l=db.p.map(function(x,i){return(i+1)+" - "+x.c+" ("+x.d+" | "+f(x.t+x.s)+")"}).join("\n");
+  var idx=Number(prompt("Escribe el NUMERO del tramite:\n\n"+l))-1;
+  if(!db.p[idx])return;
+  var acc=prompt("Cliente: "+db.p[idx].c+"\n\n1 = EDITAR datos\n2 = BORRAR / ELIMINAR este tramite","1");
+  if(acc==="1"){
+    openT(db.p[idx].id);
+  }else if(acc==="2"){
+    if(confirm("¿Seguro que deseas BORRAR este tramite de "+db.p[idx].c+"?")){
+      db.p.splice(idx,1);
+      sv();
+      alert("Tramite eliminado correctamente.");
+    }
+  }
+}
+
 </script>
 </body>
 </html>
