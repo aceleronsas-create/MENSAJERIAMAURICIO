@@ -1,157 +1,138 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Mensajeria Mauricio Rodriguez</title>
-  <style>
-    :root { --bg: #0f172a; --green: #10b981; --blue: #2563eb; --red: #ef4444; --amber: #d97706; --teal: #0f766e; --muted: #94a3b8; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #e2e8f0; color: #1e293b; padding-bottom: 40px; }
-    .btn { border: none; border-radius: 10px; padding: 12px 14px; font-weight: 700; font-size: 13px; color: white; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .btn-green { background: var(--green); } .btn-blue { background: var(--blue); } .btn-red { background: var(--red); } .btn-amber { background: var(--amber); } .btn-teal { background: var(--teal); } .btn-dark { background: #475569; }
-    header { background: var(--bg); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100; }
-    .author { font-size: 10px; color: var(--muted); font-style: italic; margin-bottom: 2px; }
-    header h2 { margin: 0; font-size: 15px; }
-    .actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 12px; max-width: 1100px; margin: 0 auto; }
-    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 12px 12px; max-width: 1100px; margin: 0 auto; }
-    .stat-card { background: white; border-radius: 10px; padding: 10px; text-align: center; border: 1px solid #cbd5e1; }
-    .stat-card .lbl { font-size: 10px; font-weight: 700; color: #475569; text-transform: uppercase; }
-    .stat-card .val { font-size: 17px; font-weight: 800; margin-top: 4px; color: #0f172a; }
-    .val-red { color: #dc2626 !important; } .val-green { color: #16a34a !important; }
-    .tabs { display: flex; gap: 6px; padding: 0 12px 10px; max-width: 1100px; margin: 0 auto; }
-    .tab { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: 700; font-size: 12px; background: #cbd5e1; color: #334155; cursor: pointer; }
-    .tab.active-red { background: #b91c1c; color: white; } .tab.active-green { background: #166534; color: white; } .tab.active-dark { background: #334155; color: white; }
-    .section { display: none; padding: 0 12px; max-width: 1100px; margin: 0 auto; }
-    .section.active { display: block; }
-    .item-card { background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; border-left: 5px solid #b91c1c; }
-    .item-card.paid { border-left-color: #166534; } .item-card.expense { border-left-color: #dc2626; }
-    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .item-title { font-weight: 800; font-size: 15px; } .item-date { font-size: 11px; color: #64748b; }
-    .item-desc { font-size: 13px; color: #334155; margin: 5px 0 8px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
-    .badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: #f1f5f9; }
-    .badge-serv { background: #dcfce7; color: #166534; } .badge-tram { background: #fef3c7; color: #92400e; } .badge-tot { background: #fee2e2; color: #991b1b; }
-    .item-actions { display: flex; gap: 6px; margin-top: 10px; border-top: 1px solid #f1f5f9; padding-top: 8px; }
-    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 6px; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 500; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .modal-bg.open { display: flex; }
-    .modal { background: white; border-radius: 14px; width: 100%; max-width: 440px; padding: 18px; max-height: 90vh; overflow-y: auto; }
-    .field { margin-bottom: 10px; } .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .field input, .field select { width: 100%; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-    .modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
-    #soportePreview { max-width: 100%; max-height: 320px; border-radius: 8px; display: block; margin: 10px auto; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mensajeria Mauricio</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#e2e8f0;color:#1e293b;padding-bottom:40px}
+header{background:#0f172a;color:#fff;padding:14px}
+.aut{font-size:10px;color:#94a3b8;font-style:italic}
+h2{margin:2px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.btn{border:0;border-radius:10px;padding:12px;font-weight:700;font-size:13px;color:#fff;cursor:pointer}
+.g{background:#10b981}.r{background:#ef4444}.a{background:#d97706}.t{background:#0f766e}.d{background:#475569}.b{background:#2563eb}
+.card{background:#fff;border-radius:10px;padding:10px;text-align:center;border:1px solid #cbd5e1}
+.lbl{font-size:10px;font-weight:700;color:#475569}
+.val{font-size:17px;font-weight:800;margin-top:4px}
+.tabs{display:flex;gap:6px;padding:0 12px 10px}
+.tab{flex:1;padding:10px;border:0;border-radius:8px;font-weight:700;font-size:12px;background:#cbd5e1}
+.tab.ar{background:#b91c1c;color:#fff}.tab.ag{background:#166534;color:#fff}.tab.ad{background:#334155;color:#fff}
+.sec{display:none;padding:0 12px}.sec.act{display:block}
+.item{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border-left:5px solid #b91c1c}
+.item.p{border-left-color:#166534}.item.e{border-left-color:#dc2626}
+.bg{display:inline-block;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;margin:4px 4px 0 0;background:#f1f5f9}
+.mbg{position:fixed;inset:0;background:rgba(15,23,42,.8);z-index:99;display:none;align-items:center;justify-content:center;padding:16px}
+.mbg.open{display:flex}
+.mod{background:#fff;border-radius:14px;width:100%;max-width:420px;padding:18px}
+input,select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;margin:4px 0 10px}
+</style>
 </head>
 <body>
-<header>
-  <div class="author">Creado por Edinson Cordero</div>
-  <h2>MENSAJER&Iacute;A PERSONALIZADA MAURICIO RODR&Iacute;GUEZ</h2>
-</header>
-<div class="actions-grid">
-  <button type="button" class="btn btn-green" onclick="abrirModalTramite()">+ NUEVO TR&Aacute;MITE</button>
-  <button type="button" class="btn btn-red" onclick="abrirModalGasto()">+ GASTO MOTO</button>
-  <button type="button" class="btn btn-amber" onclick="verResumenMes()">RESUMEN MES</button>
-  <button type="button" class="btn btn-teal" onclick="generarEstadoCuenta()">ESTADO CUENTA</button>
-  <button type="button" class="btn btn-dark" onclick="abrirCierre()">CIERRE D&Iacute;A / MES</button>
-  <button type="button" class="btn btn-blue" onclick="exportarRespaldo()">RESPALDO</button>
+<header><div class="aut">Creado por Edinson Cordero</div><h2>MENSAJERIA PERSONALIZADA MAURICIO RODRIGUEZ</h2></header>
+<div class="grid">
+<button class="btn g" onclick="openT()">+ NUEVO TRAMITE</button>
+<button class="btn r" onclick="openG()">+ GASTO MOTO</button>
+<button class="btn a" onclick="resMes()">RESUMEN MES</button>
+<button class="btn t" onclick="estCta()">ESTADO CUENTA</button>
+<button class="btn d" onclick="cierre()">CIERRE DIA / MES</button>
+<button class="btn b" onclick="resp()">RESPALDO</button>
 </div>
-<div class="cards-grid">
-  <div class="stat-card"><div class="lbl">Por Cobrar</div><div class="val val-red" id="cardPorCobrar">$ 0</div></div>
-  <div class="stat-card"><div class="lbl">Pagos Cr&eacute;dito</div><div class="val" id="cardCredito">$ 0</div></div>
-  <div class="stat-card"><div class="lbl">Ingresos Efectivo</div><div class="val" id="cardEfectivo">$ 0</div></div>
-  <div class="stat-card"><div class="lbl">Total Ingresos</div><div class="val" id="cardIngresos">$ 0</div></div>
-  <div class="stat-card"><div class="lbl">Total Egresos</div><div class="val" id="cardEgresos">$ 0</div></div>
-  <div class="stat-card"><div class="lbl">Ganancia Neta</div><div class="val val-green" id="cardGanancia">$ 0</div></div>
+<div class="grid" style="padding-top:0">
+<div class="card"><div class="lbl">POR COBRAR</div><div class="val" style="color:#dc2626" id="c1">$ 0</div></div>
+<div class="card"><div class="lbl">PAGOS CREDITO</div><div class="val" id="c2">$ 0</div></div>
+<div class="card"><div class="lbl">INGRESOS EFECTIVO</div><div class="val" id="c3">$ 0</div></div>
+<div class="card"><div class="lbl">TOTAL INGRESOS</div><div class="val" id="c4">$ 0</div></div>
+<div class="card"><div class="lbl">TOTAL EGRESOS</div><div class="val" id="c5">$ 0</div></div>
+<div class="card"><div class="lbl">GANANCIA NETA</div><div class="val" style="color:#16a34a" id="c6">$ 0</div></div>
 </div>
 <div class="tabs">
-  <button type="button" class="tab active-red" id="tabPend" onclick="cambiarTab('pendientes')">1. POR COBRAR (<span id="cntPend">0</span>)</button>
-  <button type="button" class="tab" id="tabPag" onclick="cambiarTab('pagados')">2. PAGADOS (<span id="cntPag">0</span>)</button>
-  <button type="button" class="tab" id="tabGas" onclick="cambiarTab('gastos')">3. GASTOS (<span id="cntGas">0</span>)</button>
+<button class="tab ar" id="t1" onclick="tab(1)">1. POR COBRAR (<span id="n1">0</span>)</button>
+<button class="tab" id="t2" onclick="tab(2)">2. PAGADOS (<span id="n2">0</span>)</button>
+<button class="tab" id="t3" onclick="tab(3)">3. GASTOS (<span id="n3">0</span>)</button>
 </div>
-<div id="secPendientes" class="section active"></div>
-<div id="secPagados" class="section"></div>
-<div id="secGastos" class="section"></div>
-<div class="modal-bg" id="modalTramite"><div class="modal">
-  <h3 id="titModalTramite">+ Nuevo Tr&aacute;mite</h3><input type="hidden" id="editId" />
-  <div class="field"><label>Empresa / Cliente</label><input type="text" id="inpCliente" /></div>
-  <div class="field"><label>Descripci&oacute;n</label><input type="text" id="inpDesc" /></div>
-  <div class="field" id="grpModalidad"><label>Modalidad</label><select id="inpModalidad"><option value="credito">CR&Eacute;DITO (Por Cobrar)</option><option value="efectivo">EFECTIVO (Ya pag&oacute;)</option></select></div>
-  <div class="field"><label>Valor TR&Aacute;MITE prestado (No es ganancia)</label><input type="number" id="inpTramite" value="0" /></div>
-  <div class="field"><label>Valor SERVICIO (Tu ingreso real)</label><input type="number" id="inpServicio" /></div>
-  <div class="field"><label>Foto o Soporte</label><input type="file" id="inpSoporte" accept="image/*,application/pdf" capture="environment" /></div>
-  <div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cancelar</button><button type="button" class="btn btn-green" onclick="guardarTramite()">Guardar</button></div>
-</div></div>
-<div class="modal-bg" id="modalPago"><div class="modal">
-  <h3>Registrar Pago</h3><input type="hidden" id="pagoId" /><p id="pagoResumen" style="font-size:13px;background:#f1f5f9;padding:10px;border-radius:8px;"></p>
-  <div class="field"><label>Medio de pago</label><select id="inpMedioPago"><option value="Efectivo">Efectivo</option><option value="Nequi">Nequi</option><option value="Daviplata">Daviplata</option><option value="Transferencia">Transferencia</option></select></div>
-  <div class="field"><label>Soporte de Pago</label><input type="file" id="inpSoportePago" accept="image/*,application/pdf" capture="environment" /></div>
-  <div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cancelar</button><button type="button" class="btn btn-blue" onclick="confirmarPago()">Confirmar</button></div>
-</div></div>
-<div class="modal-bg" id="modalGasto"><div class="modal">
-  <h3>+ Gasto Moto</h3>
-  <div class="field"><label>Detalle</label><input type="text" id="inpDetalleGasto" /></div>
-  <div class="field"><label>Valor ($)</label><input type="number" id="inpValorGasto" /></div>
-  <div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cancelar</button><button type="button" class="btn btn-red" onclick="guardarGasto()">Guardar</button></div>
-</div></div>
-<div class="modal-bg" id="modalVerSoporte"><div class="modal" style="text-align:center;"><h3>Soporte</h3><div id="soporteContainer"></div><div class="modal-footer"><button type="button" class="btn btn-dark" onclick="cerrarModales()">Cerrar</button></div></div></div>
+<div id="s1" class="sec act"></div><div id="s2" class="sec"></div><div id="s3" class="sec"></div>
 
-  <script>
-  var db = JSON.parse(localStorage.getItem("mensajeria_mauricio_db")) || { pendientes: [], pagados: [], gastos: [], cierres: [] };
-  function fmt(n) { return "$ " + Number(n || 0).toLocaleString("es-CO"); }
-  function hoyStr() { return new Date().toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric" }); }
-  function guardarDB() { localStorage.setItem("mensajeria_mauricio_db", JSON.stringify(db)); render(); }
-  function cambiarTab(t) {
-    document.querySelectorAll(".section").forEach(function(s) { s.classList.remove("active"); });
-    document.getElementById("tabPend").className = "tab"; document.getElementById("tabPag").className = "tab"; document.getElementById("tabGas").className = "tab";
-    if (t === "pendientes") { document.getElementById("secPendientes").classList.add("active"); document.getElementById("tabPend").classList.add("active-red"); }
-    else if (t === "pagados") { document.getElementById("secPagados").classList.add("active"); document.getElementById("tabPag").classList.add("active-green"); }
-    else { document.getElementById("secGastos").classList.add("active"); document.getElementById("tabGas").classList.add("active-dark"); }
-  }
-  function leerB64(inp) { return new Promise(function(r) { var f = inp.files[0]; if (!f) return r(""); var rd = new FileReader(); rd.onload = function() { r(rd.result); }; rd.readAsDataURL(f); }); }
-  function cerrarModales() { document.querySelectorAll(".modal-bg").forEach(function(m) { m.classList.remove("open"); }); }
-  function abrirModalTramite(id) {
-    id = id || ""; document.getElementById("editId").value = id; document.getElementById("inpSoporte").value = "";
-    if (id) { var x = db.pendientes.find(function(i) { return i.id === id; }); document.getElementById("titModalTramite").textContent = "Editar Tramite"; document.getElementById("grpModalidad").style.display = "none"; document.getElementById("inpCliente").value = x.cliente; document.getElementById("inpDesc").value = x.desc; document.getElementById("inpTramite").value = x.tramite; document.getElementById("inpServicio").value = x.servicio; }
-    else { document.getElementById("titModalTramite").textContent = "+ Nuevo Tramite"; document.getElementById("grpModalidad").style.display = "block"; document.getElementById("inpCliente").value = ""; document.getElementById("inpDesc").value = ""; document.getElementById("inpTramite").value = "0"; document.getElementById("inpServicio").value = ""; }
-    document.getElementById("modalTramite").classList.add("open");
-  }
-  async function guardarTramite() {
-    var id = document.getElementById("editId").value, cliente = document.getElementById("inpCliente").value.trim(), desc = document.getElementById("inpDesc").value.trim(), mod = document.getElementById("inpModalidad").value, tramite = Number(document.getElementById("inpTramite").value) || 0, servicio = Number(document.getElementById("inpServicio").value) || 0;
-    if (!cliente || !desc || (tramite + servicio) <= 0) return alert("Completa los datos");
-    var sop = await leerB64(document.getElementById("inpSoporte"));
-    if (id) { var i = db.pendientes.findIndex(function(x) { return x.id === id; }); db.pendientes[i].cliente = cliente; db.pendientes[i].desc = desc; db.pendientes[i].tramite = tramite; db.pendientes[i].servicio = servicio; if (sop) db.pendientes[i].soporte = sop; }
-    else if (mod === "efectivo") db.pagados.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente: cliente, desc: tramite > 0 ? desc + " [Tram: " + fmt(tramite) + "]" : desc, servicio: servicio, tipo: "Efectivo", soporte: sop });
-    else db.pendientes.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente: cliente, desc: desc, tramite: tramite, servicio: servicio, soporte: sop });
-    cerrarModales(); guardarDB();
-  }
-  function abrirModalPago(id) {
-    var x = db.pendientes.find(function(i) { return i.id === id; }); document.getElementById("pagoId").value = id; document.getElementById("inpSoportePago").value = "";
-    document.getElementById("pagoResumen").innerHTML = "<b>" + x.cliente + "</b><br>" + x.desc + "<br>Ingreso Servicio: <b>" + fmt(x.servicio) + "</b> | Total: <b>" + fmt(x.tramite + x.servicio) + "</b>";
-    document.getElementById("modalPago").classList.add("open");
-  }
-  async function confirmarPago() {
-    var id = document.getElementById("pagoId").value, medio = document.getElementById("inpMedioPago").value, x = db.pendientes.find(function(i) { return i.id === id; }), sop = await leerB64(document.getElementById("inpSoportePago"));
-    db.pagados.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, cliente: x.cliente, desc: x.tramite > 0 ? x.desc + " [Tram: " + fmt(x.tramite) + " - " + medio + "]" : x.desc + " (" + medio + ")", servicio: x.servicio, tipo: medio === "Efectivo" ? "Efectivo" : "Credito", soporte: sop || x.soporte || "" });
-    db.pendientes = db.pendientes.filter(function(i) { return i.id !== id; }); cerrarModales(); guardarDB();
-  }
-  function abrirModalGasto() { document.getElementById("inpDetalleGasto").value = ""; document.getElementById("inpValorGasto").value = ""; document.getElementById("modalGasto").classList.add("open"); }
-  function guardarGasto() { var d = document.getElementById("inpDetalleGasto").value.trim(), v = Number(document.getElementById("inpValorGasto").value) || 0; if (!d || v <= 0) return alert("Datos invalidos"); db.gastos.unshift({ id: Date.now().toString(), fecha: hoyStr(), mes: new Date().getMonth() + 1, detalle: d, valor: v }); cerrarModales(); guardarDB(); }
-  function verSoporte(u) { document.getElementById("soporteContainer").innerHTML = u.indexOf("data:application/pdf") === 0 ? '<iframe src="' + u + '" style="width:100%;height:350px;border:none;"></iframe>' : '<img id="soportePreview" src="' + u + '" />'; document.getElementById("modalVerSoporte").classList.add("open"); }
-  function verResumenMes() { var m = Number(prompt("Mes (1-12):", new Date().getMonth() + 1)); if (!m) return; var ef = db.pagados.filter(function(x) { return x.mes === m && x.tipo === "Efectivo"; }).reduce(function(a, b) { return a + b.servicio; }, 0), cr = db.pagados.filter(function(x) { return x.mes === m && x.tipo !== "Efectivo"; }).reduce(function(a, b) { return a + b.servicio; }, 0), ga = db.gastos.filter(function(x) { return x.mes === m; }).reduce(function(a, b) { return a + b.valor; }, 0); alert("MES " + m + "\nEfectivo: " + fmt(ef) + "\nCredito: " + fmt(cr) + "\nTotal Ingresos: " + fmt(ef + cr) + "\nGastos: " + fmt(ga) + "\nNeto: " + fmt(ef + cr - ga)); }
-  function generarEstadoCuenta() { var cs = Array.from(new Set(db.pendientes.map(function(x) { return x.cliente; }))); if (!cs.length) return alert("Sin pendientes"); var idx = Number(prompt(cs.map(function(c, i) { return (i + 1) + " - " + c; }).join("\n"))) - 1; if (!cs[idx]) return; var items = db.pendientes.filter(function(x) { return x.cliente === cs[idx]; }), tot = items.reduce(function(a, b) { return a + b.tramite + b.servicio; }, 0), w = window.open("", "_blank"); w.document.write("<h2>ESTADO DE CUENTA - " + cs[idx] + "</h2><table border='1' cellpadding='8'><tr><th>Fecha</th><th>Detalle</th><th>Tramite</th><th>Servicio</th><th>Total</th></tr>" + items.map(function(x) { return "<tr><td>" + x.fecha + "</td><td>" + x.desc + "</td><td>" + fmt(x.tramite) + "</td><td>" + fmt(x.servicio) + "</td><td>" + fmt(x.tramite + x.servicio) + "</td></tr>"; }).join("") + "</table><h3>TOTAL: " + fmt(tot) + "</h3>"); w.document.close(); w.print(); }
-  function abrirCierre() { var op = prompt("1 = Cierre Dia | 2 = Cierre Mes", "1"); if (op === "1") { var h = hoyStr(), i = db.pagados.filter(function(x) { return x.fecha === h; }).reduce(function(a, b) { return a + b.servicio; }, 0), g = db.gastos.filter(function(x) { return x.fecha === h; }).reduce(function(a, b) { return a + b.valor; }, 0); alert("HOY (" + h + ")\nIngresos: " + fmt(i) + "\nGastos: " + fmt(g) + "\nNeto: " + fmt(i - g)); } else if (op === "2" && confirm("Archivar y limpiar mes?")) { db.cierres.push({ fecha: hoyStr(), pagados: db.pagados, gastos: db.gastos }); db.pagados = []; db.gastos = []; guardarDB(); } }
-  function exportarRespaldo() { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], { type: "application/json" })); a.download = "Respaldo.json"; a.click(); }
-  function render() {
-    var pc = db.pendientes.reduce(function(a, b) { return a + b.tramite + b.servicio; }, 0), cr = db.pagados.filter(function(x) { return x.tipo !== "Efectivo"; }).reduce(function(a, b) { return a + b.servicio; }, 0), ef = db.pagados.filter(function(x) { return x.tipo === "Efectivo"; }).reduce(function(a, b) { return a + b.servicio; }, 0), ga = db.gastos.reduce(function(a, b) { return a + b.valor; }, 0);
-    document.getElementById("cardPorCobrar").textContent = fmt(pc); document.getElementById("cardCredito").textContent = fmt(cr); document.getElementById("cardEfectivo").textContent = fmt(ef); document.getElementById("cardIngresos").textContent = fmt(cr + ef); document.getElementById("cardEgresos").textContent = fmt(ga); document.getElementById("cardGanancia").textContent = fmt(cr + ef - ga);
-    document.getElementById("cntPend").textContent = db.pendientes.length; document.getElementById("cntPag").textContent = db.pagados.length; document.getElementById("cntGas").textContent = db.gastos.length;
-document.getElementById("secPendientes").innerHTML = db.pendientes.map(function(x) { return '' + x.cliente + '' + x.fecha + '' + x.desc + 'Tram: ' + fmt(x.tramite) + 'Serv: ' + fmt(x.servicio) + 'Tot: ' + fmt(x.tramite + x.servicio) + 'PagarEditar' + (x.soporte ? 'Soporte' : '') + ''; }).join("") || "Sin pendientes";
-document.getElementById("secPagados").innerHTML = db.pagados.map(function(x) { return '' + x.cliente + '' + x.fecha + '' + x.desc + 'Serv: ' + fmt(x.servicio) + '' + x.tipo + '' + (x.soporte ? 'Soporte' : '') + ''; }).join("") || "Sin pagados";
-document.getElementById("secGastos").innerHTML = db.gastos.map(function(x) { return '' + x.detalle + '' + x.fecha + '' + fmt(x.valor) + ''; }).join("") || "Sin gastos";
+<div class="mbg" id="mT"><div class="mod">
+<h3 id="titT">+ Nuevo Tramite</h3><input type="hidden" id="eid">
+<label>Cliente</label><input id="cli">
+<label>Descripcion</label><input id="des">
+<div id="gMod"><label>Modalidad</label><select id="mod"><option value="c">CREDITO (Por Cobrar)</option><option value="e">EFECTIVO (Ya pago)</option></select></div>
+<label>Valor TRAMITE (No es ganancia)</label><input type="number" id="tra" value="0">
+<label>Valor SERVICIO (Tu ingreso)</label><input type="number" id="ser">
+<label>Soporte (Camara/Foto)</label><input type="file" id="sop" accept="image/*">
+<button class="btn g" onclick="saveT()">Guardar</button> <button class="btn d" onclick="closeM()">Cancelar</button>
+</div></div>
+
+<div class="mbg" id="mP"><div class="mod">
+<h3>Registrar Pago</h3><input type="hidden" id="pid"><p id="pRes"></p>
+<label>Medio</label><select id="med"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia</option></select>
+<label>Soporte Pago</label><input type="file" id="sopP" accept="image/*">
+<button class="btn b" onclick="confP()">Confirmar</button> <button class="btn d" onclick="closeM()">Cancelar</button>
+</div></div>
+
+<div class="mbg" id="mG"><div class="mod">
+<h3>+ Gasto Moto</h3>
+<label>Detalle</label><input id="gd"><label>Valor ($)</label><input type="number" id="gv">
+<button class="btn r" onclick="saveG()">Guardar</button> <button class="btn d" onclick="closeM()">Cancelar</button>
+</div></div>
+
+<div class="mbg" id="mS"><div class="mod" style="text-align:center">
+<h3>Soporte</h3><img id="imgS" style="max-width:100%;max-height:300px"><br><br>
+<button class="btn d" onclick="closeM()">Cerrar</button>
+</div></div>
+
+<script>
+var db=JSON.parse(localStorage.getItem("mm_db"))||{p:[],g:[],e:[],c:[]};
+function f(n){return "$ "+Number(n||0).toLocaleString("es-CO")}
+function hoy(){return new Date().toLocaleDateString("es-CO")}
+function sv(){localStorage.setItem("mm_db",JSON.stringify(db));ren()}
+function closeM(){document.querySelectorAll(".mbg").forEach(function(x){x.classList.remove("open")})}
+function tab(n){
+["s1","s2","s3"].forEach(function(x){document.getElementById(x).classList.remove("act")});
+["t1","t2","t3"].forEach(function(x){document.getElementById(x).className="tab"});
+document.getElementById("s"+n).classList.add("act");
+document.getElementById("t"+n).classList.add(n===1?"ar":n===2?"ag":"ad");
 }
-render();
+function b64(el){return new Promise(function(r){if(!el.files[0])return r("");var fr=new FileReader();fr.onload=function(){r(fr.result)};fr.readAsDataURL(el.files[0])})}
+function openT(id){
+document.getElementById("eid").value=id||"";document.getElementById("sop").value="";
+if(id){var x=db.p.find(function(i){return i.id===id});document.getElementById("titT").textContent="Editar";document.getElementById("gMod").style.display="none";document.getElementById("cli").value=x.c;document.getElementById("des").value=x.d;document.getElementById("tra").value=x.t;document.getElementById("ser").value=x.s;}
+else{document.getElementById("titT").textContent="+ Nuevo Tramite";document.getElementById("gMod").style.display="block";document.getElementById("cli").value="";document.getElementById("des").value="";document.getElementById("tra").value="0";document.getElementById("ser").value="";}
+document.getElementById("mT").classList.add("open");
+}
+async function saveT(){
+var id=document.getElementById("eid").value,c=document.getElementById("cli").value.trim(),d=document.getElementById("des").value.trim(),m=document.getElementById("mod").value,t=Number(document.getElementById("tra").value)||0,s=Number(document.getElementById("ser").value)||0;
+if(!c||!d||(t+s)<=0)return alert("Completa los datos");
+var sp=await b64(document.getElementById("sop"));
+if(id){var i=db.p.findIndex(function(x){return x.id===id});db.p[i].c=c;db.p[i].d=d;db.p[i].t=t;db.p[i].s=s;if(sp)db.p[i].sp=sp;}
+else if(m==="e")db.g.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:c,d:t>0?d+" [Tram: "+f(t)+"]":d,s:s,tp:"Efectivo",sp:sp});
+else db.p.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:c,d:d,t:t,s:s,sp:sp});
+closeM();sv();
+}
+function openP(id){var x=db.p.find(function(i){return i.id===id});document.getElementById("pid").value=id;document.getElementById("sopP").value="";document.getElementById("pRes").innerHTML="<b>"+x.c+"</b><br>Servicio: <b>"+f(x.s)+"</b> | Total: <b>"+f(x.t+x.s)+"</b>";document.getElementById("mP").classList.add("open");}
+async function confP(){
+var id=document.getElementById("pid").value,md=document.getElementById("med").value,x=db.p.find(function(i){return i.id===id}),sp=await b64(document.getElementById("sopP"));
+db.g.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:x.c,d:x.t>0?x.d+" [Tram: "+f(x.t)+" - "+md+"]":x.d+" ("+md+")",s:x.s,tp:md==="Efectivo"?"Efectivo":"Credito",sp:sp||x.sp||""});
+db.p=db.p.filter(function(i){return i.id!==id});closeM();sv();
+}
+function openG(){document.getElementById("gd").value="";document.getElementById("gv").value="";document.getElementById("mG").classList.add("open");}
+function saveG(){var d=document.getElementById("gd").value.trim(),v=Number(document.getElementById("gv").value)||0;if(!d||v<=0)return alert("Datos invalidos");db.e.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,d:d,v:v});closeM();sv();}
+function verS(u){document.getElementById("imgS").src=u;document.getElementById("mS").classList.add("open");}
+function resMes(){var m=Number(prompt("Mes (1-12):",new Date().getMonth()+1));if(!m)return;var ef=db.g.filter(function(x){return x.m===m&&x.tp==="Efectivo"}).reduce(function(a,b){return a+b.s},0),cr=db.g.filter(function(x){return x.m===m&&x.tp!=="Efectivo"}).reduce(function(a,b){return a+b.s},0),ga=db.e.filter(function(x){return x.m===m}).reduce(function(a,b){return a+b.v},0);alert("MES "+m+"\nEfectivo: "+f(ef)+"\nCredito: "+f(cr)+"\nIngresos: "+f(ef+cr)+"\nGastos: "+f(ga)+"\nNeto: "+f(ef+cr-ga));}
+function estCta(){var cs=Array.from(new Set(db.p.map(function(x){return x.c})));if(!cs.length)return alert("Sin pendientes");var i=Number(prompt(cs.map(function(c,k){return(k+1)+" - "+c}).join("\n")))-1;if(!cs[i])return;var it=db.p.filter(function(x){return x.c===cs[i]}),tot=it.reduce(function(a,b){return a+b.t+b.s},0),w=window.open("","_blank");w.document.write("<h2>ESTADO DE CUENTA - "+cs[i]+"</h2><table border='1' cellpadding='8'><tr><th>Fecha</th><th>Detalle</th><th>Tramite</th><th>Servicio</th><th>Total</th></tr>"+it.map(function(x){return"<tr><td>"+x.f+"</td><td>"+x.d+"</td><td>"+f(x.t)+"</td><td>"+f(x.s)+"</td><td>"+f(x.t+x.s)+"</td></tr>"}).join("")+"</table><h3>TOTAL: "+f(tot)+"</h3>");w.document.close();w.print();}
+function cierre(){var op=prompt("1 = Cierre Dia | 2 = Cierre Mes","1");if(op==="1"){var h=hoy(),i=db.g.filter(function(x){return x.f===h}).reduce(function(a,b){return a+b.s},0),g=db.e.filter(function(x){return x.f===h}).reduce(function(a,b){return a+b.v},0);alert("HOY ("+h+")\nIngresos: "+f(i)+"\nGastos: "+f(g)+"\nNeto: "+f(i-g));}else if(op==="2"&&confirm("Archivar y limpiar mes?")){db.c.push({f:hoy(),g:db.g,e:db.e});db.g=[];db.e=[];sv();}}
+function resp(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));a.download="Respaldo.json";a.click();}
+function ren(){
+var pc=db.p.reduce(function(a,b){return a+b.t+b.s},0),cr=db.g.filter(function(x){return x.tp!=="Efectivo"}).reduce(function(a,b){return a+b.s},0),ef=db.g.filter(function(x){return x.tp==="Efectivo"}).reduce(function(a,b){return a+b.s},0),ga=db.e.reduce(function(a,b){return a+b.v},0);
+document.getElementById("c1").textContent=f(pc);document.getElementById("c2").textContent=f(cr);document.getElementById("c3").textContent=f(ef);document.getElementById("c4").textContent=f(cr+ef);document.getElementById("c5").textContent=f(ga);document.getElementById("c6").textContent=f(cr+ef-ga);
+document.getElementById("n1").textContent=db.p.length;document.getElementById("n2").textContent=db.g.length;document.getElementById("n3").textContent=db.e.length;
+document.getElementById("s1").innerHTML=db.p.map(function(x){return'<div class="item"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg">Tram: '+f(x.t)+'</span><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg" style="background:#fee2e2">Tot: '+f(x.t+x.s)+'</span><div style="margin-top:8px"><button class="btn b" style="padding:6px 10px;font-size:11px" onclick="openP(\''+x.id+'\')">Pagar</button> <button class="btn a" style="padding:6px 10px;font-size:11px" onclick="openT(\''+x.id+'\')">Editar</button>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div></div>'}).join("")||"<p style='text-align:center'>Sin pendientes</p>";
+document.getElementById("s2").innerHTML=db.g.map(function(x){return'<div class="item p"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg">'+x.tp+'</span>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div>'}).join("")||"<p style='text-align:center'>Sin pagados</p>";
+document.getElementById("s3").innerHTML=db.e.map(function(x){return'<div class="item e"><b>'+x.d+'</b> <small>('+x.f+')</small><div><span class="bg" style="background:#fee2e2">'+f(x.v)+'</span></div></div>'}).join("")||"<p style='text-align:center'>Sin gastos</p>";
+}
+ren();
 </script>
 </body>
 </html>
