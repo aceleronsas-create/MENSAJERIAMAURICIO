@@ -152,3 +152,6 @@ document.getElementById("secPagados").innerHTML = db.pagados.map(function(x) { r
 document.getElementById("secGastos").innerHTML = db.gastos.map(function(x) { return '' + x.detalle + '' + x.fecha + '' + fmt(x.valor) + ''; }).join("") || "Sin gastos";
 }
 render();
+</script>
+</body>
+</html>
