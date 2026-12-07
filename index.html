@@ -131,6 +131,40 @@ ren();
   document.body.removeChild(a);
   alert("Descargando archivo Word: Cuenta_"+cli.replace(/\s+/g,"_")+".doc\nRevisa tus notificaciones o la carpeta Descargas.");
 }
+  function descargarWord(cli,logo){
+  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
+  var modal=document.getElementById("mS");
+  var box=modal.querySelector(".mod");
+  var html='<style>@media print{body *{visibility:hidden}#areaCuenta,#areaCuenta *{visibility:visible}#areaCuenta{position:fixed;left:0;top:0;width:100%;border:none}}</style>';
+  html+='<div id="areaCuenta" style="text-align:left;background:#fff;padding:14px;border:1px solid #cbd5e1;border-radius:10px">';
+  if(logo)html+='<div style="text-align:center;margin-bottom:8px"><img src="'+logo+'" style="width:85px;height:85px;border-radius:10px;object-fit:cover"/></div>';
+  html+='<h3 style="text-align:center;color:#0f172a;margin:2px 0;font-size:15px">MENSAJER&Iacute;A PERSONALIZADA MAURICIO RODR&Iacute;GUEZ</h3>';
+  html+='<p style="text-align:center;color:#1e3a8a;font-weight:bold;font-size:11px;margin:0 0 10px">ESTADO DE CUENTA / COBRO</p>';
+  html+='<div style="font-size:12px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:10px"><b>CLIENTE:</b> '+cli.toUpperCase()+'<br><b>FECHA:</b> '+hoy()+'</div>';
+  html+='<table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#1e3a8a;color:#fff"><th style="padding:6px;text-align:left">Detalle</th><th style="padding:6px;text-align:right">Tr&aacute;m.</th><th style="padding:6px;text-align:right">Serv.</th><th style="padding:6px;text-align:right">Total</th></tr>';
+  html+=it.map(function(x){return'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:6px">'+x.d+'<br><small style="color:#64748b">'+x.f+'</small></td><td style="padding:6px;text-align:right">'+f(x.t)+'</td><td style="padding:6px;text-align:right">'+f(x.s)+'</td><td style="padding:6px;text-align:right"><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
+  html+='<tr style="background:#e2e8f0;font-weight:bold"><td colspan="3" style="padding:8px;text-align:right">TOTAL A PAGAR:</td><td style="padding:8px;text-align:right;color:#166534;font-size:13px">'+f(tot)+'</td></tr></table>';
+  html+='<p style="text-align:center;margin:14px 0 4px;font-style:italic;font-size:11px"><b>Gracias por confiar en nosotros.</b></p></div>';
+  html+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
+  html+='<button class="btn g" onclick="enviarWhatsAppCuenta(\''+cli.replace(/'/g,"")+'\')">WhatsApp</button>';
+  html+='<button class="btn b" onclick="window.print()">Guardar PDF</button>';
+  html+='<button class="btn r" onclick="restaurarSoporte()">Cerrar</button></div>';
+  box.innerHTML=html;
+  modal.classList.add("open");
+}
+function enviarWhatsAppCuenta(cli){
+  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
+  var txt="*MENSAJERÍA PERSONALIZADA MAURICIO RODRÍGUEZ*\n*ESTADO DE CUENTA*\n\n*Cliente:* "+cli.toUpperCase()+"\n*Fecha:* "+hoy()+"\n--------------------------\n";
+  it.forEach(function(x){txt+="• "+x.f+" - "+x.d+": "+f(x.t+x.s)+"\n";});
+  txt+="--------------------------\n*TOTAL A PAGAR: "+f(tot)+"*\n\n_Gracias por confiar en nosotros._";
+  window.open("https://wa.me"+encodeURIComponent(txt),"_blank");
+}
+function restaurarSoporte(){
+  var modal=document.getElementById("mS");
+  modal.querySelector(".mod").innerHTML='<h3>Soporte</h3><img id="imgS" style="max-width:100%;max-height:300px"><br><br><button class="btn r" onclick="closeM()">Cerrar</button>';
+  modal.classList.remove("open");
+}
+
 
 </script>
 </body>
