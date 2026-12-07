@@ -277,6 +277,40 @@ function descargarWord(cli,logo){
   box.innerHTML=html;
   modal.classList.add("open");
 }
+function descargarWord(cli,logo){
+  var it=db.p.filter(function(x){return x.c===cli});
+  var sumT=it.reduce(function(a,b){return a+b.t},0);
+  var sumS=it.reduce(function(a,b){return a+b.s},0);
+  var tot=sumT+sumS;
+  var txt="*MAURICIO RODRIGUEZ - MENSAJERIA Y TRAMITES*\n*ESTADO DE CUENTA*\n\n*Cliente:* "+cli.toUpperCase()+"\n*Fecha de corte:* "+hoy()+"\n--------------------------\n";
+  it.forEach(function(x){txt+="- "+x.f+" - "+x.d+": "+f(x.t+x.s)+"\n";});
+  txt+="--------------------------\n*TOTAL A PAGAR: "+f(tot)+"*\n\n_Agradecemos su confianza._";
+  var modal=document.getElementById("mS");
+  var box=modal.querySelector(".mod");
+  var html='<style>@media print{body *{visibility:hidden}#areaCuenta,#areaCuenta *{visibility:visible}#areaCuenta{position:fixed;left:0;top:0;width:100%;border:none}}</style>';
+  html+='<div id="areaCuenta" style="background:#fff;padding:14px;border:1px solid #cbd5e1;border-radius:10px;text-align:left;color:#334155">';
+  html+='<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;margin-bottom:10px;gap:8px">';
+  html+='<div style="flex:1">'+(logo?'<img src="'+logo+'" style="max-width:105px;max-height:55px;object-fit:contain"/>':'')+'</div>';
+  html+='<div style="flex:1.4;text-align:right;line-height:1.3">';
+  html+='<div style="font-size:10px;color:#64748b;font-weight:700">ESTADO DE CUENTA</div>';
+  html+='<div style="font-size:11px;color:#0284c7;font-weight:800">MAURICIO RODR&Iacute;GUEZ - MENSAJER&Iacute;A Y TR&Aacute;MITES</div>';
+  html+='<div style="font-size:9px;color:#64748b">Fecha de corte: '+hoy()+'</div></div></div>';
+  html+='<div style="display:flex;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:8px;margin-bottom:10px;font-size:10px">';
+  html+='<div><div style="color:#64748b;font-size:8px;font-weight:700">CLIENTE / EMPRESA:</div><div style="font-weight:800;font-size:12px;color:#0f172a">'+cli.toUpperCase()+'</div></div>';
+  html+='<div style="text-align:right"><div style="color:#64748b;font-size:8px;font-weight:700">ESTADO DE CUENTA</div><div style="font-weight:800;color:#0f172a">PENDIENTE DE PAGO</div></div></div>';
+  html+='<table style="width:100%;border-collapse:collapse;font-size:9.5px">';
+  html+='<tr style="background:#0e7490;color:#fff"><th style="padding:5px;text-align:left">Fecha</th><th style="padding:5px;text-align:left">Descripci&oacute;n</th><th style="padding:5px;text-align:right">V. Tr&aacute;m.</th><th style="padding:5px;text-align:right">V. Serv.</th><th style="padding:5px;text-align:right">Total</th></tr>';
+  html+=it.map(function(x){return'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:5px">'+x.f+'</td><td style="padding:5px">'+x.d+'</td><td style="padding:5px;text-align:right">'+f(x.t)+'</td><td style="padding:5px;text-align:right">'+f(x.s)+'</td><td style="padding:5px;text-align:right"><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
+  html+='<tr style="background:#e0f2fe;font-weight:bold;color:#0f172a"><td colspan="2" style="padding:6px;text-align:right">TOTALES A PAGAR:</td><td style="padding:6px;text-align:right">'+f(sumT)+'</td><td style="padding:6px;text-align:right">'+f(sumS)+'</td><td style="padding:6px;text-align:right;color:#0369a1">'+f(tot)+'</td></tr></table>';
+  html+='<p style="text-align:center;margin:14px 0 4px;font-style:italic;font-size:10px;color:#0284c7">Agradecemos su confianza.</p></div>';
+  html+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
+  html+='<a id="btnWaLink" class="btn g" style="text-decoration:none">WhatsApp</a>';
+  html+='<button type="button" class="btn b" onclick="window.print()">Guardar PDF</button>';
+  html+='<button type="button" class="btn r" onclick="restaurarSoporte()">Cerrar</button></div>';
+  box.innerHTML=html;
+  document.getElementById("btnWaLink").href="https:"+"https://whatsapp.com"+encodeURIComponent(txt);
+  modal.classList.add("open");
+}
 
 
 </script>
