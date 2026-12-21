@@ -311,7 +311,39 @@ function descargarWord(cli,logo){
   document.getElementById("btnWaLink").href="https:"+"https://whatsapp.com"+encodeURIComponent(txt);
   modal.classList.add("open");
 }
+var URL_NUBE = "https://google.com";
 
+function cargarDesdeNube() {
+  fetch(URL_NUBE)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data && data.p) {
+        db.p = data.p;
+        db.g = data.g || [];
+        db.e = data.e || [];
+        localStorage.setItem("mm_db", JSON.stringify(db));
+        ren();
+      }
+    })
+    .catch(function() {});
+}
+
+function sv() {
+  localStorage.setItem("mm_db", JSON.stringify(db));
+  ren();
+  var payload = {
+    p: db.p.map(function(x) { return {id:x.id, f:x.f, m:x.m, c:x.c, d:x.d, t:x.t, s:x.s}; }),
+    g: db.g.map(function(x) { return {id:x.id, f:x.f, m:x.m, c:x.c, d:x.d, s:x.s, tp:x.tp}; }),
+    e: db.e.map(function(x) { return {id:x.id, f:x.f, m:x.m, d:x.d, v:x.v}; })
+  };
+  fetch(URL_NUBE, {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify(payload)
+  }).catch(function() {});
+}
+
+cargarDesdeNube();
 
 </script>
 </body>
