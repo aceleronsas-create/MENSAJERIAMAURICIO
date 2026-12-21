@@ -437,6 +437,84 @@ function inyectarFirmaYMediosPagoApp() {
 
 llenarSelectsClientes();
 
+// Arreglo de botones Pagar y Editar + Cámara directa + Fecha limpia
+function limpiarFecha(f) {
+  return String(f || "").slice(0, 10);
+}
+
+var cargarOrig = typeof cargarDesdeNube === "function" ? cargarDesdeNube : function(){};
+cargarDesdeNube = function() {
+  fetch(URL_NUBE)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data && data.p) {
+        db.p = data.p.map(function(x, i) {
+          x.id = x.id || (Date.now() + i);
+          x.f = limpiarFecha(x.f);
+          return x;
+        });
+        db.g = (data.g || []).map(function(x, i) {
+          x.id = x.id || (Date.now() + 100 + i);
+          x.f = limpiarFecha(x.f);
+          return x;
+        });
+        db.e = (data.e || []).map(function(x, i) {
+          x.id = x.id || (Date.now() + 200 + i);
+          x.f = limpiarFecha(x.f);
+          return x;
+        });
+        localStorage.setItem("mm_db", JSON.stringify(db));
+        ren();
+      }
+    }).catch(function(){});
+};
+
+// Asegura que Pagar y Editar funcionen sin importar si el ID es número o texto
+window.pagar = function(id) {
+  var item = db.p.find(function(x) { return String(x.id) === String(id); });
+  if (!item) return alert("Registro no encontrado");
+  var tot = Number(item.t || 0) + Number(item.s || 0);
+  var med = prompt("Confirmar pago de " + item.c + " por $ " + tot.toLocaleString("es-CO") + "\nEscribe medio de pago (Efectivo / Nequi):", "Efectivo");
+  if (!med) return;
+  db.g.push({
+    id: Date.now(),
+    f: new Date().toISOString().slice(0, 10),
+    m: new Date().getMonth() + 1,
+    c: item.c,
+    d: item.d,
+    s: item.s,
+    tp: med
+  });
+  db.p = db.p.filter(function(x) { return String(x.id) !== String(id); });
+  sv();
+};
+
+window.editar = function(id) {
+  var item = db.p.find(function(x) { return String(x.id) === String(id); });
+  if (!item) return alert("Registro no encontrado");
+  var acc = prompt("Cliente: " + item.c + "\n1 = EDITAR datos\n2 = ELIMINAR registro", "1");
+  if (!acc) return;
+  if (acc === "2") {
+    if (confirm("¿Eliminar este registro de " + item.c + "?")) {
+      db.p = db.p.filter(function(x) { return String(x.id) !== String(id); });
+      sv();
+    }
+  } else if (acc === "1") {
+    var nc = prompt("Cliente:", item.c); if (nc !== null) item.c = nc.trim();
+    var nd = prompt("Descripción:", item.d); if (nd !== null) item.d = nd.trim();
+    var nt = prompt("Valor Trámite ($):", item.t); if (nt !== null) item.t = Number(nt) || 0;
+    var ns = prompt("Valor Servicio ($):", item.s); if (ns !== null) item.s = Number(ns) || 0;
+    sv();
+  }
+};
+
+// Activa cámara directa en todos los botones de subir foto
+document.querySelectorAll('input[type="file"]').forEach(function(inp) {
+  inp.setAttribute("accept", "image/*");
+  inp.setAttribute("capture", "environment");
+});
+
+cargarDesdeNube();
 
 </script>
 </body>
