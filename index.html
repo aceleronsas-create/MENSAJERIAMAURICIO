@@ -515,6 +515,91 @@ document.querySelectorAll('input[type="file"]').forEach(function(inp) {
 });
 
 cargarDesdeNube();
+// 1. Inyectar lista numerada (0 = Nuevo Cliente, 1 = ...) encima del input Cliente
+function inyectarListaClientes() {
+  var inpCli = document.getElementById("cli");
+  if (!inpCli) return;
+  var sel = document.getElementById("selCliAuto");
+  if (!sel) {
+    sel = document.createElement("select");
+    sel.id = "selCliAuto";
+    sel.style.cssText = "width:100%;padding:10px;margin-bottom:8px;border:1px solid #0284c7;border-radius:8px;font-weight:bold;background:#f0f9ff;";
+    sel.onchange = function() {
+      inpCli.value = this.value;
+      if (!this.value) inpCli.focus();
+    };
+    inpCli.parentNode.insertBefore(sel, inpCli);
+  }
+  var mapa = {};
+  (db.p || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
+  (db.g || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
+  var lista = Object.values(mapa).sort();
+  sel.innerHTML = '<option value="">0 - (+ Nuevo Cliente)</option>';
+  lista.forEach(function(nom, idx) {
+    var opt = document.createElement("option");
+    opt.value = nom;
+    opt.textContent = (idx + 1) + " - " + nom;
+    sel.appendChild(opt);
+  });
+}
+
+// 2. Hacer funcionar TODOS los botones Pagar y Editar de las tarjetas
+document.addEventListener("click", function(e) {
+  var btn = e.target;
+  if (btn.tagName !== "BUTTON") return;
+  var txt = btn.textContent.trim().toLowerCase();
+
+  if (txt.indexOf("nuevo") !== -1) {
+    setTimeout(inyectarListaClientes, 50);
+  }
+
+  if (txt === "pagar" || txt === "editar") {
+    var tarjeta = btn.closest("div");
+    while (tarjeta && tarjeta.parentElement && tarjeta.parentElement.id !== "listaP" && tarjeta.innerText.indexOf("Tram:") === -1) {
+      tarjeta = tarjeta.parentElement;
+    }
+    if (!tarjeta) return;
+    var nombre = tarjeta.querySelector("b, strong, h3, h4");
+    var nomCli = nombre ? nombre.textContent.split("(")[0].trim() : "";
+    var idx = db.p.findIndex(function(x) { return x.c.trim().toLowerCase() === nomCli.toLowerCase(); });
+    if (idx === -1) return alert("No se encontró el registro de " + nomCli);
+    var item = db.p[idx];
+
+    if (txt === "pagar") {
+      var tot = Number(item.t || 0) + Number(item.s || 0);
+      var med = prompt("Confirmar pago de " + item.c + " por $ " + tot.toLocaleString("es-CO") + "\nMedio de pago (Efectivo / Nequi):", "Efectivo");
+      if (!med) return;
+      db.g.push({ id: Date.now(), f: new Date().toISOString().slice(0, 10), m: new Date().getMonth() + 1, c: item.c, d: item.d, s: item.s, tp: med });
+      db.p.splice(idx, 1);
+      sv();
+    } else if (txt === "editar") {
+      var acc = prompt("Cliente: " + item.c + "\n1 = EDITAR datos\n2 = ELIMINAR registro", "1");
+      if (acc === "2") {
+        if (confirm("¿Eliminar este registro de " + item.c + "?")) {
+          db.p.splice(idx, 1);
+          sv();
+        }
+      } else if (acc === "1") {
+        var nc = prompt("Cliente:", item.c); if (nc !== null) item.c = nc.trim();
+        var nd = prompt("Descripción:", item.d); if (nd !== null) item.d = nd.trim();
+        var nt = prompt("Valor Trámite ($):", item.t); if (nt !== null) item.t = Number(nt) || 0;
+        var ns = prompt("Valor Servicio ($):", item.s); if (ns !== null) item.s = Number(ns) || 0;
+        sv();
+      }
+    }
+  }
+}, true);
+
+// 3. Cámara directa y fechas limpias
+document.querySelectorAll('input[type="file"]').forEach(function(inp) {
+  inp.setAttribute("accept", "image/*");
+  inp.setAttribute("capture", "environment");
+});
+if (db && db.p) {
+  db.p.forEach(function(x) { x.f = String(x.f || "").slice(0, 10); });
+  ren();
+}
+inyectarListaClientes();
 
 </script>
 </body>
