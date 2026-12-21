@@ -370,6 +370,7 @@ function sv() {
   };
   fetch(URL_NUBE, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) }).catch(function() {});
 }
+
 function llenarSelectsClientes() {
   var mapa = {};
   db.p.forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
@@ -381,11 +382,11 @@ function llenarSelectsClientes() {
     var el = document.getElementById(id);
     if (!el) return;
     var valAnt = el.value;
-    el.innerHTML = (id === "selCliNuevo" ? '<option value="">+ Nuevo Cliente...</option>' : '<option value="">-- Seleccionar Cliente --</option>');
-    lista.forEach(function(nom) {
+    el.innerHTML = (id === "selCliNuevo" ? '<option value="">0 - Nuevo Cliente</option>' : '<option value="">-- Elegir Cliente --</option>');
+    lista.forEach(function(nom, idx) {
       var opt = document.createElement("option");
       opt.value = nom;
-      opt.textContent = nom;
+      opt.textContent = (idx + 1) + " - " + nom;
       el.appendChild(opt);
     });
     if (valAnt) el.value = valAnt;
