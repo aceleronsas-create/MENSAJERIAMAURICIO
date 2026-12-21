@@ -371,6 +371,27 @@ function sv() {
   };
   fetch(URL_NUBE, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) }).catch(function() {});
 }
+function addT(){
+  var c=document.getElementById("cli").value.trim().toUpperCase(), d=document.getElementById("des").value.trim(), m=document.getElementById("mod").value, t=Number(document.getElementById("trm").value)||0, dt=document.getElementById("dtr").value.trim(), s=Number(document.getElementById("srv").value)||0;
+  if(!c||!d||(t+s)<=0)return alert("Completa los datos");
+  if(t>0 && !dt) dt="Trámite";
+  if(t===0) dt="Sin trámite";
+  var f=new Date().toLocaleDateString("es-CO"), ms=new Date().getMonth()+1;
+  if(m==="Efectivo"){ db.g.push({id:Date.now(),f:f,m:ms,c:c,d:t>0?d+" ["+dt+": "+fm(t)+"]":d,s:s,tp:"Efectivo"}); }
+  else{ db.p.push({id:Date.now(),f:f,m:ms,c:c,d:d,t:t,dt:dt,s:s}); }
+  sv(); cls("mT"); document.getElementById("dtr").value="";
+}
+
+function sv() {
+  localStorage.setItem("mm_db", JSON.stringify(db));
+  ren();
+  var payload = {
+    p: db.p.map(function(x) { return {id:x.id, f:x.f, m:x.m, c:x.c, d:x.d, t:x.t, dt:x.dt||"", s:x.s}; }),
+    g: db.g.map(function(x) { return {id:x.id, f:x.f, m:x.m, c:x.c, d:x.d, s:x.s, tp:x.tp}; }),
+    e: db.e.map(function(x) { return {id:x.id, f:x.f, m:x.m, d:x.d, v:x.v}; })
+  };
+  fetch(URL_NUBE, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) }).catch(function() {});
+}
 
 </script>
 </body>
