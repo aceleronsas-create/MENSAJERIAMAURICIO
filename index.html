@@ -242,48 +242,67 @@ function mostrarCuentaIdentica(cli) {
   var hoy = fBonita(hoyISO());
 
   var filas = it.map(function(x){
-    return '<tr><td style="border:1px solid #cbd5e1;padding:4px 5px;white-space:nowrap">' + fBonita(x.f) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:4px 5px">' + x.d + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:4px 5px">' + (x.dt||'Sin trámite') + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:4px 5px;text-align:right;white-space:nowrap">' + fm(x.t) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:4px 5px;text-align:right;white-space:nowrap">' + fm(x.s) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:4px 5px;text-align:right;font-weight:bold;white-space:nowrap">' + fm(Number(x.t||0)+Number(x.s||0)) + '</td></tr>';
+    return '<tr>' +
+      '<td style="border:1px solid #cbd5e1;padding:6px;white-space:nowrap">' + fBonita(x.f) + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:6px">' + x.d + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:6px">' + (x.dt||'Sin trámite') + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:6px;text-align:right;white-space:nowrap">' + fm(x.t) + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:6px;text-align:right;white-space:nowrap">' + fm(x.s) + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:6px;text-align:right;font-weight:bold;white-space:nowrap">' + fm(Number(x.t||0)+Number(x.s||0)) + '</td>' +
+    '</tr>';
   }).join("");
 
   document.getElementById("boxCuenta").innerHTML =
-    '<style>@media print{@page{size:letter;margin:8mm}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}</style>' +
-    '<div id="areaCuenta" style="background:#fff;color:#0f172a;padding:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #cbd5e1;padding-bottom:6px;margin-bottom:8px">' +
-        '<div>' + (logo ? '<img src="' + logo + '" style="max-height:52px;max-width:140px;object-fit:contain">' : '<b style="color:#0e7490;font-size:15px">MR MENSAJERÍA</b>') + '</div>' +
-        '<div style="text-align:right;line-height:1.25"><div style="font-size:9.5px;font-weight:bold;color:#64748b">ESTADO DE CUENTA</div><div style="font-size:10.5px;font-weight:bold;color:#0284c7">MAURICIO RODRÍGUEZ - MENSAJERÍA Y TRÁMITES</div><div style="font-size:8.5px;color:#64748b">Fecha de corte: ' + hoy + '</div></div>' +
-      '</div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #cbd5e1;background:#f8fafc;padding:6px 9px;margin-bottom:8px">' +
-        '<div><div style="color:#64748b;font-size:8px;font-weight:bold">CLIENTE / EMPRESA:</div><div style="font-size:11.5px;font-weight:bold">' + cli + '</div></div>' +
-        '<div style="text-align:right"><div style="color:#64748b;font-size:8px;font-weight:bold">ESTADO DE CUENTA</div><div style="font-size:10px;font-weight:bold">PENDIENTE DE PAGO</div></div>' +
-      '</div>' +
-      '<table style="width:100%;border-collapse:collapse;font-size:9px;margin-bottom:8px">' +
-        '<tr style="background:#0e7490;color:#fff"><th style="border:1px solid #0e7490;padding:4px 5px;text-align:left">Fecha</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:left">Descripción</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:left">Detalle Trámite</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:right">V. Trám.</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:right">V. Serv.</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:right">Total</th></tr>' +
-        filas +
-        '<tr style="background:#e0f2fe;font-weight:bold"><td colspan="3" style="border:1px solid #0e7490;padding:4px 5px;text-align:right">TOTALES A PAGAR:</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(sumT) + '</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(sumS) + '</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(tot) + '</td></tr>' +
+    '<div id="areaCuenta" style="background:#fff;color:#0f172a;font-family:\'Segoe UI\',Arial,sans-serif;padding:8px;box-sizing:border-box">' +
+      '<table style="width:100%;border-collapse:collapse;border-bottom:1.5px solid #cbd5e1;margin-bottom:10px">' +
+        '<tr>' +
+          '<td style="padding-bottom:8px;vertical-align:middle">' + (logo ? '<img src="' + logo + '" style="max-height:58px;max-width:160px;object-fit:contain">' : '<b style="color:#0e7490;font-size:16px">MR MENSAJERÍA</b>') + '</td>' +
+          '<td style="padding-bottom:8px;text-align:right;vertical-align:middle;line-height:1.3">' +
+            '<div style="font-size:10px;font-weight:bold;color:#64748b">ESTADO DE CUENTA</div>' +
+            '<div style="font-size:11.5px;font-weight:bold;color:#0284c7">MAURICIO RODRÍGUEZ - MENSAJERÍA Y TRÁMITES</div>' +
+            '<div style="font-size:9px;color:#64748b">Fecha de corte: ' + hoy + '</div>' +
+          '</td>' +
+        '</tr>' +
       '</table>' +
-              '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:9px">' +
-        '<div style="text-align:center;min-width:165px">' +
-          (firma ? '<img src="' + firma + '" style="max-height:62px;display:block;margin:0 auto -8px auto">' : '<div style="height:30px"></div>') +
-                '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:9px">' +
-        '<div style="flex:1;text-align:center">' +
-          (firma ? '<img src="' + firma + '" style="max-height:62px;display:block;margin:0 auto -8px auto">' : '<div style="height:30px"></div>') +
-          '<div style="border-top:1px solid #1e293b;width:155px;margin:0 auto;padding-top:3px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
-          '<div style="font-size:8px;color:#475569">C.C. 80.469.613</div>' +
-        '</div>' +
-        '<div style="flex:1;text-align:center;line-height:1.45;color:#1e293b">' +
-          '<div style="font-weight:bold;color:#0e7490">MEDIOS DE PAGO AUTORIZADOS</div>' +
-          '<div>• Cuenta de Ahorros Banco de Bogotá: No. 920052065</div>' +
-          '<div>• Nequi / Daviplata / Llave: 320 604 3668</div>' +
-          '<div style="font-style:italic;color:#0284c7;font-size:8px">Titular: Mauricio Rodríguez | Enviar comprobante de pago.</div>' +
-        '</div>' +
-      '</div>' +
-
-      '<p style="text-align:center;margin:8px 0 2px;font-style:italic;color:#0284c7;font-size:10.5px">Agradecemos su confianza.</p>' +
+      '<table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;background:#f8fafc;margin-bottom:10px">' +
+        '<tr>' +
+          '<td style="padding:8px 10px;text-align:left"><div style="color:#64748b;font-size:8.5px;font-weight:bold">CLIENTE / EMPRESA:</div><div style="font-size:12px;font-weight:bold">' + cli + '</div></td>' +
+          '<td style="padding:8px 10px;text-align:right"><div style="color:#64748b;font-size:8.5px;font-weight:bold">ESTADO DE CUENTA</div><div style="font-size:10.5px;font-weight:bold">PENDIENTE DE PAGO</div></td>' +
+        '</tr>' +
+      '</table>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:9.5px;margin-bottom:10px">' +
+        '<tr style="background:#0e7490;color:#fff">' +
+          '<th style="border:1px solid #0e7490;padding:6px;text-align:left">Fecha</th>' +
+          '<th style="border:1px solid #0e7490;padding:6px;text-align:left">Descripción</th>' +
+          '<th style="border:1px solid #0e7490;padding:6px;text-align:left">Detalle Trámite</th>' +
+          '<th style="border:1px solid #0e7490;padding:6px;text-align:right">V. Trám.</th>' +
+          '<th style="border:1px solid #0e7490;padding:6px;text-align:right">V. Serv.</th>' +
+          '<th style="border:1px solid #0e7490;padding:6px;text-align:right">Total</th>' +
+        '</tr>' +
+        filas +
+        '<tr style="background:#e0f2fe;font-weight:bold">' +
+          '<td colspan="3" style="border:1px solid #0e7490;padding:6px;text-align:right">TOTALES A PAGAR:</td>' +
+          '<td style="border:1px solid #0e7490;padding:6px;text-align:right">' + fm(sumT) + '</td>' +
+          '<td style="border:1px solid #0e7490;padding:6px;text-align:right">' + fm(sumS) + '</td>' +
+          '<td style="border:1px solid #0e7490;padding:6px;text-align:right">' + fm(tot) + '</td>' +
+        '</tr>' +
+      '</table>' +
+      '<table style="width:100%;border-collapse:collapse;border:1px solid #0e7490;background:#f0f9ff;font-size:9.5px">' +
+        '<tr>' +
+          '<td style="width:48%;padding:12px 8px;text-align:center;vertical-align:middle">' +
+            (firma ? '<img src="' + firma + '" style="max-height:64px;display:block;margin:0 auto -8px auto">' : '<div style="height:32px"></div>') +
+            '<div style="border-top:1px solid #1e293b;width:155px;margin:0 auto;padding-top:3px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
+            '<div style="font-size:8.5px;color:#475569">C.C. 80.469.613</div>' +
+          '</td>' +
+          '<td style="width:52%;padding:12px 8px;text-align:center;vertical-align:middle;line-height:1.45;color:#1e293b">' +
+            '<div style="font-weight:bold;color:#0e7490">MEDIOS DE PAGO AUTORIZADOS</div>' +
+            '<div>• Cuenta de Ahorros Banco de Bogotá: No. 920052065</div>' +
+            '<div>• Nequi / Daviplata / Llave: 320 604 3668</div>' +
+            '<div style="font-style:italic;color:#0284c7;font-size:8.5px">Titular: Mauricio Rodríguez | Enviar comprobante de pago.</div>' +
+          '</td>' +
+        '</tr>' +
+      '</table>' +
+      '<p style="text-align:center;margin:10px 0 2px;font-style:italic;color:#0284c7;font-size:11px">Agradecemos su confianza.</p>' +
     '</div>' +
     '<div class="no-print" style="margin-top:8px;padding:6px;background:#f8fafc;border:1px dashed #94a3b8;font-size:10px;display:flex;gap:6px">' +
       '<label style="flex:1">Logo nuevo: <input type="file" accept="image/*" onchange="subirImg(this,\'mm_logo_nuevo\',\'' + cli + '\')"></label>' +
@@ -291,12 +310,13 @@ function mostrarCuentaIdentica(cli) {
     '</div>' +
     '<div class="no-print" style="margin-top:10px;display:flex;gap:8px;justify-content:center">' +
       '<button type="button" id="btnEnviarPDF" class="btn g" onclick="exportarPDFDirecto(\'' + cli + '\', true)">Enviar PDF WhatsApp</button>' +
-      '<button type="button" class="btn b" onclick="exportarPDFDirecto(\'' + cli + '\', false)">Descargar PDF</button>' +
+      '<button type="button" id="btnDescPDF" class="btn b" onclick="exportarPDFDirecto(\'' + cli + '\', false)">Descargar PDF</button>' +
       '<button type="button" class="btn r" onclick="document.getElementById(\'mS\').classList.remove(\'open\')">Cerrar</button>' +
     '</div>';
 
   document.getElementById("mS").classList.add("open");
 }
+
 function exportarPDFDirecto(cli, compartir) {
   if (typeof html2pdf === "undefined") {
     var s = document.createElement("script");
@@ -306,55 +326,40 @@ function exportarPDFDirecto(cli, compartir) {
     return;
   }
 
-  var el = document.getElementById("areaCuenta");
+  var orig = document.getElementById("areaCuenta");
   var nombreArchivo = "Cuenta_Cobro_" + cli.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
   var btn = document.getElementById(compartir ? "btnEnviarPDF" : "btnDescPDF");
   var txtOrig = btn ? btn.textContent : "";
-  if (btn) btn.textContent = "Preparando PDF...";
+  if (btn) btn.textContent = "Generando PDF...";
 
-      var opt = {
+  var clon = orig.cloneNode(true);
+  clon.style.width = "720px";
+  clon.style.padding = "16px";
+  clon.style.background = "#ffffff";
+  clon.style.position = "fixed";
+  clon.style.left = "-9999px";
+  clon.style.top = "0";
+  document.body.appendChild(clon);
+
+  var anchoMm = 200;
+  var pxPorMm = 720 / anchoMm;
+  var altoNecesarioMm = Math.ceil(clon.scrollHeight / pxPorMm) + 8;
+  var altoHojaMm = altoNecesarioMm > 263 ? altoNecesarioMm : 263;
+
+  var opt = {
     margin: 8,
     filename: nombreArchivo,
     image: { type: "jpeg", quality: 0.98 },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: "#ffffff",
-      scrollX: 0,
-      scrollY: 0,
-      x: 0,
-      y: 0,
-      windowWidth: 680,
-      width: 670,
-      onclone: function(doc) {
-        var mod = doc.querySelector(".mod");
-        if (mod) {
-          mod.style.maxWidth = "none";
-          mod.style.width = "670px";
-          mod.style.padding = "0";
-          mod.style.margin = "0";
-        }
-        var box = doc.getElementById("areaCuenta");
-        if (box) {
-          box.style.width = "670px";
-          box.style.maxWidth = "670px";
-          box.style.padding = "8px";
-          box.style.boxSizing = "border-box";
-        }
-      }
-    },
-    jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", width: 720, windowWidth: 720, scrollX: 0, scrollY: 0 },
+    jsPDF: { unit: "mm", format: [216, altoHojaMm + 16], orientation: "portrait" }
   };
 
-
-  html2pdf().set(opt).from(el).outputPdf("blob").then(function(blob) {
+  html2pdf().set(opt).from(clon).outputPdf("blob").then(function(blob) {
+    document.body.removeChild(clon);
     if (btn) btn.textContent = txtOrig;
     var file = new File([blob], nombreArchivo, { type: "application/pdf" });
     if (compartir && navigator.share) {
-      navigator.share({
-        files: [file],
-        title: nombreArchivo
-      }).catch(function() {});
+      navigator.share({ files: [file], title: nombreArchivo }).catch(function() {});
     } else {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -364,8 +369,12 @@ function exportarPDFDirecto(cli, compartir) {
       a.click();
       document.body.removeChild(a);
     }
+  }).catch(function() {
+    if (clon.parentNode) document.body.removeChild(clon);
+    if (btn) btn.textContent = txtOrig;
   });
 }
+
 
 </script>
 </body>
