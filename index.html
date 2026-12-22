@@ -296,8 +296,9 @@ function mostrarCuentaIdentica(cli) {
 function exportarPDFDirecto(cli, compartir) {
   if (typeof html2pdf === "undefined") {
     var s = document.createElement("script");
-    s.src = "https://cloudflare.com";
+    s.src = "https://cdnjs.cloudflare." + "com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
     s.onload = function() { exportarPDFDirecto(cli, compartir); };
+    s.onerror = function() { alert("Sin internet para cargar el motor PDF."); };
     document.head.appendChild(s);
     return;
   }
@@ -306,12 +307,11 @@ function exportarPDFDirecto(cli, compartir) {
   var nombreArchivo = "Cuenta_Cobro_" + cli.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
   var btn = document.getElementById(compartir ? "btnEnviarPDF" : "btnDescPDF");
   var txtOrig = btn ? btn.textContent : "";
-  if (btn) btn.textContent = "Creando PDF...";
+  if (btn) btn.textContent = "Generando PDF...";
 
-  // Calcular proporción exacta para que 3 o 50 filas quepan en 1 sola hoja Carta
   var anchoMm = 204;
-  var pxPorMm = el.offsetWidth / anchoMm;
-  var altoNecesarioMm = Math.ceil(el.scrollHeight / pxPorMm) + 8;
+  var pxPorMm = (el.offsetWidth || 600) / anchoMm;
+  var altoNecesarioMm = Math.ceil((el.scrollHeight || 800) / pxPorMm) + 8;
   var altoHojaMm = altoNecesarioMm > 267 ? altoNecesarioMm : 267;
 
   var opt = {
@@ -339,6 +339,9 @@ function exportarPDFDirecto(cli, compartir) {
       a.click();
       document.body.removeChild(a);
     }
+  }).catch(function(err) {
+    if (btn) btn.textContent = txtOrig;
+    alert("Error al crear PDF: " + err);
   });
 }
 
