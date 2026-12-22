@@ -985,27 +985,24 @@ document.querySelectorAll("button").forEach(function(btn) {
     };
   }
 });
-window.abrirEstadoCuenta = function() {
-  var cli = prompt("Escribe el nombre exacto del cliente:");
-  if (cli) descargarWord(cli.trim().toUpperCase(), "");
-};
-
-document.querySelectorAll("button").forEach(function(btn) {
+document.addEventListener("click", function(e) {
+  var btn = e.target.closest("button");
+  if (!btn) return;
   if (btn.textContent.toUpperCase().indexOf("ESTADO") !== -1) {
-    btn.onclick = function(e) {
-      e.preventDefault();
-      var mapa = {};
-      (db.p || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
-      var lista = Object.values(mapa).sort();
-      if (!lista.length) return alert("No hay clientes con cuentas pendientes.");
-      var msg = "Elige el número del cliente:\n\n";
-      lista.forEach(function(n, i) { msg += (i + 1) + " - " + n + "\n"; });
-      var num = prompt(msg, "1");
-      if (!num || isNaN(num) || Number(num) < 1 || Number(num) > lista.length) return;
-      descargarWord(lista[Number(num) - 1], "");
-    };
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var mapa = {};
+    (db.p || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
+    var lista = Object.values(mapa).sort();
+    if (!lista.length) return alert("No hay clientes con cuentas pendientes.");
+    var msg = "Elige el número del cliente para Cuenta de Cobro:\n\n";
+    lista.forEach(function(n, i) { msg += (i + 1) + " - " + n + "\n"; });
+    var num = prompt(msg, "1");
+    if (!num || isNaN(num) || Number(num) < 1 || Number(num) > lista.length) return;
+    descargarWord(lista[Number(num) - 1], "");
   }
-});
+}, true);
+
 
 </script>
 </body>
