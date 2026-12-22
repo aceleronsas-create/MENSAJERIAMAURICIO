@@ -1003,6 +1003,25 @@ document.addEventListener("click", function(e) {
   }
 }, true);
 
+document.addEventListener("click", function(e) {
+  var btn = e.target.closest("button");
+  if (!btn) return;
+  var txtBtn = btn.textContent.toUpperCase();
+  if (txtBtn.indexOf("ESTADO") !== -1 || txtBtn.indexOf("CUENTA") !== -1 || txtBtn.indexOf("FACTURA") !== -1) {
+    if (btn.id === "btnWaLink" || btn.closest("#mS")) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var mapa = {};
+    (db.p || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
+    var lista = Object.values(mapa).sort();
+    if (!lista.length) return alert("No hay clientes con cuentas pendientes.");
+    var msg = "Elige el número del cliente para la Cuenta de Cobro:\n\n";
+    lista.forEach(function(n, i) { msg += (i + 1) + " - " + n + "\n"; });
+    var num = prompt(msg, "1");
+    if (!num || isNaN(num) || Number(num) < 1 || Number(num) > lista.length) return;
+    descargarWord(lista[Number(num) - 1], "");
+  }
+}, true);
 
 </script>
 </body>
