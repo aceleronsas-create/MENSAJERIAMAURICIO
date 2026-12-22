@@ -266,19 +266,27 @@ function mostrarCuentaIdentica(cli) {
         filas +
         '<tr style="background:#e0f2fe;font-weight:bold"><td colspan="3" style="border:1px solid #0e7490;padding:4px 5px;text-align:right">TOTALES A PAGAR:</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(sumT) + '</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(sumS) + '</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(tot) + '</td></tr>' +
       '</table>' +
-            '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:9px">' +
-        '<div style="text-align:center;min-width:170px">' +
-          (firma ? '<img src="' + firma + '" style="max-height:62px;display:block;margin:0 auto -8px auto">' : '<div style="height:30px"></div>') +
-          '<div style="border-top:1px solid #1e293b;width:155px;margin:0 auto;padding-top:3px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
-          '<div style="font-size:8px;color:#475569">C.C. 80.469.613</div>' +
-        '</div>' +
-        '<div style="text-align:right;line-height:1.45;color:#1e293b">' +
-          '<div style="font-weight:bold;color:#0e7490">MEDIOS DE PAGO AUTORIZADOS</div>' +
-          '<div>Cuenta de Ahorros Banco de Bogotá: No. 920052065 •</div>' +
-          '<div>Nequi / Daviplata / Llave: 320 604 3668 •</div>' +
-          '<div style="font-style:italic;color:#0284c7;font-size:8px">Titular: Mauricio Rodríguez | Enviar comprobante de pago.</div>' +
-        '</div>' +
-      '</div>' +
+          var opt = {
+    margin: 8,
+    filename: nombreArchivo,
+    image: { type: "jpeg", quality: 0.98 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#ffffff",
+      windowWidth: 700,
+      width: 680,
+      onclone: function(doc) {
+        var box = doc.getElementById("areaCuenta");
+        if (box) {
+          box.style.width = "680px";
+          box.style.maxWidth = "680px";
+          box.style.padding = "10px";
+        }
+      }
+    },
+    jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
+  };
 
       '<p style="text-align:center;margin:8px 0 2px;font-style:italic;color:#0284c7;font-size:10.5px">Agradecemos su confianza.</p>' +
     '</div>' +
