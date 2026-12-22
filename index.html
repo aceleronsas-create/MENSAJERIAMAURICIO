@@ -309,27 +309,28 @@ function exportarPDFDirecto(cli, compartir) {
   var txtOrig = btn ? btn.textContent : "";
   if (btn) btn.textContent = "Preparando PDF...";
 
-  var opt = {
-    margin: 8,
+    var opt = {
+    margin: 6,
     filename: nombreArchivo,
     image: { type: "jpeg", quality: 0.98 },
     html2canvas: {
       scale: 2,
       useCORS: true,
       backgroundColor: "#ffffff",
-      windowWidth: 800,
-      width: 760,
+      windowWidth: 750,
+      width: 730,
       onclone: function(doc) {
         var box = doc.getElementById("areaCuenta");
         if (box) {
-          box.style.width = "760px";
-          box.style.maxWidth = "760px";
-          box.style.padding = "14px";
+          box.style.width = "730px";
+          box.style.maxWidth = "730px";
+          box.style.padding = "10px";
         }
       }
     },
     jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
   };
+
 
   html2pdf().set(opt).from(el).outputPdf("blob").then(function(blob) {
     if (btn) btn.textContent = txtOrig;
