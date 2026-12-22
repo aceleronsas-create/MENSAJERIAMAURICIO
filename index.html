@@ -341,23 +341,7 @@ function descargarWord(cli, logoViejo) {
           '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Fecha</th>' +
           '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Descripción</th>' +
           '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Detalle Trámite</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Trám.</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Serv.</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">Total</th>' +
-        '</tr>' +
-        filasHtml +
-        '<tr style="background:#e0f2fe;font-weight:bold">' +
-          '<td colspan="3" style="border:1px solid #0e7490;padding:5px;text-align:right">TOTALES A PAGAR:</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumT) + '</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumS) + '</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(tot) + '</td>' +
-        '</tr>' +
-      '</table>' +
-      '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9.5px">' +
-        '<div style="flex:1;text-align:center">' +
-          (firma ? '<img src="' + firma + '" style="max-height:68px;display:block;margin:0 auto -10px auto">' : '<div style="height:34px"></div>') +
-          '<div style="border-top:1px solid #1e293b;padding-top:3px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
-          '<div style="font-size:8.5px;color:#475569">C.C. 80.469.613</div>' +
+     
 function subirImgCuenta(el, clave, cli) {
   if (!el.files || !el.files[0]) return;
   var fr = new FileReader();
