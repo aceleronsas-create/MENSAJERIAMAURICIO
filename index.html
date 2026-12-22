@@ -915,18 +915,22 @@ document.addEventListener("click", function(e) {
     window.abrirFacturaDirecta(lista[Number(num) - 1]);
   }
 }, true);
-</script>
-<script>
 document.addEventListener("click", function(e) {
   var b = e.target.closest("button");
-  if (b && (b.textContent.toUpperCase().indexOf("ACCEDER") !== -1 || b.textContent.toUpperCase().indexOf("ENTRAR") !== -1 || b.textContent.toUpperCase().indexOf("INICIAR") !== -1)) {
+  if (!b) return;
+  var t = b.textContent.toUpperCase();
+  if (t.indexOf("ACCEDER") !== -1 || t.indexOf("ENTRAR") !== -1 || t.indexOf("INICIAR") !== -1) {
     var inp = document.querySelector("input[type='password'], input");
     if (inp && inp.value.trim() === "1234") {
-      document.querySelectorAll("div").forEach(function(d){ if(d.id && d.id.toLowerCase().indexOf("login")!==-1) d.style.display="none"; if(d.id && d.id.toLowerCase().indexOf("app")!==-1) d.style.display="block"; });
+      var l = document.getElementById("vLogin") || document.querySelector(".login-box");
+      var a = document.getElementById("vApp");
+      if (l) l.style.display = "none";
+      if (a) a.style.display = "block";
+      if (typeof ren === "function") ren();
+      if (typeof cargarDesdeNube === "function") cargarDesdeNube();
     }
   }
 }, true);
-</script>
 
 </script>
 </body>
