@@ -326,56 +326,54 @@ function exportarPDFDirecto(cli, compartir) {
     return;
   }
 
-  var orig = document.getElementById("areaCuenta");
+    var el = document.getElementById("areaCuenta");
+  var mod = document.querySelector("#mS .mod");
   var nombreArchivo = "Cuenta_Cobro_" + cli.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
   var btn = document.getElementById(compartir ? "btnEnviarPDF" : "btnDescPDF");
   var txtOrig = btn ? btn.textContent : "";
   if (btn) btn.textContent = "Generando PDF...";
 
-    var clon = orig.cloneNode(true);
-  clon.style.width = "720px";
-  clon.style.padding = "16px";
-  clon.style.background = "#ffffff";
-  clon.style.position = "fixed";
-  clon.style.left = "0";
-  clon.style.top = "0";
-  clon.style.zIndex = "9999";
-  document.body.appendChild(clon);
-
+  var modW = mod.style.width, modMax = mod.style.maxWidth, elW = el.style.width;
+  mod.style.maxWidth = "none";
+  mod.style.width = "740px";
+  el.style.width = "710px";
 
   var anchoMm = 200;
-  var pxPorMm = 720 / anchoMm;
-  var altoNecesarioMm = Math.ceil(clon.scrollHeight / pxPorMm) + 8;
+  var pxPorMm = 710 / anchoMm;
+  var altoNecesarioMm = Math.ceil(el.scrollHeight / pxPorMm) + 8;
   var altoHojaMm = altoNecesarioMm > 263 ? altoNecesarioMm : 263;
 
   var opt = {
     margin: 8,
     filename: nombreArchivo,
     image: { type: "jpeg", quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", width: 720, windowWidth: 720, scrollX: 0, scrollY: 0 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", scrollX: 0, scrollY: 0 },
     jsPDF: { unit: "mm", format: [216, altoHojaMm + 16], orientation: "portrait" }
   };
 
-  html2pdf().set(opt).from(clon).outputPdf("blob").then(function(blob) {
-    document.body.removeChild(clon);
-    if (btn) btn.textContent = txtOrig;
-    var file = new File([blob], nombreArchivo, { type: "application/pdf" });
-    if (compartir && navigator.share) {
-      navigator.share({ files: [file], title: nombreArchivo }).catch(function() {});
-    } else {
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = nombreArchivo;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  }).catch(function() {
-    if (clon.parentNode) document.body.removeChild(clon);
-    if (btn) btn.textContent = txtOrig;
-  });
+  setTimeout(function() {
+    html2pdf().set(opt).from(el).outputPdf("blob").then(function(blob) {
+      mod.style.width = modW; mod.style.maxWidth = modMax; el.style.width = elW;
+      if (btn) btn.textContent = txtOrig;
+      var file = new File([blob], nombreArchivo, { type: "application/pdf" });
+      if (compartir && navigator.share) {
+        navigator.share({ files: [file], title: nombreArchivo }).catch(function() {});
+      } else {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = nombreArchivo;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+    }).catch(function() {
+      mod.style.width = modW; mod.style.maxWidth = modMax; el.style.width = elW;
+      if (btn) btn.textContent = txtOrig;
+    });
+  }, 150);
 }
+
 
 
 </script>
