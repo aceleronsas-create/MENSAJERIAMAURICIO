@@ -298,7 +298,6 @@ function exportarPDFDirecto(cli, compartir) {
     var s = document.createElement("script");
     s.src = "https://cdnjs.cloudflare." + "com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
     s.onload = function() { exportarPDFDirecto(cli, compartir); };
-    s.onerror = function() { alert("Sin internet para cargar el motor PDF."); };
     document.head.appendChild(s);
     return;
   }
@@ -307,19 +306,28 @@ function exportarPDFDirecto(cli, compartir) {
   var nombreArchivo = "Cuenta_Cobro_" + cli.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
   var btn = document.getElementById(compartir ? "btnEnviarPDF" : "btnDescPDF");
   var txtOrig = btn ? btn.textContent : "";
-  if (btn) btn.textContent = "Generando PDF...";
-
-  var anchoMm = 204;
-  var pxPorMm = (el.offsetWidth || 600) / anchoMm;
-  var altoNecesarioMm = Math.ceil((el.scrollHeight || 800) / pxPorMm) + 8;
-  var altoHojaMm = altoNecesarioMm > 267 ? altoNecesarioMm : 267;
+  if (btn) btn.textContent = "Preparando PDF...";
 
   var opt = {
-    margin: 6,
+    margin: 8,
     filename: nombreArchivo,
     image: { type: "jpeg", quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-    jsPDF: { unit: "mm", format: [216, altoHojaMm + 12], orientation: "portrait" }
+    html2canvas: {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#ffffff",
+      windowWidth: 800,
+      width: 760,
+      onclone: function(doc) {
+        var box = doc.getElementById("areaCuenta");
+        if (box) {
+          box.style.width = "760px";
+          box.style.maxWidth = "760px";
+          box.style.padding = "14px";
+        }
+      }
+    },
+    jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
   };
 
   html2pdf().set(opt).from(el).outputPdf("blob").then(function(blob) {
@@ -328,7 +336,7 @@ function exportarPDFDirecto(cli, compartir) {
     if (compartir && navigator.share) {
       navigator.share({
         files: [file],
-        title: "Cuenta de Cobro - " + cli
+        title: nombreArchivo
       }).catch(function() {});
     } else {
       var url = URL.createObjectURL(blob);
@@ -339,12 +347,8 @@ function exportarPDFDirecto(cli, compartir) {
       a.click();
       document.body.removeChild(a);
     }
-  }).catch(function(err) {
-    if (btn) btn.textContent = txtOrig;
-    alert("Error al crear PDF: " + err);
   });
 }
-
 
 </script>
 </body>
