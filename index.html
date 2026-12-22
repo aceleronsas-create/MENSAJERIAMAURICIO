@@ -339,8 +339,9 @@ function exportarPDFDirecto(cli, compartir) {
   clon.style.position = "fixed";
   clon.style.left = "0";
   clon.style.top = "0";
-  clon.style.zIndex = "-1";
+  clon.style.zIndex = "9999";
   document.body.appendChild(clon);
+
 
   var anchoMm = 200;
   var pxPorMm = 720 / anchoMm;
