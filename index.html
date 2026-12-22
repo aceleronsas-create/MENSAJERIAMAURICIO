@@ -232,7 +232,6 @@ function subirImg(el, clave, cli) {
   fr.onload = function(){ localStorage.setItem(clave, fr.result); mostrarCuentaIdentica(cli); };
   fr.readAsDataURL(el.files[0]);
 }
-
 function mostrarCuentaIdentica(cli) {
   var it = (db.p||[]).filter(function(x){ return x.c && x.c.trim().toUpperCase() === cli.trim().toUpperCase(); });
   var sumT = it.reduce(function(a,b){ return a + Number(b.t||0); }, 0);
@@ -241,60 +240,99 @@ function mostrarCuentaIdentica(cli) {
   var logo = localStorage.getItem("mm_logo_nuevo") || "";
   var firma = localStorage.getItem("mm_firma_nueva") || "";
   var hoy = fBonita(hoyISO());
-  var txt = "MAURICIO RODRIGUEZ - Estado de Cuenta: " + cli + " | TOTAL A PAGAR: " + fm(tot);
 
   var filas = it.map(function(x){
-    return '<tr><td style="border:1px solid #cbd5e1;padding:5px;white-space:nowrap">' + fBonita(x.f) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px">' + x.d + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px">' + (x.dt||'Sin trámite') + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;white-space:nowrap">' + fm(x.t) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;white-space:nowrap">' + fm(x.s) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;font-weight:bold;white-space:nowrap">' + fm(Number(x.t||0)+Number(x.s||0)) + '</td></tr>';
+    return '<tr><td style="border:1px solid #cbd5e1;padding:4px 5px;white-space:nowrap">' + fBonita(x.f) + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:4px 5px">' + x.d + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:4px 5px">' + (x.dt||'Sin trámite') + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:4px 5px;text-align:right;white-space:nowrap">' + fm(x.t) + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:4px 5px;text-align:right;white-space:nowrap">' + fm(x.s) + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:4px 5px;text-align:right;font-weight:bold;white-space:nowrap">' + fm(Number(x.t||0)+Number(x.s||0)) + '</td></tr>';
   }).join("");
 
   document.getElementById("boxCuenta").innerHTML =
-    '<div id="areaCuenta">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px">' +
-        '<div>' + (logo ? '<img src="' + logo + '" style="max-height:58px;max-width:150px;object-fit:contain">' : '<b style="color:#0e7490;font-size:15px">MR MENSAJERÍA</b>') + '</div>' +
-        '<div style="text-align:right;line-height:1.3"><div style="font-size:10px;font-weight:bold;color:#64748b">ESTADO DE CUENTA</div><div style="font-size:11px;font-weight:bold;color:#0284c7">MAURICIO RODRÍGUEZ - MENSAJERÍA Y TRÁMITES</div><div style="font-size:9px;color:#64748b">Fecha de corte: ' + hoy + '</div></div>' +
+    '<style>@media print{@page{size:letter;margin:8mm}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}</style>' +
+    '<div id="areaCuenta" style="background:#fff;color:#0f172a;padding:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #cbd5e1;padding-bottom:6px;margin-bottom:8px">' +
+        '<div>' + (logo ? '<img src="' + logo + '" style="max-height:52px;max-width:140px;object-fit:contain">' : '<b style="color:#0e7490;font-size:15px">MR MENSAJERÍA</b>') + '</div>' +
+        '<div style="text-align:right;line-height:1.25"><div style="font-size:9.5px;font-weight:bold;color:#64748b">ESTADO DE CUENTA</div><div style="font-size:10.5px;font-weight:bold;color:#0284c7">MAURICIO RODRÍGUEZ - MENSAJERÍA Y TRÁMITES</div><div style="font-size:8.5px;color:#64748b">Fecha de corte: ' + hoy + '</div></div>' +
       '</div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #cbd5e1;background:#f8fafc;padding:8px 10px;margin-bottom:10px">' +
-        '<div><div style="color:#64748b;font-size:8.5px;font-weight:bold">CLIENTE / EMPRESA:</div><div style="font-size:12px;font-weight:bold">' + cli + '</div></div>' +
-        '<div style="text-align:right"><div style="color:#64748b;font-size:8.5px;font-weight:bold">ESTADO DE CUENTA</div><div style="font-size:10.5px;font-weight:bold">PENDIENTE DE PAGO</div></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #cbd5e1;background:#f8fafc;padding:6px 9px;margin-bottom:8px">' +
+        '<div><div style="color:#64748b;font-size:8px;font-weight:bold">CLIENTE / EMPRESA:</div><div style="font-size:11.5px;font-weight:bold">' + cli + '</div></div>' +
+        '<div style="text-align:right"><div style="color:#64748b;font-size:8px;font-weight:bold">ESTADO DE CUENTA</div><div style="font-size:10px;font-weight:bold">PENDIENTE DE PAGO</div></div>' +
       '</div>' +
-      '<table style="width:100%;border-collapse:collapse;font-size:9.5px;margin-bottom:10px">' +
-        '<tr style="background:#0e7490;color:#fff"><th style="border:1px solid #0e7490;padding:5px;text-align:left">Fecha</th><th style="border:1px solid #0e7490;padding:5px;text-align:left">Descripción</th><th style="border:1px solid #0e7490;padding:5px;text-align:left">Detalle Trámite</th><th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Trám.</th><th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Serv.</th><th style="border:1px solid #0e7490;padding:5px;text-align:right">Total</th></tr>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:9px;margin-bottom:8px">' +
+        '<tr style="background:#0e7490;color:#fff"><th style="border:1px solid #0e7490;padding:4px 5px;text-align:left">Fecha</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:left">Descripción</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:left">Detalle Trámite</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:right">V. Trám.</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:right">V. Serv.</th><th style="border:1px solid #0e7490;padding:4px 5px;text-align:right">Total</th></tr>' +
         filas +
-        '<tr style="background:#e0f2fe;font-weight:bold"><td colspan="3" style="border:1px solid #0e7490;padding:5px;text-align:right">TOTALES A PAGAR:</td><td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumT) + '</td><td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumS) + '</td><td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(tot) + '</td></tr>' +
+        '<tr style="background:#e0f2fe;font-weight:bold"><td colspan="3" style="border:1px solid #0e7490;padding:4px 5px;text-align:right">TOTALES A PAGAR:</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(sumT) + '</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(sumS) + '</td><td style="border:1px solid #0e7490;padding:4px 5px;text-align:right">' + fm(tot) + '</td></tr>' +
       '</table>' +
-      '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9.5px">' +
+      '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:8px 9px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9px">' +
         '<div style="flex:1;text-align:center">' +
-          (firma ? '<img src="' + firma + '" style="max-height:68px;display:block;margin:0 auto -10px auto">' : '<div style="height:34px"></div>') +
-          '<div style="border-top:1px solid #1e293b;padding-top:3px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
-          '<div style="font-size:8.5px;color:#475569">C.C. 80.469.613</div>' +
+          (firma ? '<img src="' + firma + '" style="max-height:62px;display:block;margin:0 auto -8px auto">' : '<div style="height:30px"></div>') +
+          '<div style="border-top:1px solid #1e293b;padding-top:2px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
+          '<div style="font-size:8px;color:#475569">C.C. 80.469.613</div>' +
         '</div>' +
-        '<div style="flex:1.4;line-height:1.45;color:#1e293b">' +
+        '<div style="flex:1.4;line-height:1.4;color:#1e293b">' +
           '<div style="font-weight:bold;color:#0e7490">MEDIOS DE PAGO AUTORIZADOS</div>' +
           '<div>• Cuenta de Ahorros Banco de Bogotá: No. 920052065</div>' +
           '<div>• Nequi / Daviplata / Llave: 320 604 3668</div>' +
-          '<div style="font-style:italic;color:#0284c7;font-size:8.5px">Titular: Mauricio Rodríguez | Enviar comprobante de pago.</div>' +
+          '<div style="font-style:italic;color:#0284c7;font-size:8px">Titular: Mauricio Rodríguez | Enviar comprobante de pago.</div>' +
         '</div>' +
       '</div>' +
-      '<p style="text-align:center;margin:12px 0 4px;font-style:italic;color:#0284c7;font-size:11px">Agradecemos su confianza.</p>' +
+      '<p style="text-align:center;margin:8px 0 2px;font-style:italic;color:#0284c7;font-size:10.5px">Agradecemos su confianza.</p>' +
     '</div>' +
     '<div class="no-print" style="margin-top:8px;padding:6px;background:#f8fafc;border:1px dashed #94a3b8;font-size:10px;display:flex;gap:6px">' +
       '<label style="flex:1">Logo nuevo: <input type="file" accept="image/*" onchange="subirImg(this,\'mm_logo_nuevo\',\'' + cli + '\')"></label>' +
       '<label style="flex:1">Firma PNG: <input type="file" accept="image/png" onchange="subirImg(this,\'mm_firma_nueva\',\'' + cli + '\')"></label>' +
     '</div>' +
     '<div class="no-print" style="margin-top:10px;display:flex;gap:8px;justify-content:center">' +
-      '<a id="btnWaLink" class="btn g" style="text-decoration:none;text-align:center" target="_blank">WhatsApp</a>' +
-      '<button type="button" class="btn b" onclick="window.print()">Guardar PDF</button>' +
+      '<button type="button" id="btnEnviarPDF" class="btn g" onclick="exportarPDFDirecto(\'' + cli + '\', true)">Enviar PDF WhatsApp</button>' +
+      '<button type="button" class="btn b" onclick="exportarPDFDirecto(\'' + cli + '\', false)">Descargar PDF</button>' +
       '<button type="button" class="btn r" onclick="document.getElementById(\'mS\').classList.remove(\'open\')">Cerrar</button>' +
     '</div>';
 
-  document.getElementById("btnWaLink").href = "https://" + "wa.me/?text=" + encodeURIComponent(txt);
   document.getElementById("mS").classList.add("open");
 }
+
+function exportarPDFDirecto(cli, compartir) {
+  var el = document.getElementById("areaCuenta");
+  var nombreArchivo = "Cuenta_Cobro_" + cli.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
+  var opt = {
+    margin: 8,
+    filename: nombreArchivo,
+    image: { type: "jpeg", quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+    jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
+  };
+
+  if (typeof html2pdf === "undefined") {
+    window.print();
+    return;
+  }
+
+  var btn = document.getElementById("btnEnviarPDF");
+  if (btn) btn.textContent = "Generando PDF...";
+
+  html2pdf().set(opt).from(el).outputPdf("blob").then(function(blob) {
+    if (btn) btn.textContent = "Enviar PDF WhatsApp";
+    var file = new File([blob], nombreArchivo, { type: "application/pdf" });
+    if (compartir && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({
+        files: [file],
+        title: "Cuenta de Cobro - " + cli,
+        text: "Adjunto Estado de Cuenta - Mensajería Mauricio Rodríguez"
+      }).catch(function() {});
+    } else {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = nombreArchivo;
+      a.click();
+    }
+  });
+}
+
+
 </script>
 </body>
 </html>
