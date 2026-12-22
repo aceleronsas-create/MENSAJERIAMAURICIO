@@ -2,746 +2,264 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Mensajeria Mauricio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Mensajería Personalizada - Mauricio Rodríguez</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#e2e8f0;color:#1e293b;padding-bottom:40px}
-header{background:#0f172a;color:#fff;padding:14px}
-.aut{font-size:10px;color:#94a3b8;font-style:italic}
-h2{margin:2px 0 0;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
-.btn{border:0;border-radius:10px;padding:12px;font-weight:700;font-size:13px;color:#fff;cursor:pointer}
-.g{background:#10b981}.r{background:#ef4444}.a{background:#d97706}.t{background:#0f766e}.d{background:#475569}.b{background:#2563eb}
-.card{background:#fff;border-radius:10px;padding:10px;text-align:center;border:1px solid #cbd5e1}
-.lbl{font-size:10px;font-weight:700;color:#475569}
-.val{font-size:17px;font-weight:800;margin-top:4px}
-.tabs{display:flex;gap:6px;padding:0 12px 10px}
-.tab{flex:1;padding:10px;border:0;border-radius:8px;font-weight:700;font-size:12px;background:#cbd5e1}
-.tab.ar{background:#b91c1c;color:#fff}.tab.ag{background:#166534;color:#fff}.tab.ad{background:#334155;color:#fff}
-.sec{display:none;padding:0 12px}.sec.act{display:block}
-.item{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border-left:5px solid #b91c1c}
-.item.p{border-left-color:#166534}.item.e{border-left-color:#dc2626}
-.bg{display:inline-block;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;margin:4px 4px 0 0;background:#f1f5f9}
-.mbg{position:fixed;inset:0;background:rgba(15,23,42,.8);z-index:99;display:none;align-items:center;justify-content:center;padding:16px}
-.mbg.open{display:flex}
-.mod{background:#fff;border-radius:14px;width:100%;max-width:420px;padding:18px}
-input,select{width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;margin:4px 0 10px}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:0}
+body{background:#0f172a;color:#f8fafc;padding:12px;padding-bottom:60px}
+.login-box{max-width:380px;margin:60px auto;background:#1e293b;border:1.5px solid #0284c7;border-radius:14px;padding:24px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.badge{color:#f87171;font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:6px}
+.tit{color:#38bdf8;font-size:20px;font-weight:bold}
+.sub{color:#e2e8f0;font-size:13px;font-weight:bold;margin-bottom:18px}
+input,select{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px}
+.btn{padding:11px 14px;border:none;border-radius:8px;font-weight:bold;color:#fff;cursor:pointer;font-size:13px;display:inline-block}
+.b{background:#0284c7}.g{background:#059669}.r{background:#dc2626}.y{background:#d97706}.s{background:#475569}
+.grid-btn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.card{background:#1e293b;padding:10px;border-radius:10px;border-left:4px solid #38bdf8}
+.card small{color:#94a3b8;font-size:10px;display:block}
+.card b{font-size:15px}
+.sec{background:#1e293b;border-radius:10px;padding:10px;margin-top:10px}
+.sec h3{font-size:13px;color:#38bdf8;margin-bottom:8px;border-bottom:1px solid #334155;padding-bottom:4px}
+.item{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:9px;margin-bottom:7px;font-size:12px}
+.item-top{display:flex;justify-content:space-between;font-weight:bold;color:#38bdf8;margin-bottom:3px}
+.item-acts{display:flex;gap:6px;margin-top:6px}
+.item-acts .btn{padding:6px 10px;font-size:11px;flex:1}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;overflow-y:auto;padding:12px}
+.modal.open{display:block}
+.mod{background:#fff;color:#0f172a;max-width:650px;margin:10px auto;border-radius:10px;padding:14px}
+.mod-dark{background:#1e293b;color:#fff;max-width:420px;margin:20px auto;border-radius:12px;padding:16px;border:1px solid #0284c7}
+@media print{body *{visibility:hidden!important}#areaCuenta,#areaCuenta *{visibility:visible!important}#areaCuenta{position:fixed!important;left:0!important;top:0!important;width:100%!important;padding:10px!important}.no-print{display:none!important}}
 </style>
 </head>
 <body>
-<div id="loginBox" style="position:fixed;inset:0;background:#0f172a;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px">
-<div style="background:#1e293b;border:2px solid #38bdf8;border-radius:16px;padding:28px 22px;width:100%;max-width:380px;text-align:center;color:#fff">
-<h2 style="font-size:19px;margin:0 0 6px">MENSAJERIA PERSONALIZADA<br>MAURICIO RODRIGUEZ</h2>
-<div id="lSub" style="color:#38bdf8;font-size:11px;font-weight:700;margin-bottom:20px">ACCESO RESTRINGIDO AL SISTEMA</div>
-<div style="font-size:13px;color:#cbd5e1">Ingresa tu clave:</div>
-<input type="tel" id="claveInp" maxlength="8" placeholder="****" style="width:180px;margin:10px auto;text-align:center;font-size:22px;letter-spacing:6px;background:#0f172a;color:#fff;border:1.5px solid #38bdf8;border-radius:10px;padding:8px">
-<div id="lMsg" style="font-size:13px;font-weight:700;color:#facc15;min-height:20px;margin-bottom:10px"></div>
-<button type="button" class="btn g" style="width:100%" onclick="entrarApp()">INGRESAR AL SISTEMA</button>
-</div>
-</div>
-<header><div class="aut">Creado por Edinson Cordero</div><h2>MENSAJERIA PERSONALIZADA MAURICIO RODRIGUEZ</h2></header>
-<div class="grid">
-<button class="btn g" onclick="openT()">+ NUEVO TRAMITE</button>
-<button class="btn r" onclick="openG()">+ GASTO MOTO</button>
-<button class="btn a" onclick="resMes()">RESUMEN MES</button>
-<button class="btn t" onclick="estCta()">ESTADO CUENTA</button>
-<button class="btn d" onclick="cierre()">CIERRE DIA / MES</button>
-<button class="btn b" onclick="editarDesdeArriba()">EDITAR CLIENTE</button>
-</div>
-<div class="grid" style="padding-top:0">
-<div class="card"><div class="lbl">POR COBRAR</div><div class="val" style="color:#dc2626" id="c1">$ 0</div></div>
-<div class="card"><div class="lbl">PAGOS CREDITO</div><div class="val" id="c2">$ 0</div></div>
-<div class="card"><div class="lbl">INGRESOS EFECTIVO</div><div class="val" id="c3">$ 0</div></div>
-<div class="card"><div class="lbl">TOTAL INGRESOS</div><div class="val" id="c4">$ 0</div></div>
-<div class="card"><div class="lbl">TOTAL EGRESOS</div><div class="val" id="c5">$ 0</div></div>
-<div class="card"><div class="lbl">GANANCIA NETA</div><div class="val" style="color:#16a34a" id="c6">$ 0</div></div>
-</div>
-<div class="tabs">
-<button class="tab ar" id="t1" onclick="tab(1)">1. POR COBRAR (<span id="n1">0</span>)</button>
-<button class="tab" id="t2" onclick="tab(2)">2. PAGADOS (<span id="n2">0</span>)</button>
-<button class="tab" id="t3" onclick="tab(3)">3. GASTOS (<span id="n3">0</span>)</button>
-</div>
-<div id="s1" class="sec act"></div><div id="s2" class="sec"></div><div id="s3" class="sec"></div>
-<div class="mbg" id="mT"><div class="mod">
-<h3 id="titT">+ Nuevo Tramite</h3><input type="hidden" id="eid">
-<label>Cliente</label><input id="cli">
-<label>Descripcion</label><input id="des">
-<div id="gMod"><label>Modalidad</label><select id="mod"><option value="c">CREDITO (Por Cobrar)</option><option value="e">EFECTIVO (Ya pago)</option></select></div>
-<label>Valor TRAMITE (No es ganancia)</label><input type="number" id="tra" value="0">
-  <label>Detalle Tramite (Ej: Fotocopias, Escritura)</label><input type="text" id="dtr" placeholder="Opcional si prestaste dinero">
-   
 
-<label>Valor SERVICIO (Tu ingreso)</label><input type="number" id="ser">
-<label>Soporte (Camara/Foto)</label><input type="file" id="sop" accept="image/*">
-<button class="btn g" onclick="saveT()">Guardar</button> <button class="btn r" onclick="closeM()">Cancelar</button>
-</div></div>
-<div class="mbg" id="mP"><div class="mod">
-<h3>Registrar Pago</h3><input type="hidden" id="pid"><p id="pRes"></p>
-<label>Medio</label><select id="med"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia</option></select>
-<label>Soporte Pago</label><input type="file" id="sopP" accept="image/*">
-<button class="btn g" onclick="confP()">Confirmar</button> <button class="btn r" onclick="closeM()">Cancelar</button>
-</div></div>
-<div class="mbg" id="mG"><div class="mod">
-<h3>+ Gasto Moto</h3>
-<label>Detalle</label><input id="gd"><label>Valor ($)</label><input type="number" id="gv">
-<button class="btn g" onclick="saveG()">Guardar</button> <button class="btn r" onclick="closeM()">Cancelar</button>
-</div></div>
-<div class="mbg" id="mS"><div class="mod" style="text-align:center">
-<h3>Soporte</h3><img id="imgS" style="max-width:100%;max-height:300px"><br><br>
-<button class="btn r" onclick="closeM()">Cerrar</button>
-</div></div>
+<div id="vLogin" class="login-box">
+  <div class="badge">● INGRESO RESTRINGIDO</div>
+  <div class="tit">MENSAJERÍA PERSONALIZADA</div>
+  <div class="sub">MAURICIO RODRÍGUEZ</div>
+  <input type="password" id="inpPass" placeholder="Clave de acceso" style="text-align:center;font-size:18px;letter-spacing:4px" onkeydown="if(event.key==='Enter')entrar()">
+  <button class="btn b" style="width:100%;margin-top:8px" onclick="entrar()">ACCEDER AL SISTEMA ➔</button>
+  <div id="msgErr" style="color:#f87171;font-size:12px;margin-top:10px;font-weight:bold"></div>
+</div>
+
+<div id="vApp" style="display:none;max-width:650px;margin:0 auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <div><b style="color:#38bdf8;font-size:15px">MENSAJERÍA MAURICIO</b><div style="font-size:11px;color:#94a3b8" id="lblSync">Sincronizado</div></div>
+    <button class="btn s" onclick="cargarNube()">↻ Actualizar</button>
+  </div>
+
+  <div class="cards">
+    <div class="card" style="border-color:#f87171"><small>POR COBRAR</small><b id="tCob">$ 0</b></div>
+    <div class="card" style="border-color:#34d399"><small>PAGADOS (INGRESOS)</small><b id="tPag">$ 0</b></div>
+    <div class="card" style="border-color:#fbbf24"><small>GASTOS</small><b id="tGas">$ 0</b></div>
+    <div class="card" style="border-color:#38bdf8"><small>SALDO NETO</small><b id="tNet">$ 0</b></div>
+  </div>
+
+  <div class="grid-btn">
+    <button class="btn g" onclick="abrirNuevo()">+ NUEVO TRÁMITE</button>
+    <button class="btn b" onclick="abrirEstado()">📄 ESTADO CUENTA</button>
+    <button class="btn y" onclick="abrirGasto()">- REGISTRAR GASTO</button>
+    <button class="btn s" onclick="cerrarSesion()">🔒 SALIR</button>
+  </div>
+
+  <div class="sec"><h3>TRÁMITES POR COBRAR</h3><div id="lPend"></div></div>
+  <div class="sec"><h3>PAGOS RECIBIDOS</h3><div id="lPag"></div></div>
+  <div class="sec"><h3>GASTOS REGISTRADOS</h3><div id="lGas"></div></div>
+</div>
+
+<div id="mForm" class="modal"><div class="mod-dark" id="boxForm"></div></div>
+<div id="mS" class="modal"><div class="mod" id="boxCuenta"></div></div>
 <script>
-var db=JSON.parse(localStorage.getItem("mm_db"))||{p:[],g:[],e:[],c:[]};
-function entrarApp(){if(document.getElementById("claveInp").value.trim()==="1234"){document.getElementById("lSub").textContent="ACCESO AUTORIZADO";document.getElementById("lSub").style.color="#4ade80";document.getElementById("lMsg").textContent="BIENVENIDO MAURICIO RODRIGUEZ";setTimeout(function(){document.getElementById("loginBox").style.display="none";},800);}else{document.getElementById("lMsg").textContent="Clave incorrecta";}}
-function editarDesdeArriba(){if(!db.p.length)return alert("No hay tramites pendientes para editar o borrar");var l=db.p.map(function(x,i){return(i+1)+" - "+x.c+" ("+x.d+" | "+f(x.t+x.s)+")"}).join("\n");var idx=Number(prompt("Escribe el NUMERO del tramite:\n\n"+l))-1;if(!db.p[idx])return;var acc=prompt("Cliente: "+db.p[idx].c+"\n\n1 = EDITAR datos\n2 = BORRAR / ELIMINAR este tramite","1");if(acc==="1"){openT(db.p[idx].id);}else if(acc==="2"){if(confirm("¿Seguro que deseas BORRAR este tramite de "+db.p[idx].c+"?")){db.p.splice(idx,1);sv();alert("Tramite eliminado correctamente.");}}}
-function f(n){return "$ "+Number(n||0).toLocaleString("es-CO")}
-function hoy(){return new Date().toLocaleDateString("es-CO")}
-function sv(){localStorage.setItem("mm_db",JSON.stringify(db));ren()}
-function closeM(){document.querySelectorAll(".mbg").forEach(function(x){x.classList.remove("open")})}
-function tab(n){["s1","s2","s3"].forEach(function(x){document.getElementById(x).classList.remove("act")});["t1","t2","t3"].forEach(function(x){document.getElementById(x).className="tab"});document.getElementById("s"+n).classList.add("act");document.getElementById("t"+n).classList.add(n===1?"ar":n===2?"ag":"ad");}
-function b64(el){return new Promise(function(r){if(!el.files[0])return r("");var fr=new FileReader();fr.onload=function(){r(fr.result)};fr.readAsDataURL(el.files[0])})}
-function openT(id){document.getElementById("eid").value=id||"";document.getElementById("sop").value="";if(id){var x=db.p.find(function(i){return i.id===id});document.getElementById("titT").textContent="Editar";document.getElementById("gMod").style.display="none";document.getElementById("cli").value=x.c;document.getElementById("des").value=x.d;document.getElementById("tra").value=x.t;document.getElementById("ser").value=x.s;}else{document.getElementById("titT").textContent="+ Nuevo Tramite";document.getElementById("gMod").style.display="block";document.getElementById("cli").value="";document.getElementById("des").value="";document.getElementById("tra").value="0";document.getElementById("ser").value="";}document.getElementById("mT").classList.add("open");}
-async function saveT(){var id=document.getElementById("eid").value,c=document.getElementById("cli").value.trim(),d=document.getElementById("des").value.trim(),m=document.getElementById("mod").value,t=Number(document.getElementById("tra").value)||0,s=Number(document.getElementById("ser").value)||0;if(!c||!d||(t+s)<=0)return alert("Completa los datos");var sp=await b64(document.getElementById("sop"));if(id){var i=db.p.findIndex(function(x){return x.id===id});db.p[i].c=c;db.p[i].d=d;db.p[i].t=t;db.p[i].s=s;if(sp)db.p[i].sp=sp;}else if(m==="e")db.g.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:c,d:t>0?d+" [Tram: "+f(t)+"]":d,s:s,tp:"Efectivo",sp:sp});else db.p.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:c,d:d,t:t,s:s,sp:sp});closeM();sv();}
-function openP(id){var x=db.p.find(function(i){return i.id===id});document.getElementById("pid").value=id;document.getElementById("sopP").value="";document.getElementById("pRes").innerHTML="<b>"+x.c+"</b><br>Servicio: <b>"+f(x.s)+"</b> | Total: <b>"+f(x.t+x.s)+"</b>";document.getElementById("mP").classList.add("open");}
-async function confP(){var id=document.getElementById("pid").value,md=document.getElementById("med").value,x=db.p.find(function(i){return i.id===id}),sp=await b64(document.getElementById("sopP"));db.g.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,c:x.c,d:x.t>0?x.d+" [Tram: "+f(x.t)+" - "+md+"]":x.d+" ("+md+")",s:x.s,tp:md==="Efectivo"?"Efectivo":"Credito",sp:sp||x.sp||""});db.p=db.p.filter(function(i){return i.id!==id});closeM();sv();}
-function openG(){document.getElementById("gd").value="";document.getElementById("gv").value="";document.getElementById("mG").classList.add("open");}
-function saveG(){var d=document.getElementById("gd").value.trim(),v=Number(document.getElementById("gv").value)||0;if(!d||v<=0)return alert("Datos invalidos");db.e.unshift({id:""+Date.now(),f:hoy(),m:new Date().getMonth()+1,d:d,v:v});closeM();sv();}
-function verS(u){document.getElementById("imgS").src=u;document.getElementById("mS").classList.add("open");}
-function resMes(){var m=Number(prompt("Mes (1-12):",new Date().getMonth()+1));if(!m)return;var ef=db.g.filter(function(x){return x.m===m&&x.tp==="Efectivo"}).reduce(function(a,b){return a+b.s},0),cr=db.g.filter(function(x){return x.m===m&&x.tp!=="Efectivo"}).reduce(function(a,b){return a+b.s},0),ga=db.e.filter(function(x){return x.m===m}).reduce(function(a,b){return a+b.v},0);alert("MES "+m+"\nEfectivo: "+f(ef)+"\nCredito: "+f(cr)+"\nIngresos: "+f(ef+cr)+"\nGastos: "+f(ga)+"\nNeto: "+f(ef+cr-ga));}
-function estCta(){var cs=Array.from(new Set(db.p.map(function(x){return x.c})));if(!cs.length)return alert("Sin pendientes");var i=Number(prompt("ESTADO DE CUENTA EN WORD\nEscribe el NUMERO del cliente:\n\n"+cs.map(function(c,k){return(k+1)+" - "+c}).join("\n")))-1;if(!cs[i])return;var cli=cs[i],logo=localStorage.getItem("mm_logo")||"";if(!logo&&confirm("¿Deseas seleccionar tu LOGO desde la galeria para ponerlo en el Word?")){var inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.onchange=function(){var fr=new FileReader();fr.onload=function(){localStorage.setItem("mm_logo",fr.result);descargarWord(cli,fr.result);};fr.readAsDataURL(inp.files[0]);};inp.click();}else{descargarWord(cli,logo);}}
-function descargarWord(cli,logo){var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://w3.org"><head><meta charset="utf-8"></head><body style="font-family:Segoe UI,Arial,sans-serif;padding:24px;color:#1e293b">';if(logo)h+='<div style="text-align:center;margin-bottom:10px"><img src="'+logo+'" width="110" height="110" style="border-radius:12px"/></div>';h+='<h2 style="text-align:center;color:#0f172a;margin:4px 0">MENSAJER&Iacute;A PERSONALIZADA MAURICIO RODR&Iacute;GUEZ</h2><p style="text-align:center;color:#1e3a8a;font-weight:bold;margin:0 0 16px">ESTADO DE CUENTA / RELACI&Oacute;N DE SERVICIOS</p><table style="width:100%;margin-bottom:14px;font-size:13px;background:#f8fafc;border:1px solid #cbd5e1"><tr><td style="padding:8px"><b>CLIENTE / EMPRESA:</b> '+cli.toUpperCase()+'</td><td style="padding:8px;text-align:right"><b>FECHA DE CORTE:</b> '+hoy()+'</td></tr></table><table border="1" cellspacing="0" cellpadding="8" style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#1e3a8a;color:#ffffff"><th>Fecha</th><th>Descripci&oacute;n del Tr&aacute;mite</th><th>Valor Tr&aacute;mite</th><th>Valor Servicio</th><th>Total</th></tr>'+it.map(function(x){return'<tr><td>'+x.f+'</td><td>'+x.d+'</td><td>'+f(x.t)+'</td><td>'+f(x.s)+'</td><td><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("")+'<tr style="background:#e2e8f0;font-weight:bold"><td colspan="4" style="text-align:right">TOTAL A PAGAR:</td><td style="color:#166534;font-size:15px">'+f(tot)+'</td></tr></table><p style="text-align:center;margin-top:35px;font-style:italic;color:#334155"><b>Gracias por confiar en nosotros.</b></p></body></html>';var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(['\ufeff',h],{type:'application/msword'}));a.download="Cuenta_"+cli.replace(/\s+/g,"_")+".doc";a.click();}
-function cierre(){var op=prompt("1 = Cierre Dia | 2 = Cierre Mes","1");if(op==="1"){var h=hoy(),i=db.g.filter(function(x){return x.f===h}).reduce(function(a,b){return a+b.s},0),g=db.e.filter(function(x){return x.f===h}).reduce(function(a,b){return a+b.v},0);alert("HOY ("+h+")\nIngresos: "+f(i)+"\nGastos: "+f(g)+"\nNeto: "+f(i-g));}else if(op==="2"&&confirm("Archivar y limpiar mes?")){db.c.push({f:hoy(),g:db.g,e:db.e});db.g=[];db.e=[];sv();}}
-function ren(){var pc=db.p.reduce(function(a,b){return a+b.t+b.s},0),cr=db.g.filter(function(x){return x.tp!=="Efectivo"}).reduce(function(a,b){return a+b.s},0),ef=db.g.filter(function(x){return x.tp==="Efectivo"}).reduce(function(a,b){return a+b.s},0),ga=db.e.reduce(function(a,b){return a+b.v},0);document.getElementById("c1").textContent=f(pc);document.getElementById("c2").textContent=f(cr);document.getElementById("c3").textContent=f(ef);document.getElementById("c4").textContent=f(cr+ef);document.getElementById("c5").textContent=f(ga);document.getElementById("c6").textContent=f(cr+ef-ga);document.getElementById("n1").textContent=db.p.length;document.getElementById("n2").textContent=db.g.length;document.getElementById("n3").textContent=db.e.length;document.getElementById("s1").innerHTML=db.p.map(function(x){return'<div class="item"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg">Tram: '+f(x.t)+'</span><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg" style="background:#fee2e2">Tot: '+f(x.t+x.s)+'</span><div style="margin-top:8px"><button class="btn g" style="padding:6px 10px;font-size:11px" onclick="openP(\''+x.id+'\')">Pagar</button> <button class="btn a" style="padding:6px 10px;font-size:11px" onclick="openT(\''+x.id+'\')">Editar</button>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div></div>'}).join("")||"<p style='text-align:center'>Sin pendientes</p>";document.getElementById("s2").innerHTML=db.g.map(function(x){return'<div class="item p"><b>'+x.c+'</b> <small>('+x.f+')</small><div>'+x.d+'</div><span class="bg" style="background:#dcfce7">Serv: '+f(x.s)+'</span><span class="bg">'+x.tp+'</span>'+(x.sp?' <button class="btn t" style="padding:6px 10px;font-size:11px" onclick="verS(\''+x.sp+'\')">Soporte</button>':'')+'</div>'}).join("")||"<p style='text-align:center'>Sin pagados</p>";document.getElementById("s3").innerHTML=db.e.map(function(x){return'<div class="item e"><b>'+x.d+'</b> <small>('+x.f+')</small><div><span class="bg" style="background:#fee2e2">'+f(x.v)+'</span></div></div>'}).join("")||"<p style='text-align:center'>Sin gastos</p>";}
-ren();
-  function descargarWord(cli,logo){
-  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
-  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://w3.org"><head><meta charset="utf-8"></head><body style="font-family:Segoe UI,Arial,sans-serif;padding:24px;color:#1e293b">';
-  if(logo)h+='<div style="text-align:center;margin-bottom:10px"><img src="'+logo+'" width="110" height="110" style="border-radius:12px"/></div>';
-  h+='<h2 style="text-align:center;color:#0f172a;margin:4px 0">MENSAJER&Iacute;A PERSONALIZADA MAURICIO RODR&Iacute;GUEZ</h2>';
-  h+='<p style="text-align:center;color:#1e3a8a;font-weight:bold;margin:0 0 16px">ESTADO DE CUENTA / RELACI&Oacute;N DE SERVICIOS</p>';
-  h+='<table style="width:100%;margin-bottom:14px;font-size:13px;background:#f8fafc;border:1px solid #cbd5e1"><tr><td style="padding:8px"><b>CLIENTE / EMPRESA:</b> '+cli.toUpperCase()+'</td><td style="padding:8px;text-align:right"><b>FECHA DE CORTE:</b> '+hoy()+'</td></tr></table>';
-  h+='<table border="1" cellspacing="0" cellpadding="8" style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#1e3a8a;color:#ffffff"><th>Fecha</th><th>Descripci&oacute;n del Tr&aacute;mite</th><th>Valor Tr&aacute;mite</th><th>Valor Servicio</th><th>Total</th></tr>';
-  h+=it.map(function(x){return'<tr><td>'+x.f+'</td><td>'+x.d+'</td><td>'+f(x.t)+'</td><td>'+f(x.s)+'</td><td><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
-  h+='<tr style="background:#e2e8f0;font-weight:bold"><td colspan="4" style="text-align:right">TOTAL A PAGAR:</td><td style="color:#166534;font-size:15px">'+f(tot)+'</td></tr></table>';
-  h+='<p style="text-align:center;margin-top:35px;font-style:italic;color:#334155"><b>Gracias por confiar en nosotros.</b></p></body></html>';
-  var uri='data:application/msword;charset=utf-8,'+encodeURIComponent('\ufeff'+h);
-  var a=document.createElement("a");
-  a.href=uri;
-  a.download="Cuenta_"+cli.replace(/\s+/g,"_")+".doc";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  alert("Descargando archivo Word: Cuenta_"+cli.replace(/\s+/g,"_")+".doc\nRevisa tus notificaciones o la carpeta Descargas.");
-}
-  function descargarWord(cli,logo){
-  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
-  var modal=document.getElementById("mS");
-  var box=modal.querySelector(".mod");
-  var html='<style>@media print{body *{visibility:hidden}#areaCuenta,#areaCuenta *{visibility:visible}#areaCuenta{position:fixed;left:0;top:0;width:100%;border:none}}</style>';
-  html+='<div id="areaCuenta" style="text-align:left;background:#fff;padding:14px;border:1px solid #cbd5e1;border-radius:10px">';
-  if(logo)html+='<div style="text-align:center;margin-bottom:8px"><img src="'+logo+'" style="width:85px;height:85px;border-radius:10px;object-fit:cover"/></div>';
-  html+='<h3 style="text-align:center;color:#0f172a;margin:2px 0;font-size:15px">MENSAJER&Iacute;A PERSONALIZADA MAURICIO RODR&Iacute;GUEZ</h3>';
-  html+='<p style="text-align:center;color:#1e3a8a;font-weight:bold;font-size:11px;margin:0 0 10px">ESTADO DE CUENTA / COBRO</p>';
-  html+='<div style="font-size:12px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:10px"><b>CLIENTE:</b> '+cli.toUpperCase()+'<br><b>FECHA:</b> '+hoy()+'</div>';
-  html+='<table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#1e3a8a;color:#fff"><th style="padding:6px;text-align:left">Detalle</th><th style="padding:6px;text-align:right">Tr&aacute;m.</th><th style="padding:6px;text-align:right">Serv.</th><th style="padding:6px;text-align:right">Total</th></tr>';
-  html+=it.map(function(x){return'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:6px">'+x.d+'<br><small style="color:#64748b">'+x.f+'</small></td><td style="padding:6px;text-align:right">'+f(x.t)+'</td><td style="padding:6px;text-align:right">'+f(x.s)+'</td><td style="padding:6px;text-align:right"><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
-  html+='<tr style="background:#e2e8f0;font-weight:bold"><td colspan="3" style="padding:8px;text-align:right">TOTAL A PAGAR:</td><td style="padding:8px;text-align:right;color:#166534;font-size:13px">'+f(tot)+'</td></tr></table>';
-  html+='<p style="text-align:center;margin:14px 0 4px;font-style:italic;font-size:11px"><b>Gracias por confiar en nosotros.</b></p></div>';
-  html+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
-  html+='<button class="btn g" onclick="enviarWhatsAppCuenta(\''+cli.replace(/'/g,"")+'\')">WhatsApp</button>';
-  html+='<button class="btn b" onclick="window.print()">Guardar PDF</button>';
-  html+='<button class="btn r" onclick="restaurarSoporte()">Cerrar</button></div>';
-  box.innerHTML=html;
-  modal.classList.add("open");
-}
-function enviarWhatsAppCuenta(cli){
-  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
-  var txt="*MENSAJERÍA PERSONALIZADA MAURICIO RODRÍGUEZ*\n*ESTADO DE CUENTA*\n\n*Cliente:* "+cli.toUpperCase()+"\n*Fecha:* "+hoy()+"\n--------------------------\n";
-  it.forEach(function(x){txt+="• "+x.f+" - "+x.d+": "+f(x.t+x.s)+"\n";});
-  txt+="--------------------------\n*TOTAL A PAGAR: "+f(tot)+"*\n\n_Gracias por confiar en nosotros._";
-  window.open("https://wa.me"+encodeURIComponent(txt),"_blank");
-}
-function restaurarSoporte(){
-  var modal=document.getElementById("mS");
-  modal.querySelector(".mod").innerHTML='<h3>Soporte</h3><img id="imgS" style="max-width:100%;max-height:300px"><br><br><button class="btn r" onclick="closeM()">Cerrar</button>';
-  modal.classList.remove("open");
-}
-function enviarWhatsAppCuenta(cli){
-  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
-  var txt="*MENSAJERÍA PERSONALIZADA MAURICIO RODRÍGUEZ*\n*ESTADO DE CUENTA*\n\n*Cliente:* "+cli.toUpperCase()+"\n*Fecha:* "+hoy()+"\n--------------------------\n";
-  it.forEach(function(x){txt+="• "+x.f+" - "+x.d+": "+f(x.t+x.s)+"\n";});
-  txt+="--------------------------\n*TOTAL A PAGAR: "+f(tot)+"*\n\n_Gracias por confiar en nosotros._";
-  window.location.href="https://whatsapp.com"+encodeURIComponent(txt);
-}
-function descargarWord(cli,logo){
-  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
-  var modal=document.getElementById("mS");
-  var box=modal.querySelector(".mod");
-  var html='<style>@media print{body *{visibility:hidden}#areaCuenta,#areaCuenta *{visibility:visible}#areaCuenta{position:fixed;left:0;top:0;width:100%;border:none}}</style>';
-  html+='<div id="areaCuenta" style="position:relative;overflow:hidden;text-align:left;background:#fff;padding:16px;border:1px solid #cbd5e1;border-radius:10px">';
-  if(logo)html+='<img src="'+logo+'" style="position:absolute;left:10px;top:35px;width:160px;height:160px;opacity:0.14;pointer-events:none;z-index:0"/>';
-  html+='<div style="position:relative;z-index:1">';
-  html+='<div style="text-align:right;margin-bottom:10px"><h3 style="color:#0f172a;margin:0;font-size:14px">MENSAJER&Iacute;A PERSONALIZADA<br>MAURICIO RODR&Iacute;GUEZ</h3><span style="color:#1e3a8a;font-weight:bold;font-size:10px">ESTADO DE CUENTA / COBRO</span></div>';
-  html+='<div style="font-size:12px;background:rgba(248,250,252,0.85);padding:8px;border-radius:6px;margin-bottom:10px;border:1px solid #e2e8f0"><b>CLIENTE:</b> '+cli.toUpperCase()+'<br><b>FECHA:</b> '+hoy()+'</div>';
-  html+='<table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#1e3a8a;color:#fff"><th style="padding:6px;text-align:left">Detalle</th><th style="padding:6px;text-align:right">Tr&aacute;m.</th><th style="padding:6px;text-align:right">Serv.</th><th style="padding:6px;text-align:right">Total</th></tr>';
-  html+=it.map(function(x){return'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:6px">'+x.d+'<br><small style="color:#64748b">'+x.f+'</small></td><td style="padding:6px;text-align:right">'+f(x.t)+'</td><td style="padding:6px;text-align:right">'+f(x.s)+'</td><td style="padding:6px;text-align:right"><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
-  html+='<tr style="background:#e2e8f0;font-weight:bold"><td colspan="3" style="padding:8px;text-align:right">TOTAL A PAGAR:</td><td style="padding:8px;text-align:right;color:#166534;font-size:13px">'+f(tot)+'</td></tr></table>';
-  html+='<p style="text-align:center;margin:16px 0 4px;font-style:italic;font-size:11px"><b>Gracias por confiar en nosotros.</b></p></div></div>';
-  html+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
-  html+='<button class="btn g" onclick="enviarWhatsAppCuenta(\''+cli.replace(/'/g,"")+'\')">WhatsApp</button>';
-  html+='<button class="btn b" onclick="window.print()">Guardar PDF</button>';
-  html+='<button class="btn r" onclick="restaurarSoporte()">Cerrar</button></div>';
-  box.innerHTML=html;
-  modal.classList.add("open");
-}
-function descargarWord(cli,logo){
-  var it=db.p.filter(function(x){return x.c===cli}),tot=it.reduce(function(a,b){return a+b.t+b.s},0);
-  var modal=document.getElementById("mS");
-  var box=modal.querySelector(".mod");
-  var html='<style>@media print{body *{visibility:hidden}#areaCuenta,#areaCuenta *{visibility:visible}#areaCuenta{position:fixed;left:0;top:0;width:100%;border:none}}</style>';
-  html+='<div id="areaCuenta" style="position:relative;overflow:hidden;text-align:left;background:#fff;padding:14px;border:1px solid #cbd5e1;border-radius:10px">';
-  if(logo)html+='<img src="'+logo+'" style="position:absolute;left:12px;top:48px;width:95px;height:95px;object-fit:contain;opacity:0.13;pointer-events:none;z-index:0"/>';
-  html+='<div style="position:relative;z-index:1">';
-  html+='<div style="text-align:center;margin-bottom:10px"><h3 style="color:#0f172a;margin:0;font-size:12px;line-height:1.3">MENSAJER&Iacute;A PERSONALIZADA<br>MAURICIO RODR&Iacute;GUEZ</h3><span style="color:#1e3a8a;font-weight:bold;font-size:10px">ESTADO DE CUENTA / COBRO</span></div>';
-  html+='<div style="font-size:11px;background:rgba(248,250,252,0.85);padding:7px;border-radius:6px;margin-bottom:10px;border:1px solid #e2e8f0"><b>CLIENTE:</b> '+cli.toUpperCase()+'<br><b>FECHA:</b> '+hoy()+'</div>';
-  html+='<table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#1e3a8a;color:#fff"><th style="padding:5px;text-align:left">Detalle</th><th style="padding:5px;text-align:right">Tr&aacute;m.</th><th style="padding:5px;text-align:right">Serv.</th><th style="padding:5px;text-align:right">Total</th></tr>';
-  html+=it.map(function(x){return'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:5px">'+x.d+'<br><small style="color:#64748b">'+x.f+'</small></td><td style="padding:5px;text-align:right">'+f(x.t)+'</td><td style="padding:5px;text-align:right">'+f(x.s)+'</td><td style="padding:5px;text-align:right"><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
-  html+='<tr style="background:#e2e8f0;font-weight:bold"><td colspan="3" style="padding:7px;text-align:right">TOTAL A PAGAR:</td><td style="padding:7px;text-align:right;color:#166534;font-size:12px">'+f(tot)+'</td></tr></table>';
-  html+='<p style="text-align:center;margin:14px 0 4px;font-style:italic;font-size:10px"><b>Gracias por confiar en nosotros.</b></p></div></div>';
-  html+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
-  html+='<button class="btn g" onclick="enviarWhatsAppCuenta(\''+cli.replace(/'/g,"")+'\')">WhatsApp</button>';
-  html+='<button class="btn b" onclick="window.print()">Guardar PDF</button>';
-  html+='<button class="btn r" onclick="restaurarSoporte()">Cerrar</button></div>';
-  box.innerHTML=html;
-  modal.classList.add("open");
-}
-function descargarWord(cli,logo){
-  var it=db.p.filter(function(x){return x.c===cli});
-  var sumT=it.reduce(function(a,b){return a+b.t},0);
-  var sumS=it.reduce(function(a,b){return a+b.s},0);
-  var tot=sumT+sumS;
-  var modal=document.getElementById("mS");
-  var box=modal.querySelector(".mod");
-  var html='<style>@media print{body *{visibility:hidden}#areaCuenta,#areaCuenta *{visibility:visible}#areaCuenta{position:fixed;left:0;top:0;width:100%;border:none}}</style>';
-  html+='<div id="areaCuenta" style="background:#fff;padding:14px;border:1px solid #cbd5e1;border-radius:10px;text-align:left;color:#334155">';
-  html+='<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;margin-bottom:10px;gap:8px">';
-  html+='<div style="flex:1">'+(logo?'<img src="'+logo+'" style="max-width:105px;max-height:55px;object-fit:contain"/>':'')+'</div>';
-  html+='<div style="flex:1.4;text-align:right;line-height:1.3">';
-  html+='<div style="font-size:10px;color:#64748b;font-weight:700">ESTADO DE CUENTA</div>';
-  html+='<div style="font-size:11px;color:#0284c7;font-weight:800">MAURICIO RODR&Iacute;GUEZ - MENSAJER&Iacute;A Y TR&Aacute;MITES</div>';
-  html+='<div style="font-size:9px;color:#64748b">Fecha de corte: '+hoy()+'</div></div></div>';
-  html+='<div style="display:flex;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:8px;margin-bottom:10px;font-size:10px">';
-  html+='<div><div style="color:#64748b;font-size:8px;font-weight:700">CLIENTE / EMPRESA:</div><div style="font-weight:800;font-size:12px;color:#0f172a">'+cli.toUpperCase()+'</div></div>';
-  html+='<div style="text-align:right"><div style="color:#64748b;font-size:8px;font-weight:700">ESTADO DE CUENTA</div><div style="font-weight:800;color:#0f172a">PENDIENTE DE PAGO</div></div></div>';
-  html+='<table style="width:100%;border-collapse:collapse;font-size:9.5px">';
-  html+='<tr style="background:#0e7490;color:#fff"><th style="padding:5px;text-align:left">Fecha</th><th style="padding:5px;text-align:left">Descripci&oacute;n</th><th style="padding:5px;text-align:right">V. Tr&aacute;m.</th><th style="padding:5px;text-align:right">V. Serv.</th><th style="padding:5px;text-align:right">Total</th></tr>';
-  html+=it.map(function(x){return'<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:5px">'+x.f+'</td><td style="padding:5px">'+x.d+'</td><td style="padding:5px;text-align:right">'+f(x.t)+'</td><td style="padding:5px;text-align:right">'+f(x.s)+'</td><td style="padding:5px;text-align:right"><b>'+f(x.t+x.s)+'</b></td></tr>'}).join("");
-  html+='<tr style="background:#e0f2fe;font-weight:bold;color:#0f172a"><td colspan="2" style="padding:6px;text-align:right">TOTALES A PAGAR:</td><td style="padding:6px;text-align:right">'+f(sumT)+'</td><td style="padding:6px;text-align:right">'+f(sumS)+'</td><td style="padding:6px;text-align:right;color:#0369a1">'+f(tot)+'</td></tr></table>';
-  html+='<p style="text-align:center;margin:14px 0 4px;font-style:italic;font-size:10px;color:#0284c7">Agradecemos su confianza.</p></div>';
-  html+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">';
-  html+='<button class="btn g" onclick="enviarWhatsAppCuenta(\''+cli.replace(/'/g,"")+'\')">WhatsApp</button>';
-  html+='<button class="btn b" onclick="window.print()">Guardar PDF</button>';
-  html+='<button class="btn r" onclick="restaurarSoporte()">Cerrar</button></div>';
-  box.innerHTML=html;
-  modal.classList.add("open");
-}
-
-function subirImgCuenta(el, clave, cli) {
-  if (!el.files || !el.files[0]) return;
-  var fr = new FileReader();
-  fr.onload = function() {
-    localStorage.setItem(clave, fr.result);
-    descargarWord(cli, "");
-  };
-  fr.readAsDataURL(el.files[0]);
-}
-
-function descargarWord(cli, logoViejo) {
-  var it = db.p.filter(function(x) { return x.c === cli; });
-  var sumT = it.reduce(function(a, b) { return a + Number(b.t || 0); }, 0);
-  var sumS = it.reduce(function(a, b) { return a + Number(b.s || 0); }, 0);
-  var tot = sumT + sumS;
-
-  var logo = localStorage.getItem("mm_logo_nuevo") || "";
-  var firma = localStorage.getItem("mm_firma_nueva") || "";
-  var dHoy = new Date();
-  var hoy = String(dHoy.getDate()).padStart(2, "0") + "/" + String(dHoy.getMonth() + 1).padStart(2, "0") + "/" + dHoy.getFullYear();
-
-  var txt = "MAURICIO RODRIGUEZ - Estado de Cuenta: " + cli + " | TOTAL A PAGAR: " + fm(tot);
-  var modal = document.getElementById("mS");
-  var box = modal.querySelector(".mod");
-
-  var filasHtml = it.map(function(x) {
-    var fLim = String(x.f || "").slice(0, 10);
-    if (fLim.indexOf("-") === 4) { var p = fLim.split("-"); fLim = p[2] + "/" + p[1] + "/" + p[0]; }
-    var sub = Number(x.t || 0) + Number(x.s || 0);
-    return '<tr>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;white-space:nowrap">' + fLim + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px">' + x.d + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px">' + (x.dt || 'Sin trámite') + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;white-space:nowrap">' + fm(x.t) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;white-space:nowrap">' + fm(x.s) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;font-weight:bold;white-space:nowrap">' + fm(sub) + '</td>' +
-    '</tr>';
-  }).join("");
-
-  box.innerHTML = '<style>@media print{body *{visibility:hidden!important}#areaCuenta,#areaCuenta *{visibility:visible!important}#areaCuenta{position:fixed!important;left:0!important;top:0!important;width:100%!important;padding:10px!important}.no-print{display:none!important}}</style>' +
-    '<div id="areaCuenta" style="background:#fff;color:#0f172a;font-family:sans-serif">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px">' +
-        '<div>' + (logo ? '<img src="' + logo + '" style="max-height:58px;max-width:150px;object-fit:contain">' : '<b style="color:#0e7490;font-size:15px">MR MENSAJERÍA</b>') + '</div>' +
-        '<div style="text-align:right;line-height:1.3">' +
-          '<div style="font-size:10px;font-weight:bold;color:#64748b">ESTADO DE CUENTA</div>' +
-          '<div style="font-size:11px;font-weight:bold;color:#0284c7">MAURICIO RODRÍGUEZ - MENSAJERÍA Y TRÁMITES</div>' +
-          '<div style="font-size:9px;color:#64748b">Fecha de corte: ' + hoy + '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #cbd5e1;background:#f8fafc;padding:8px 10px;margin-bottom:10px">' +
-        '<div><div style="color:#64748b;font-size:8.5px;font-weight:bold">CLIENTE / EMPRESA:</div><div style="font-size:12px;font-weight:bold">' + cli + '</div></div>' +
-        '<div style="text-align:right"><div style="color:#64748b;font-size:8.5px;font-weight:bold">ESTADO DE CUENTA</div><div style="font-size:10.5px;font-weight:bold">PENDIENTE DE PAGO</div></div>' +
-      '</div>' +
-      '<table style="width:100%;border-collapse:collapse;font-size:9.5px;margin-bottom:10px">' +
-        '<tr style="background:#0e7490;color:#fff">' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Fecha</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Descripción</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Detalle Trámite</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Trám.</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Serv.</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">Total</th>' +
-        '</tr>' +
-        filasHtml +
-        '<tr style="background:#e0f2fe;font-weight:bold">' +
-          '<td colspan="3" style="border:1px solid #0e7490;padding:5px;text-align:right">TOTALES A PAGAR:</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumT) + '</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumS) + '</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumTot) + '</td>' +
-        '</tr>' +
-      '</table>' +
-      '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9.5px">' +
-        '<div style="flex:1;text-align:center">' +
-          (firma ? '<img src="' + firma + '" style="max-height:68px;display:block;margin:0 auto -10px auto">' : '<div style="height:34px"></div>') +
-          '<div style="border-top:1px solid #1e293b;padding-top:3px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
-          '<div style="font-size:8.5px;color:#475569">C.C. 80.469.613</div>' +
-        '</div>' +
-        '<div style="flex:1.4;line-height:1.45;color:#1e293b">' +
-          '<div style="font-weight:bold;color:#0e7490">MEDIOS DE PAGO AUTORIZADOS</div>' +
-          '<div>• Cuenta de Ahorros Banco de Bogotá: No. 920052065</div>' +
-          '<div>• Nequi / Daviplata / Llave: 320 604 3668</div>' +
-          '<div style="font-style:italic;color:#0284c7;font-size:8.5px">Titular: Mauricio Rodríguez | Enviar comprobante de pago.</div>' +
-        '</div>' +
-      '</div>' +
-      '<p style="text-align:center;margin:12px 0 4px;font-style:italic;color:#0284c7;font-size:11px">Agradecemos su confianza.</p>' +
-    '</div>' +
-    '<div class="no-print" style="margin-top:8px;padding:6px;background:#f8fafc;border:1px dashed #94a3b8;font-size:10px;display:flex;gap:6px">' +
-      '<label style="flex:1">Logo nuevo: <input type="file" accept="image/*" onchange="subirImgCuenta(this,\'mm_logo_nuevo\',\'' + cli + '\')"></label>' +
-      '<label style="flex:1">Firma PNG: <input type="file" accept="image/png" onchange="subirImgCuenta(this,\'mm_firma_nueva\',\'' + cli + '\')"></label>' +
-    '</div>' +
-    '<div class="no-print" style="margin-top:10px;display:flex;gap:8px;justify-content:center">' +
-      '<a id="btnWaLink" class="btn g" style="text-decoration:none;text-align:center" target="_blank">WhatsApp</a>' +
-      '<button type="button" class="btn b" onclick="window.print()">Guardar PDF</button>' +
-      '<button type="button" class="btn r" onclick="document.getElementById(\'mS\').classList.remove(\'open\')">Cerrar</button>' +
-    '</div>';
-
-  document.getElementById("btnWaLink").href = "https://" + "wa.me/?text=" + encodeURIComponent(txt);
-  modal.classList.add("open");
-}
-
-
 var URL_NUBE = "https://" + "script" + "." + "google" + "." + "com/macros/s/AKfycbytIGiXn9U6uFa8RY3IzdfHwcjrK-DEuRuhpUYNdqnRBJswfxTy80b7nPO4d3ljevw-/exec";
+var db = JSON.parse(localStorage.getItem("mm_db") || '{"p":[],"g":[],"e":[]}');
 
+function fm(n) { return "$ " + Math.round(Number(n || 0)).toLocaleString("es-CO"); }
+function hoyISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function fBonita(f) { var s = String(f || "").slice(0,10); if (s.indexOf("-")===4){ var p=s.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; } return s; }
 
-function cargarDesdeNube() {
-  fetch(URL_NUBE)
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      if (data && data.p) {
-        db.p = data.p;
-        db.g = data.g || [];
-        db.e = data.e || [];
-        localStorage.setItem("mm_db", JSON.stringify(db));
-        ren();
-      }
-    })
-    .catch(function() {});
-}
-
-function sv() {
-  localStorage.setItem("mm_db", JSON.stringify(db));
-  ren();
-  var payload = {
-    p: db.p.map(function(x) { return {id:x.id, f:x.f, m:x.m, c:x.c, d:x.d, t:x.t, s:x.s}; }),
-    g: db.g.map(function(x) { return {id:x.id, f:x.f, m:x.m, c:x.c, d:x.d, s:x.s, tp:x.tp}; }),
-    e: db.e.map(function(x) { return {id:x.id, f:x.f, m:x.m, d:x.d, v:x.v}; })
-  };
-  fetch(URL_NUBE, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify(payload)
-  }).catch(function() {});
-}
-
-cargarDesdeNube();
-
-function addT(){
-  var c=document.getElementById("cli").value.trim().toUpperCase(), d=document.getElementById("des").value.trim(), m=document.getElementById("mod").value, t=Number(document.getElementById("trm").value)||0, dt=document.getElementById("dtr").value.trim(), s=Number(document.getElementById("srv").value)||0;
-  if(!c||!d||(t+s)<=0)return alert("Completa los datos");
-  if(t>0 && !dt) dt="Trámite";
-  if(t===0) dt="Sin trámite";
-  var f=new Date().toLocaleDateString("es-CO"), ms=new Date().getMonth()+1;
-  if(m==="Efectivo"){ db.g.push({id:Date.now(),f:f,m:ms,c:c,d:t>0?d+" ["+dt+": "+fm(t)+"]":d,s:s,tp:"Efectivo"}); }
-  else{ db.p.push({id:Date.now(),f:f,m:ms,c:c,d:d,t:t,dt:dt,s:s}); }
-  sv(); cls("mT"); document.getElementById("dtr").value="";
-}
-
-function sv() {
-  localStorage.setItem("mm_db", JSON.stringify(db));
-  ren();
-  var payload = {
-    p: db.p.map(function(x) { return {id:x.id, f:x.f, m:x.m, c:x.c, d:x.d, t:x.t, dt:x.dt||"", s:x.s}; }),
-    g: db.g.map(function(x) { return {id:x.id, f:x.f, m:x.m, c:x.c, d:x.d, s:x.s, tp:x.tp}; }),
-    e: db.e.map(function(x) { return {id:x.id, f:x.f, m:x.m, d:x.d, v:x.v}; })
-  };
-  fetch(URL_NUBE, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) }).catch(function() {});
-}
-
-function llenarSelectsClientes() {
-  var mapa = {};
-  db.p.forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
-  db.g.forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
-  var lista = Object.values(mapa).sort();
-
-  var ids = ["selCliNuevo", "selCliPago", "selCliEdit", "selCliEst"];
-  ids.forEach(function(id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    var valAnt = el.value;
-    el.innerHTML = (id === "selCliNuevo" ? '<option value="">0 - Nuevo Cliente</option>' : '<option value="">-- Elegir Cliente --</option>');
-    lista.forEach(function(nom, idx) {
-      var opt = document.createElement("option");
-      opt.value = nom;
-      opt.textContent = (idx + 1) + " - " + nom;
-      el.appendChild(opt);
-    });
-    if (valAnt) el.value = valAnt;
-  });
-}
-
-var renOriginal = typeof ren === "function" ? ren : function(){};
-ren = function() {
-  renOriginal();
-  llenarSelectsClientes();
-  inyectarFirmaYMediosPagoApp();
-};
-
-function guardarFirmaApp(input) {
-  if (!input.files || !input.files[0]) return;
-  var fr = new FileReader();
-  fr.onload = function() {
-    localStorage.setItem("mm_firma_png", fr.result);
-    inyectarFirmaYMediosPagoApp();
-  };
-  fr.readAsDataURL(input.files[0]);
-}
-
-function inyectarFirmaYMediosPagoApp() {
-  var cont = document.getElementById("vistaEstadoCuenta") || document.getElementById("modalEstado");
-  if (!cont) return;
-  var firmaB64 = localStorage.getItem("mm_firma_png") || "";
-  var caja = document.getElementById("cajaFirmaApp");
-  if (!caja) {
-    caja = document.createElement("div");
-    caja.id = "cajaFirmaApp";
-    caja.style.cssText = "margin-top:14px;border:1px solid #0e7490;background:#f0f9ff;padding:12px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:sans-serif;font-size:12px;color:#1e293b;";
-    cont.appendChild(caja);
+function entrar() {
+  if (document.getElementById("inpPass").value.trim() === "1234") {
+    document.getElementById("vLogin").style.display = "none";
+    document.getElementById("vApp").style.display = "block";
+    ren();
+    cargarNube();
+  } else {
+    document.getElementById("msgErr").textContent = "CLAVE INCORRECTA - ACCESO RESTRINGIDO";
   }
-  caja.innerHTML =
-    '<div style="flex:1;text-align:center;">' +
-      (firmaB64 ? '<img src="' + firmaB64 + '" style="max-height:48px;display:block;margin:0 auto -6px auto;">' : '<input type="file" accept="image/png" onchange="guardarFirmaApp(this)" style="font-size:11px;max-width:140px;">') +
-      '<div style="border-top:1px solid #1e293b;padding-top:3px;font-weight:bold;margin-top:4px;">MAURICIO RODRÍGUEZ</div>' +
-      '<div style="font-size:11px;color:#475569;">C.C. 00.000.000</div>' +
-    '</div>' +
-    '<div style="flex:1.3;border-left:1px solid #bae6fd;padding-left:10px;line-height:1.45;">' +
-      '<div style="font-weight:bold;color:#0e7490;margin-bottom:3px;">MEDIOS DE PAGO AUTORIZADOS</div>' +
-      '<div>• Banco de Bogotá Ahorros: <b>920052065</b></div>' +
-      '<div>• Nequi / Daviplata / Llave: <b>320 604 3668</b></div>' +
-      '<div style="font-style:italic;color:#0284c7;font-size:11px;margin-top:2px;">Enviar comprobante de pago.</div>' +
-    '</div>';
+}
+function cerrarSesion() { location.reload(); }
+
+function sv() {
+  localStorage.setItem("mm_db", JSON.stringify(db));
+  ren();
+  var payload = {
+    p: (db.p || []).map(function(x){ return {id:x.id,f:String(x.f||"").slice(0,10),m:x.m||12,c:x.c,d:x.d,t:Number(x.t||0),dt:x.dt||"",s:Number(x.s||0)}; }),
+    g: (db.g || []).map(function(x){ return {id:x.id,f:String(x.f||"").slice(0,10),m:x.m||12,c:x.c,d:x.d,s:Number(x.s||0),tp:x.tp||"Efectivo"}; }),
+    e: (db.e || []).map(function(x){ return {id:x.id,f:String(x.f||"").slice(0,10),m:x.m||12,d:x.d,v:Number(x.v||0)}; })
+  };
+  document.getElementById("lblSync").textContent = "Subiendo...";
+  fetch(URL_NUBE, { method:"POST", mode:"no-cors", body:JSON.stringify(payload) })
+    .then(function(){ document.getElementById("lblSync").textContent = "Sincronizado en nube ✓"; })
+    .catch(function(){ document.getElementById("lblSync").textContent = "Guardado local"; });
 }
 
-llenarSelectsClientes();
-
-// Arreglo de botones Pagar y Editar + Cámara directa + Fecha limpia
-function limpiarFecha(f) {
-  return String(f || "").slice(0, 10);
-}
-
-var cargarOrig = typeof cargarDesdeNube === "function" ? cargarDesdeNube : function(){};
-cargarDesdeNube = function() {
-  fetch(URL_NUBE)
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      if (data && data.p) {
-        db.p = data.p.map(function(x, i) {
-          x.id = x.id || (Date.now() + i);
-          x.f = limpiarFecha(x.f);
-          return x;
-        });
-        db.g = (data.g || []).map(function(x, i) {
-          x.id = x.id || (Date.now() + 100 + i);
-          x.f = limpiarFecha(x.f);
-          return x;
-        });
-        db.e = (data.e || []).map(function(x, i) {
-          x.id = x.id || (Date.now() + 200 + i);
-          x.f = limpiarFecha(x.f);
-          return x;
-        });
-        localStorage.setItem("mm_db", JSON.stringify(db));
-        ren();
-      }
-    }).catch(function(){});
-
-
-// Asegura que Pagar y Editar funcionen sin importar si el ID es número o texto
-window.pagar = function(id) {
-  var item = db.p.find(function(x) { return String(x.id) === String(id); });
-  if (!item) return alert("Registro no encontrado");
-  var tot = Number(item.t || 0) + Number(item.s || 0);
-  var med = prompt("Confirmar pago de " + item.c + " por $ " + tot.toLocaleString("es-CO") + "\nEscribe medio de pago (Efectivo / Nequi):", "Efectivo");
-  if (!med) return;
-  db.g.push({
-    id: Date.now(),
-    f: new Date().toISOString().slice(0, 10),
-    m: new Date().getMonth() + 1,
-    c: item.c,
-    d: item.d,
-    s: item.s,
-    tp: med
-  });
-  db.p = db.p.filter(function(x) { return String(x.id) !== String(id); });
-  sv();
-};
-
-window.editar = function(id) {
-  var item = db.p.find(function(x) { return String(x.id) === String(id); });
-  if (!item) return alert("Registro no encontrado");
-  var acc = prompt("Cliente: " + item.c + "\n1 = EDITAR datos\n2 = ELIMINAR registro", "1");
-  if (!acc) return;
-  if (acc === "2") {
-    if (confirm("¿Eliminar este registro de " + item.c + "?")) {
-      db.p = db.p.filter(function(x) { return String(x.id) !== String(id); });
-      sv();
+function cargarNube() {
+  document.getElementById("lblSync").textContent = "Descargando...";
+  fetch(URL_NUBE).then(function(r){ return r.json(); }).then(function(data){
+    if (data && data.p) {
+      db.p = (data.p || []).map(function(x,i){ x.id = x.id || (Date.now()+i); x.f = String(x.f||"").slice(0,10); return x; });
+      db.g = (data.g || []).map(function(x,i){ x.id = x.id || (Date.now()+100+i); x.f = String(x.f||"").slice(0,10); return x; });
+      db.e = (data.e || []).map(function(x,i){ x.id = x.id || (Date.now()+200+i); x.f = String(x.f||"").slice(0,10); return x; });
+      localStorage.setItem("mm_db", JSON.stringify(db));
+      ren();
+      document.getElementById("lblSync").textContent = "Actualizado ✓";
     }
-  } else if (acc === "1") {
-    var nc = prompt("Cliente:", item.c); if (nc !== null) item.c = nc.trim();
-    var nd = prompt("Descripción:", item.d); if (nd !== null) item.d = nd.trim();
-    var nt = prompt("Valor Trámite ($):", item.t); if (nt !== null) item.t = Number(nt) || 0;
-    var ns = prompt("Valor Servicio ($):", item.s); if (ns !== null) item.s = Number(ns) || 0;
+  }).catch(function(){ document.getElementById("lblSync").textContent = "Modo sin conexión"; });
+}
+
+function ren() {
+  var sc = 0, sp = 0, se = 0;
+  var hP = "", hG = "", hE = "";
+  (db.p || []).forEach(function(x, idx) {
+    var tot = Number(x.t||0) + Number(x.s||0); sc += tot;
+    hP += '<div class="item"><div class="item-top"><span>' + x.c + '</span><span>' + fm(tot) + '</span></div>' +
+      '<div>' + fBonita(x.f) + ' | ' + x.d + ' (' + (x.dt||'Sin trámite') + ')</div>' +
+      '<div class="item-acts"><button class="btn g" onclick="pagarItem(' + idx + ')">✓ Pagar</button><button class="btn y" onclick="editarItem(' + idx + ')">✎ Editar</button></div></div>';
+  });
+  (db.g || []).forEach(function(x) {
+    sp += Number(x.s||0);
+    hG += '<div class="item"><div class="item-top"><span>' + x.c + ' (' + (x.tp||'Crédito') + ')</span><span style="color:#34d399">' + fm(x.s) + '</span></div><div>' + fBonita(x.f) + ' | ' + x.d + '</div></div>';
+  });
+  (db.e || []).forEach(function(x) {
+    se += Number(x.v||0);
+    hE += '<div class="item"><div class="item-top"><span>' + x.d + '</span><span style="color:#fbbf24">' + fm(x.v) + '</span></div><div>' + fBonita(x.f) + '</div></div>';
+  });
+  document.getElementById("tCob").textContent = fm(sc);
+  document.getElementById("tPag").textContent = fm(sp);
+  document.getElementById("tGas").textContent = fm(se);
+  document.getElementById("tNet").textContent = fm(sp - se);
+  document.getElementById("lPend").innerHTML = hP || "<small style='color:#64748b'>Sin pendientes</small>";
+  document.getElementById("lPag").innerHTML = hG || "<small style='color:#64748b'>Sin pagos</small>";
+  document.getElementById("lGas").innerHTML = hE || "<small style='color:#64748b'>Sin gastos</small>";
+}
+
+function abrirNuevo() {
+  var mapa = {};
+  (db.p||[]).concat(db.g||[]).forEach(function(x){ if(x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
+  var opts = '<option value="">0 - (+ Nuevo Cliente)</option>';
+  Object.values(mapa).sort().forEach(function(n,i){ opts += '<option value="' + n + '">' + (i+1) + ' - ' + n + '</option>'; });
+  document.getElementById("boxForm").innerHTML = '<h3 style="color:#38bdf8;margin-bottom:8px">Nuevo Trámite</h3>' +
+    '<select onchange="document.getElementById(\'fCli\').value=this.value">' + opts + '</select>' +
+    '<input id="fCli" placeholder="Nombre Cliente o Empresa">' +
+    '<input id="fDes" placeholder="Descripción del servicio">' +
+    '<input id="fDet" placeholder="Detalle Trámite (ej. Consignación)">' +
+    '<input id="fTra" type="number" placeholder="Valor Trámite ($)">' +
+    '<input id="fSer" type="number" placeholder="Valor Servicio ($)">' +
+    '<label style="font-size:11px;color:#94a3b8;display:block;margin-top:6px">Foto evidencia (Cámara):<input type="file" accept="image/*" capture="environment"></label>' +
+    '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn g" style="flex:1" onclick="guardarNuevo()">Guardar</button><button class="btn r" style="flex:1" onclick="cerrarForm()">Cancelar</button></div>';
+  document.getElementById("mForm").classList.add("open");
+}
+
+function guardarNuevo() {
+  var c = document.getElementById("fCli").value.trim().toUpperCase();
+  var d = document.getElementById("fDes").value.trim();
+  if (!c || !d) return alert("Escribe Cliente y Descripción");
+  db.p.push({ id:Date.now(), f:hoyISO(), m:new Date().getMonth()+1, c:c, d:d, dt:document.getElementById("fDet").value.trim()||"Sin trámite", t:Number(document.getElementById("fTra").value||0), s:Number(document.getElementById("fSer").value||0) });
+  cerrarForm(); sv();
+}
+
+function pagarItem(idx) {
+  var x = db.p[idx]; if (!x) return;
+  var tot = Number(x.t||0) + Number(x.s||0);
+  var med = prompt("Confirmar pago de " + x.c + " (" + fm(tot) + ")\nEscribe medio (Efectivo / Nequi / Banco):", "Efectivo");
+  if (!med) return;
+  db.g.push({ id:Date.now(), f:hoyISO(), m:new Date().getMonth()+1, c:x.c, d:x.d, s:tot, tp:med });
+  db.p.splice(idx, 1); sv();
+}
+
+function editarItem(idx) {
+  var x = db.p[idx]; if (!x) return;
+  var op = prompt("Cliente: " + x.c + "\n1 = Editar datos\n2 = Eliminar registro", "1");
+  if (op === "2") { if (confirm("¿Eliminar este registro?")) { db.p.splice(idx, 1); sv(); } }
+  else if (op === "1") {
+    var nc = prompt("Cliente:", x.c); if (nc) x.c = nc.trim().toUpperCase();
+    var nd = prompt("Descripción:", x.d); if (nd) x.d = nd.trim();
+    var ndt = prompt("Detalle Trámite:", x.dt||""); if (ndt !== null) x.dt = ndt.trim();
+    var nt = prompt("Valor Trámite ($):", x.t); if (nt !== null) x.t = Number(nt||0);
+    var ns = prompt("Valor Servicio ($):", x.s); if (ns !== null) x.s = Number(ns||0);
     sv();
   }
-};
+}
 
-// Activa cámara directa en todos los botones de subir foto
-document.querySelectorAll('input[type="file"]').forEach(function(inp) {
-  inp.setAttribute("accept", "image/*");
-  inp.setAttribute("capture", "environment");
-});
+function abrirGasto() {
+  document.getElementById("boxForm").innerHTML = '<h3 style="color:#fbbf24;margin-bottom:8px">Registrar Gasto</h3>' +
+    '<input id="gDes" placeholder="Concepto del gasto (ej. Gasolina)">' +
+    '<input id="gVal" type="number" placeholder="Valor ($)">' +
+    '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn y" style="flex:1" onclick="guardarGasto()">Guardar</button><button class="btn r" style="flex:1" onclick="cerrarForm()">Cancelar</button></div>';
+  document.getElementById("mForm").classList.add("open");
+}
 
-cargarDesdeNube();
-// 1. Inyectar lista numerada (0 = Nuevo Cliente, 1 = ...) encima del input Cliente
-function inyectarListaClientes() {
-  var inpCli = document.getElementById("cli");
-  if (!inpCli) return;
-  var sel = document.getElementById("selCliAuto");
-  if (!sel) {
-    sel = document.createElement("select");
-    sel.id = "selCliAuto";
-    sel.style.cssText = "width:100%;padding:10px;margin-bottom:8px;border:1px solid #0284c7;border-radius:8px;font-weight:bold;background:#f0f9ff;";
-    sel.onchange = function() {
-      inpCli.value = this.value;
-      if (!this.value) inpCli.focus();
-    };
-    inpCli.parentNode.insertBefore(sel, inpCli);
-  }
+function guardarGasto() {
+  var d = document.getElementById("gDes").value.trim();
+  var v = Number(document.getElementById("gVal").value||0);
+  if (!d || v <= 0) return alert("Escribe concepto y valor");
+  db.e.push({ id:Date.now(), f:hoyISO(), m:new Date().getMonth()+1, d:d, v:v });
+  cerrarForm(); sv();
+}
+function cerrarForm() { document.getElementById("mForm").classList.remove("open"); }
+function abrirEstado() {
   var mapa = {};
-  (db.p || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
-  (db.g || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
+  (db.p||[]).forEach(function(x){ if(x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
   var lista = Object.values(mapa).sort();
-  sel.innerHTML = '<option value="">0 - (+ Nuevo Cliente)</option>';
-  lista.forEach(function(nom, idx) {
-    var opt = document.createElement("option");
-    opt.value = nom;
-    opt.textContent = (idx + 1) + " - " + nom;
-    sel.appendChild(opt);
-  });
+  if (!lista.length) return alert("No hay clientes con cuentas pendientes.");
+  var msg = "Elige el número del cliente:\n\n";
+  lista.forEach(function(n,i){ msg += (i+1) + " - " + n + "\n"; });
+  var num = prompt(msg, "1");
+  if (!num || isNaN(num) || Number(num) < 1 || Number(num) > lista.length) return;
+  mostrarCuentaIdentica(lista[Number(num) - 1]);
 }
 
-// 2. Hacer funcionar TODOS los botones Pagar y Editar de las tarjetas
-document.addEventListener("click", function(e) {
-  var btn = e.target;
-  if (btn.tagName !== "BUTTON") return;
-  var txt = btn.textContent.trim().toLowerCase();
-
-  if (txt.indexOf("nuevo") !== -1) {
-    setTimeout(inyectarListaClientes, 50);
-  }
-
-  if (txt === "pagar" || txt === "editar") {
-    var tarjeta = btn.closest("div");
-    while (tarjeta && tarjeta.parentElement && tarjeta.parentElement.id !== "listaP" && tarjeta.innerText.indexOf("Tram:") === -1) {
-      tarjeta = tarjeta.parentElement;
-    }
-    if (!tarjeta) return;
-    var nombre = tarjeta.querySelector("b, strong, h3, h4");
-    var nomCli = nombre ? nombre.textContent.split("(")[0].trim() : "";
-    var idx = db.p.findIndex(function(x) { return x.c.trim().toLowerCase() === nomCli.toLowerCase(); });
-    if (idx === -1) return alert("No se encontró el registro de " + nomCli);
-    var item = db.p[idx];
-
-    if (txt === "pagar") {
-      var tot = Number(item.t || 0) + Number(item.s || 0);
-      var med = prompt("Confirmar pago de " + item.c + " por $ " + tot.toLocaleString("es-CO") + "\nMedio de pago (Efectivo / Nequi):", "Efectivo");
-      if (!med) return;
-      db.g.push({ id: Date.now(), f: new Date().toISOString().slice(0, 10), m: new Date().getMonth() + 1, c: item.c, d: item.d, s: item.s, tp: med });
-      db.p.splice(idx, 1);
-      sv();
-    } else if (txt === "editar") {
-      var acc = prompt("Cliente: " + item.c + "\n1 = EDITAR datos\n2 = ELIMINAR registro", "1");
-      if (acc === "2") {
-        if (confirm("¿Eliminar este registro de " + item.c + "?")) {
-          db.p.splice(idx, 1);
-          sv();
-        }
-      } else if (acc === "1") {
-        var nc = prompt("Cliente:", item.c); if (nc !== null) item.c = nc.trim();
-        var nd = prompt("Descripción:", item.d); if (nd !== null) item.d = nd.trim();
-        var nt = prompt("Valor Trámite ($):", item.t); if (nt !== null) item.t = Number(nt) || 0;
-        var ns = prompt("Valor Servicio ($):", item.s); if (ns !== null) item.s = Number(ns) || 0;
-        sv();
-      }
-    }
-  }
-}, true);
-
-// 3. Cámara directa y fechas limpias
-document.querySelectorAll('input[type="file"]').forEach(function(inp) {
-  inp.setAttribute("accept", "image/*");
-  inp.setAttribute("capture", "environment");
-});
-if (db && db.p) {
-  db.p.forEach(function(x) { x.f = String(x.f || "").slice(0, 10); });
-  ren();
-}
-inyectarListaClientes();
-cargarDesdeNube();
-  cargarDesdeNube();
-/*
-  fetch(URL_NUBE_REAL, {
-    method: "POST",
-    mode: "no-cors",
-    body: JSON.stringify(payload)
-  }).catch(function() {});
-};
-
-if (typeof cargarDesdeNube === "function") cargarDesdeNube();
-// Estilos para que al guardar como PDF salga solo la hoja limpia sin botones ni fondo
-var stPrint = document.createElement("style");
-stPrint.innerHTML = "@media print { body * { visibility: hidden !important; } #areaPrint, #areaPrint * { visibility: visible !important; } #areaPrint { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; border: none !important; padding: 10px !important; } .no-print { display: none !important; } }";
-document.head.appendChild(stPrint);
-
-function cargarLogoApp(el) {
+function subirImg(el, clave, cli) {
   if (!el.files || !el.files[0]) return;
   var fr = new FileReader();
-  fr.onload = function() {
-    localStorage.setItem("mm_logo", fr.result);
-    generarCuentaIdentica();
-  };
+  fr.onload = function(){ localStorage.setItem(clave, fr.result); mostrarCuentaIdentica(cli); };
   fr.readAsDataURL(el.files[0]);
 }
 
-function cargarFirmaApp(el) {
-  if (!el.files || !el.files[0]) return;
-  var fr = new FileReader();
-  fr.onload = function() {
-    localStorage.setItem("mm_firma", fr.result);
-    generarCuentaIdentica();
-  };
-  fr.readAsDataURL(el.files[0]);
-}
-
-function generarCuentaIdentica() {
-  var sel = document.getElementById("selCliEst") || document.querySelector("select[onchange*='Estado']");
-
-window.subirImgDirecta = function(el, clave, cli) {
-  if (!el.files || !el.files[0]) return;
-  var fr = new FileReader();
-  fr.onload = function() {
-    localStorage.setItem(clave, fr.result);
-    window.abrirFacturaDirecta(cli);
-  };
-  fr.readAsDataURL(el.files[0]);
-};
-
-window.abrirFacturaDirecta = function(cli) {
-  var it = (db.p || []).filter(function(x) { return x.c && x.c.trim().toUpperCase() === cli.trim().toUpperCase(); });
-  var sumT = it.reduce(function(a, b) { return a + Number(b.t || 0); }, 0);
-  var sumS = it.reduce(function(a, b) { return a + Number(b.s || 0); }, 0);
+function mostrarCuentaIdentica(cli) {
+  var it = (db.p||[]).filter(function(x){ return x.c && x.c.trim().toUpperCase() === cli.trim().toUpperCase(); });
+  var sumT = it.reduce(function(a,b){ return a + Number(b.t||0); }, 0);
+  var sumS = it.reduce(function(a,b){ return a + Number(b.s||0); }, 0);
   var tot = sumT + sumS;
-
   var logo = localStorage.getItem("mm_logo_nuevo") || "";
   var firma = localStorage.getItem("mm_firma_nueva") || "";
-  var dHoy = new Date();
-  var hoy = String(dHoy.getDate()).padStart(2, "0") + "/" + String(dHoy.getMonth() + 1).padStart(2, "0") + "/" + dHoy.getFullYear();
-
+  var hoy = fBonita(hoyISO());
   var txt = "MAURICIO RODRIGUEZ - Estado de Cuenta: " + cli + " | TOTAL A PAGAR: " + fm(tot);
-  var modal = document.getElementById("mS");
-  var box = modal ? modal.querySelector(".mod") : null;
-  if (!modal || !box) return alert("No se encontró el recuadro de factura.");
 
-  var filasHtml = it.map(function(x) {
-    var fLim = String(x.f || "").slice(0, 10);
-    if (fLim.indexOf("-") === 4) { var p = fLim.split("-"); fLim = p[2] + "/" + p[1] + "/" + p[0]; }
-    var sub = Number(x.t || 0) + Number(x.s || 0);
-    return '<tr>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;white-space:nowrap">' + fLim + '</td>' +
+  var filas = it.map(function(x){
+    return '<tr><td style="border:1px solid #cbd5e1;padding:5px;white-space:nowrap">' + fBonita(x.f) + '</td>' +
       '<td style="border:1px solid #cbd5e1;padding:5px">' + x.d + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px">' + (x.dt || 'Sin trámite') + '</td>' +
+      '<td style="border:1px solid #cbd5e1;padding:5px">' + (x.dt||'Sin trámite') + '</td>' +
       '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;white-space:nowrap">' + fm(x.t) + '</td>' +
       '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;white-space:nowrap">' + fm(x.s) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;font-weight:bold;white-space:nowrap">' + fm(sub) + '</td>' +
-    '</tr>';
+      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;font-weight:bold;white-space:nowrap">' + fm(Number(x.t||0)+Number(x.s||0)) + '</td></tr>';
   }).join("");
 
-  box.innerHTML = '<style>@media print{body *{visibility:hidden!important}#areaCuenta,#areaCuenta *{visibility:visible!important}#areaCuenta{position:fixed!important;left:0!important;top:0!important;width:100%!important;padding:10px!important}.no-print{display:none!important}}</style>' +
-    '<div id="areaCuenta" style="background:#fff;color:#0f172a;font-family:sans-serif">' +
+  document.getElementById("boxCuenta").innerHTML =
+    '<div id="areaCuenta">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px">' +
         '<div>' + (logo ? '<img src="' + logo + '" style="max-height:58px;max-width:150px;object-fit:contain">' : '<b style="color:#0e7490;font-size:15px">MR MENSAJERÍA</b>') + '</div>' +
-        '<div style="text-align:right;line-height:1.3">' +
-          '<div style="font-size:10px;font-weight:bold;color:#64748b">ESTADO DE CUENTA</div>' +
-          '<div style="font-size:11px;font-weight:bold;color:#0284c7">MAURICIO RODRÍGUEZ - MENSAJERÍA Y TRÁMITES</div>' +
-          '<div style="font-size:9px;color:#64748b">Fecha de corte: ' + hoy + '</div>' +
-        '</div>' +
+        '<div style="text-align:right;line-height:1.3"><div style="font-size:10px;font-weight:bold;color:#64748b">ESTADO DE CUENTA</div><div style="font-size:11px;font-weight:bold;color:#0284c7">MAURICIO RODRÍGUEZ - MENSAJERÍA Y TRÁMITES</div><div style="font-size:9px;color:#64748b">Fecha de corte: ' + hoy + '</div></div>' +
       '</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #cbd5e1;background:#f8fafc;padding:8px 10px;margin-bottom:10px">' +
         '<div><div style="color:#64748b;font-size:8.5px;font-weight:bold">CLIENTE / EMPRESA:</div><div style="font-size:12px;font-weight:bold">' + cli + '</div></div>' +
         '<div style="text-align:right"><div style="color:#64748b;font-size:8.5px;font-weight:bold">ESTADO DE CUENTA</div><div style="font-size:10.5px;font-weight:bold">PENDIENTE DE PAGO</div></div>' +
       '</div>' +
       '<table style="width:100%;border-collapse:collapse;font-size:9.5px;margin-bottom:10px">' +
-        '<tr style="background:#0e7490;color:#fff">' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Fecha</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Descripción</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Detalle Trámite</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Trám.</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Serv.</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">Total</th>' +
-        '</tr>' +
-        filasHtml +
-        '<tr style="background:#e0f2fe;font-weight:bold">' +
-          '<td colspan="3" style="border:1px solid #0e7490;padding:5px;text-align:right">TOTALES A PAGAR:</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumT) + '</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumS) + '</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(tot) + '</td>' +
-        '</tr>' +
+        '<tr style="background:#0e7490;color:#fff"><th style="border:1px solid #0e7490;padding:5px;text-align:left">Fecha</th><th style="border:1px solid #0e7490;padding:5px;text-align:left">Descripción</th><th style="border:1px solid #0e7490;padding:5px;text-align:left">Detalle Trámite</th><th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Trám.</th><th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Serv.</th><th style="border:1px solid #0e7490;padding:5px;text-align:right">Total</th></tr>' +
+        filas +
+        '<tr style="background:#e0f2fe;font-weight:bold"><td colspan="3" style="border:1px solid #0e7490;padding:5px;text-align:right">TOTALES A PAGAR:</td><td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumT) + '</td><td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumS) + '</td><td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(tot) + '</td></tr>' +
       '</table>' +
       '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9.5px">' +
         '<div style="flex:1;text-align:center">' +
@@ -759,8 +277,8 @@ window.abrirFacturaDirecta = function(cli) {
       '<p style="text-align:center;margin:12px 0 4px;font-style:italic;color:#0284c7;font-size:11px">Agradecemos su confianza.</p>' +
     '</div>' +
     '<div class="no-print" style="margin-top:8px;padding:6px;background:#f8fafc;border:1px dashed #94a3b8;font-size:10px;display:flex;gap:6px">' +
-      '<label style="flex:1">Logo nuevo: <input type="file" accept="image/*" onchange="subirImgDirecta(this,\'mm_logo_nuevo\',\'' + cli + '\')"></label>' +
-      '<label style="flex:1">Firma PNG: <input type="file" accept="image/png" onchange="subirImgDirecta(this,\'mm_firma_nueva\',\'' + cli + '\')"></label>' +
+      '<label style="flex:1">Logo nuevo: <input type="file" accept="image/*" onchange="subirImg(this,\'mm_logo_nuevo\',\'' + cli + '\')"></label>' +
+      '<label style="flex:1">Firma PNG: <input type="file" accept="image/png" onchange="subirImg(this,\'mm_firma_nueva\',\'' + cli + '\')"></label>' +
     '</div>' +
     '<div class="no-print" style="margin-top:10px;display:flex;gap:8px;justify-content:center">' +
       '<a id="btnWaLink" class="btn g" style="text-decoration:none;text-align:center" target="_blank">WhatsApp</a>' +
@@ -769,169 +287,8 @@ window.abrirFacturaDirecta = function(cli) {
     '</div>';
 
   document.getElementById("btnWaLink").href = "https://" + "wa.me/?text=" + encodeURIComponent(txt);
-  modal.classList.add("open");
-};
-
-document.addEventListener("click", function(e) {
-  var btn = e.target.closest("button");
-  if (!btn) return;
-  var txtBtn = btn.textContent.toUpperCase();
-  if (txtBtn.indexOf("ESTADO") !== -1 || txtBtn.indexOf("CUENTA") !== -1 || txtBtn.indexOf("FACTURA") !== -1) {
-    if (btn.id === "btnWaLink" || btn.closest("#mS")) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    var mapa = {};
-    (db.p || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
-    var lista = Object.values(mapa).sort();
-    if (!lista.length) return alert("No hay clientes con cuentas pendientes.");
-    var msg = "Elige el número del cliente para la Cuenta de Cobro:\n\n";
-    lista.forEach(function(n, i) { msg += (i + 1) + " - " + n + "\n"; });
-    var num = prompt(msg, "1");
-    if (!num || isNaN(num) || Number(num) < 1 || Number(num) > lista.length) return;
-    window.abrirFacturaDirecta(lista[Number(num) - 1]);
-  }
-}, true);
-*/
-  
-
-</script>
-<script>
-window.subirImgDirecta = function(el, clave, cli) {
-  if (!el.files || !el.files[0]) return;
-  var fr = new FileReader();
-  fr.onload = function() {
-    localStorage.setItem(clave, fr.result);
-    window.abrirFacturaDirecta(cli);
-  };
-  fr.readAsDataURL(el.files[0]);
-};
-
-window.abrirFacturaDirecta = function(cli) {
-  var it = (db.p || []).filter(function(x) { return x.c && x.c.trim().toUpperCase() === cli.trim().toUpperCase(); });
-  var sumT = it.reduce(function(a, b) { return a + Number(b.t || 0); }, 0);
-  var sumS = it.reduce(function(a, b) { return a + Number(b.s || 0); }, 0);
-  var tot = sumT + sumS;
-
-  var logo = localStorage.getItem("mm_logo_nuevo") || "";
-  var firma = localStorage.getItem("mm_firma_nueva") || "";
-  var dHoy = new Date();
-  var hoy = String(dHoy.getDate()).padStart(2, "0") + "/" + String(dHoy.getMonth() + 1).padStart(2, "0") + "/" + dHoy.getFullYear();
-
-  var txt = "MAURICIO RODRIGUEZ - Estado de Cuenta: " + cli + " | TOTAL A PAGAR: " + fm(tot);
-  var modal = document.getElementById("mS");
-  var box = modal ? modal.querySelector(".mod") : null;
-  if (!modal || !box) return alert("No se encontró el recuadro de factura.");
-
-  var filasHtml = it.map(function(x) {
-    var fLim = String(x.f || "").slice(0, 10);
-    if (fLim.indexOf("-") === 4) { var p = fLim.split("-"); fLim = p[2] + "/" + p[1] + "/" + p[0]; }
-    var sub = Number(x.t || 0) + Number(x.s || 0);
-    return '<tr>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;white-space:nowrap">' + fLim + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px">' + x.d + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px">' + (x.dt || 'Sin trámite') + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;white-space:nowrap">' + fm(x.t) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;white-space:nowrap">' + fm(x.s) + '</td>' +
-      '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;font-weight:bold;white-space:nowrap">' + fm(sub) + '</td>' +
-    '</tr>';
-  }).join("");
-
-  box.innerHTML = '<style>@media print{body *{visibility:hidden!important}#areaCuenta,#areaCuenta *{visibility:visible!important}#areaCuenta{position:fixed!important;left:0!important;top:0!important;width:100%!important;padding:10px!important}.no-print{display:none!important}}</style>' +
-    '<div id="areaCuenta" style="background:#fff;color:#0f172a;font-family:sans-serif">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px">' +
-        '<div>' + (logo ? '<img src="' + logo + '" style="max-height:58px;max-width:150px;object-fit:contain">' : '<b style="color:#0e7490;font-size:15px">MR MENSAJERÍA</b>') + '</div>' +
-        '<div style="text-align:right;line-height:1.3">' +
-          '<div style="font-size:10px;font-weight:bold;color:#64748b">ESTADO DE CUENTA</div>' +
-          '<div style="font-size:11px;font-weight:bold;color:#0284c7">MAURICIO RODRÍGUEZ - MENSAJERÍA Y TRÁMITES</div>' +
-          '<div style="font-size:9px;color:#64748b">Fecha de corte: ' + hoy + '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #cbd5e1;background:#f8fafc;padding:8px 10px;margin-bottom:10px">' +
-        '<div><div style="color:#64748b;font-size:8.5px;font-weight:bold">CLIENTE / EMPRESA:</div><div style="font-size:12px;font-weight:bold">' + cli + '</div></div>' +
-        '<div style="text-align:right"><div style="color:#64748b;font-size:8.5px;font-weight:bold">ESTADO DE CUENTA</div><div style="font-size:10.5px;font-weight:bold">PENDIENTE DE PAGO</div></div>' +
-      '</div>' +
-      '<table style="width:100%;border-collapse:collapse;font-size:9.5px;margin-bottom:10px">' +
-        '<tr style="background:#0e7490;color:#fff">' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Fecha</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Descripción</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:left">Detalle Trámite</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Trám.</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">V. Serv.</th>' +
-          '<th style="border:1px solid #0e7490;padding:5px;text-align:right">Total</th>' +
-        '</tr>' +
-        filasHtml +
-        '<tr style="background:#e0f2fe;font-weight:bold">' +
-          '<td colspan="3" style="border:1px solid #0e7490;padding:5px;text-align:right">TOTALES A PAGAR:</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumT) + '</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(sumS) + '</td>' +
-          '<td style="border:1px solid #0e7490;padding:5px;text-align:right">' + fm(tot) + '</td>' +
-        '</tr>' +
-      '</table>' +
-      '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9.5px">' +
-        '<div style="flex:1;text-align:center">' +
-          (firma ? '<img src="' + firma + '" style="max-height:68px;display:block;margin:0 auto -10px auto">' : '<div style="height:34px"></div>') +
-          '<div style="border-top:1px solid #1e293b;padding-top:3px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
-          '<div style="font-size:8.5px;color:#475569">C.C. 80.469.613</div>' +
-        '</div>' +
-        '<div style="flex:1.4;line-height:1.45;color:#1e293b">' +
-          '<div style="font-weight:bold;color:#0e7490">MEDIOS DE PAGO AUTORIZADOS</div>' +
-          '<div>• Cuenta de Ahorros Banco de Bogotá: No. 920052065</div>' +
-          '<div>• Nequi / Daviplata / Llave: 320 604 3668</div>' +
-          '<div style="font-style:italic;color:#0284c7;font-size:8.5px">Titular: Mauricio Rodríguez | Enviar comprobante de pago.</div>' +
-        '</div>' +
-      '</div>' +
-      '<p style="text-align:center;margin:12px 0 4px;font-style:italic;color:#0284c7;font-size:11px">Agradecemos su confianza.</p>' +
-    '</div>' +
-    '<div class="no-print" style="margin-top:8px;padding:6px;background:#f8fafc;border:1px dashed #94a3b8;font-size:10px;display:flex;gap:6px">' +
-      '<label style="flex:1">Logo nuevo: <input type="file" accept="image/*" onchange="subirImgDirecta(this,\'mm_logo_nuevo\',\'' + cli + '\')"></label>' +
-      '<label style="flex:1">Firma PNG: <input type="file" accept="image/png" onchange="subirImgDirecta(this,\'mm_firma_nueva\',\'' + cli + '\')"></label>' +
-    '</div>' +
-    '<div class="no-print" style="margin-top:10px;display:flex;gap:8px;justify-content:center">' +
-      '<a id="btnWaLink" class="btn g" style="text-decoration:none;text-align:center" target="_blank">WhatsApp</a>' +
-      '<button type="button" class="btn b" onclick="window.print()">Guardar PDF</button>' +
-      '<button type="button" class="btn r" onclick="document.getElementById(\'mS\').classList.remove(\'open\')">Cerrar</button>' +
-    '</div>';
-
-  document.getElementById("btnWaLink").href = "https://" + "wa.me/?text=" + encodeURIComponent(txt);
-  modal.classList.add("open");
-};
-
-document.addEventListener("click", function(e) {
-  var btn = e.target.closest("button");
-  if (!btn) return;
-  var txtBtn = btn.textContent.toUpperCase();
-  if (txtBtn.indexOf("ESTADO") !== -1 || txtBtn.indexOf("CUENTA") !== -1 || txtBtn.indexOf("FACTURA") !== -1) {
-    if (btn.id === "btnWaLink" || btn.closest("#mS")) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    var mapa = {};
-    (db.p || []).forEach(function(x) { if (x.c) mapa[x.c.trim().toUpperCase()] = x.c.trim(); });
-    var lista = Object.values(mapa).sort();
-    if (!lista.length) return alert("No hay clientes con cuentas pendientes.");
-    var msg = "Elige el número del cliente para la Cuenta de Cobro:\n\n";
-    lista.forEach(function(n, i) { msg += (i + 1) + " - " + n + "\n"; });
-    var num = prompt(msg, "1");
-    if (!num || isNaN(num) || Number(num) < 1 || Number(num) > lista.length) return;
-    window.abrirFacturaDirecta(lista[Number(num) - 1]);
-  }
-}, true);
-document.addEventListener("click", function(e) {
-  var b = e.target.closest("button");
-  if (!b) return;
-  var t = b.textContent.toUpperCase();
-  if (t.indexOf("ACCEDER") !== -1 || t.indexOf("ENTRAR") !== -1 || t.indexOf("INICIAR") !== -1) {
-    var inp = document.querySelector("input[type='password'], input");
-    if (inp && inp.value.trim() === "1234") {
-      var l = document.getElementById("vLogin") || document.querySelector(".login-box");
-      var a = document.getElementById("vApp");
-      if (l) l.style.display = "none";
-      if (a) a.style.display = "block";
-      if (typeof ren === "function") ren();
-      if (typeof cargarDesdeNube === "function") cargarDesdeNube();
-    }
-  }
-}, true);
-
+  document.getElementById("mS").classList.add("open");
+}
 </script>
 </body>
 </html>
