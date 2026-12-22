@@ -293,41 +293,51 @@ function mostrarCuentaIdentica(cli) {
 
   document.getElementById("mS").classList.add("open");
 }
-
 function exportarPDFDirecto(cli, compartir) {
-  var el = document.getElementById("areaCuenta");
-  var nombreArchivo = "Cuenta_Cobro_" + cli.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
-  var opt = {
-    margin: 8,
-    filename: nombreArchivo,
-    image: { type: "jpeg", quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-    jsPDF: { unit: "mm", format: "letter", orientation: "portrait" }
-  };
-
   if (typeof html2pdf === "undefined") {
-    window.print();
+    var s = document.createElement("script");
+    s.src = "https://cloudflare.com";
+    s.onload = function() { exportarPDFDirecto(cli, compartir); };
+    document.head.appendChild(s);
     return;
   }
 
-  var btn = document.getElementById("btnEnviarPDF");
-  if (btn) btn.textContent = "Generando PDF...";
+  var el = document.getElementById("areaCuenta");
+  var nombreArchivo = "Cuenta_Cobro_" + cli.replace(/[^a-zA-Z0-9]/g, "_") + ".pdf";
+  var btn = document.getElementById(compartir ? "btnEnviarPDF" : "btnDescPDF");
+  var txtOrig = btn ? btn.textContent : "";
+  if (btn) btn.textContent = "Creando PDF...";
+
+  // Calcular proporción exacta para que 3 o 50 filas quepan en 1 sola hoja Carta
+  var anchoMm = 204;
+  var pxPorMm = el.offsetWidth / anchoMm;
+  var altoNecesarioMm = Math.ceil(el.scrollHeight / pxPorMm) + 8;
+  var altoHojaMm = altoNecesarioMm > 267 ? altoNecesarioMm : 267;
+
+  var opt = {
+    margin: 6,
+    filename: nombreArchivo,
+    image: { type: "jpeg", quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+    jsPDF: { unit: "mm", format: [216, altoHojaMm + 12], orientation: "portrait" }
+  };
 
   html2pdf().set(opt).from(el).outputPdf("blob").then(function(blob) {
-    if (btn) btn.textContent = "Enviar PDF WhatsApp";
+    if (btn) btn.textContent = txtOrig;
     var file = new File([blob], nombreArchivo, { type: "application/pdf" });
-    if (compartir && navigator.canShare && navigator.canShare({ files: [file] })) {
+    if (compartir && navigator.share) {
       navigator.share({
         files: [file],
-        title: "Cuenta de Cobro - " + cli,
-        text: "Adjunto Estado de Cuenta - Mensajería Mauricio Rodríguez"
+        title: "Cuenta de Cobro - " + cli
       }).catch(function() {});
     } else {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
       a.download = nombreArchivo;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
     }
   });
 }
