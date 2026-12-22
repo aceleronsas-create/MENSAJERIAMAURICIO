@@ -332,13 +332,14 @@ function exportarPDFDirecto(cli, compartir) {
   var txtOrig = btn ? btn.textContent : "";
   if (btn) btn.textContent = "Generando PDF...";
 
-  var clon = orig.cloneNode(true);
+    var clon = orig.cloneNode(true);
   clon.style.width = "720px";
   clon.style.padding = "16px";
   clon.style.background = "#ffffff";
   clon.style.position = "fixed";
-  clon.style.left = "-9999px";
+  clon.style.left = "0";
   clon.style.top = "0";
+  clon.style.zIndex = "-1";
   document.body.appendChild(clon);
 
   var anchoMm = 200;
