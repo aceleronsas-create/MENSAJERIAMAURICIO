@@ -1120,6 +1120,18 @@ document.addEventListener("click", function(e) {
     window.abrirFacturaDirecta(lista[Number(num) - 1]);
   }
 }, true);
+</script>
+<script>
+document.addEventListener("click", function(e) {
+  var b = e.target.closest("button");
+  if (b && (b.textContent.toUpperCase().indexOf("ACCEDER") !== -1 || b.textContent.toUpperCase().indexOf("ENTRAR") !== -1 || b.textContent.toUpperCase().indexOf("INICIAR") !== -1)) {
+    var inp = document.querySelector("input[type='password'], input");
+    if (inp && inp.value.trim() === "1234") {
+      document.querySelectorAll("div").forEach(function(d){ if(d.id && d.id.toLowerCase().indexOf("login")!==-1) d.style.display="none"; if(d.id && d.id.toLowerCase().indexOf("app")!==-1) d.style.display="block"; });
+    }
+  }
+}, true);
+</script>
 
 </script>
 </body>
