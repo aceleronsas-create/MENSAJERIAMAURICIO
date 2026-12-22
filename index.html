@@ -269,22 +269,19 @@ function mostrarCuentaIdentica(cli) {
               '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:9px">' +
         '<div style="text-align:center;min-width:165px">' +
           (firma ? '<img src="' + firma + '" style="max-height:62px;display:block;margin:0 auto -8px auto">' : '<div style="height:30px"></div>') +
+                '<div style="border:1px solid #0e7490;background:#f0f9ff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:9px">' +
+        '<div style="flex:1;text-align:center">' +
+          (firma ? '<img src="' + firma + '" style="max-height:62px;display:block;margin:0 auto -8px auto">' : '<div style="height:30px"></div>') +
           '<div style="border-top:1px solid #1e293b;width:155px;margin:0 auto;padding-top:3px;font-weight:bold;color:#0f172a">MAURICIO RODRÍGUEZ</div>' +
           '<div style="font-size:8px;color:#475569">C.C. 80.469.613</div>' +
         '</div>' +
-        '<div style="text-align:right;line-height:1.45;color:#1e293b;margin-left:auto">' +
+        '<div style="flex:1;text-align:center;line-height:1.45;color:#1e293b">' +
           '<div style="font-weight:bold;color:#0e7490">MEDIOS DE PAGO AUTORIZADOS</div>' +
-          '<div>Cuenta de Ahorros Banco de Bogotá: No. 920052065 •</div>' +
-          '<div>Nequi / Daviplata / Llave: 320 604 3668 •</div>' +
+          '<div>• Cuenta de Ahorros Banco de Bogotá: No. 920052065</div>' +
+          '<div>• Nequi / Daviplata / Llave: 320 604 3668</div>' +
           '<div style="font-style:italic;color:#0284c7;font-size:8px">Titular: Mauricio Rodríguez | Enviar comprobante de pago.</div>' +
         '</div>' +
       '</div>' +
-      '<p style="text-align:center;margin:10px 0 2px;font-style:italic;color:#0284c7;font-size:10.5px">Agradecemos su confianza.</p>' +
-    '</div>' +
-    '<div class="no-print" style="margin-top:8px;padding:6px;background:#f8fafc;border:1px dashed #94a3b8;font-size:10px;display:flex;gap:6px">' +
-      '<label style="flex:1">Logo nuevo: <input type="file" accept="image/*" onchange="subirImg(this,\'mm_logo_nuevo\',\'' + cli + '\')"></label>' +
-      '<label style="flex:1">Firma PNG: <input type="file" accept="image/png" onchange="subirImg(this,\'mm_firma_nueva\',\'' + cli + '\')"></label>' +
-    '</div>' +
 
       '<p style="text-align:center;margin:8px 0 2px;font-style:italic;color:#0284c7;font-size:10.5px">Agradecemos su confianza.</p>' +
     '</div>' +
